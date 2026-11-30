@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: xmake
 repository: https://github.com/xmake-io/xmake-repo
-revision: 9bf30fdddc25f58bf7c966da383c8659246e0a3d
+revision: 79bffcdd13a1bc4c78280af697a4d9a3b14979c0
 packages:
 - id: xmake:11zip
   registry: xmake
@@ -3887,6 +3887,11 @@ packages:
     artifacts:
     - url: https://github.com/awslabs/aws-c-auth.git
     - url: https://github.com/awslabs/aws-c-auth/archive/refs/tags/v1.0.3.tar.gz
+  - version: v1.1.0
+    upstream_version: 1.1.0
+    artifacts:
+    - url: https://github.com/awslabs/aws-c-auth.git
+    - url: https://github.com/awslabs/aws-c-auth/archive/refs/tags/v1.1.0.tar.gz
   recipe_path: packages/a/aws-c-auth/xmake.lua
 - id: xmake:aws-c-cal
   registry: xmake
@@ -4179,6 +4184,11 @@ packages:
     artifacts:
     - url: https://github.com/awslabs/aws-c-common.git
     - url: https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.3.tar.gz
+  - version: v1.0.6
+    upstream_version: 1.0.6
+    artifacts:
+    - url: https://github.com/awslabs/aws-c-common.git
+    - url: https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.6.tar.gz
   recipe_path: packages/a/aws-c-common/xmake.lua
 - id: xmake:aws-c-compression
   registry: xmake
@@ -4497,6 +4507,11 @@ packages:
     artifacts:
     - url: https://github.com/awslabs/aws-c-http.git
     - url: https://github.com/awslabs/aws-c-http/archive/refs/tags/v1.1.1.tar.gz
+  - version: v1.3.1
+    upstream_version: 1.3.1
+    artifacts:
+    - url: https://github.com/awslabs/aws-c-http.git
+    - url: https://github.com/awslabs/aws-c-http/archive/refs/tags/v1.3.1.tar.gz
   recipe_path: packages/a/aws-c-http/xmake.lua
 - id: xmake:aws-c-io
   registry: xmake
@@ -4818,6 +4833,11 @@ packages:
     artifacts:
     - url: https://github.com/awslabs/aws-c-mqtt.git
     - url: https://github.com/awslabs/aws-c-mqtt/archive/refs/tags/v1.1.2.tar.gz
+  - version: v1.1.4
+    upstream_version: 1.1.4
+    artifacts:
+    - url: https://github.com/awslabs/aws-c-mqtt.git
+    - url: https://github.com/awslabs/aws-c-mqtt/archive/refs/tags/v1.1.4.tar.gz
   recipe_path: packages/a/aws-c-mqtt/xmake.lua
 - id: xmake:aws-c-s3
   registry: xmake
@@ -5408,6 +5428,11 @@ packages:
     artifacts:
     - url: https://github.com/awslabs/aws-crt-cpp.git
     - url: https://github.com/awslabs/aws-crt-cpp/archive/refs/tags/v0.44.2.tar.gz
+  - version: v0.44.6
+    upstream_version: 0.44.6
+    artifacts:
+    - url: https://github.com/awslabs/aws-crt-cpp.git
+    - url: https://github.com/awslabs/aws-crt-cpp/archive/refs/tags/v0.44.6.tar.gz
   recipe_path: packages/a/aws-crt-cpp/xmake.lua
 - id: xmake:aws-lc
   registry: xmake
@@ -5597,6 +5622,11 @@ packages:
     artifacts:
     - url: https://github.com/aws/aws-lc.git
     - url: https://github.com/aws/aws-lc/archive/refs/tags/v5.12.0.tar.gz
+  - version: v5.15.0
+    upstream_version: 5.15.0
+    artifacts:
+    - url: https://github.com/aws/aws-lc.git
+    - url: https://github.com/aws/aws-lc/archive/refs/tags/v5.15.0.tar.gz
   - version: v5.3.0
     upstream_version: 5.3.0
     artifacts:
@@ -5704,6 +5734,14 @@ packages:
     artifacts:
     - url: https://github.com/aws/aws-sdk-cpp.git
     - url: https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.921.tar.gz
+  - version: 1.11.938
+    artifacts:
+    - url: https://github.com/aws/aws-sdk-cpp.git
+    - url: https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.938.tar.gz
+  - version: 1.11.939
+    artifacts:
+    - url: https://github.com/aws/aws-sdk-cpp.git
+    - url: https://github.com/aws/aws-sdk-cpp/archive/refs/tags/1.11.939.tar.gz
   recipe_path: packages/a/aws-sdk-cpp/xmake.lua
 - id: xmake:b2
   registry: xmake
@@ -6303,6 +6341,11 @@ packages:
     artifacts:
     - url: https://github.com/bitdefender/bddisasm.git
     - url: https://github.com/bitdefender/bddisasm/archive/refs/tags/v3.0.1.tar.gz
+  - version: v3.1.2
+    upstream_version: 3.1.2
+    artifacts:
+    - url: https://github.com/bitdefender/bddisasm.git
+    - url: https://github.com/bitdefender/bddisasm/archive/refs/tags/v3.1.2.tar.gz
   recipe_path: packages/b/bddisasm/xmake.lua
 - id: xmake:bdwgc
   registry: xmake
@@ -6385,6 +6428,120 @@ packages:
     - url: https://github.com/BeaEngine/beaengine.git
     - url: https://github.com/BeaEngine/beaengine/archive/refs/tags/v5.3.0.tar.gz
   recipe_path: packages/b/beaengine/xmake.lua
+- id: xmake:beman-execution
+  registry: xmake
+  name: beman-execution
+  summary: Implementation of the std::execution (P2300, sender/receiver) proposal
+  licenses:
+  - Apache-2.0 WITH LLVM-exception
+  homepage: https://github.com/bemanproject/execution
+  repository_url: https://github.com/bemanproject/execution
+  package_type: library
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  versions:
+  - version: 0.3.0
+    artifacts:
+    - url: https://github.com/bemanproject/execution.git
+    - url: https://github.com/bemanproject/execution/archive/refs/tags/v0.3.0.tar.gz
+  recipe_path: packages/b/beman-execution/xmake.lua
+- id: xmake:beman-inplace-vector
+  registry: xmake
+  name: beman-inplace-vector
+  summary: A dynamically-resizable vector with fixed capacity and embedded storage (P0843)
+  licenses:
+  - Apache-2.0 WITH LLVM-exception
+  homepage: https://github.com/bemanproject/inplace_vector
+  repository_url: https://github.com/bemanproject/inplace_vector
+  package_type: library
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  versions:
+  - version: 0.1.0
+    artifacts:
+    - url: https://github.com/bemanproject/inplace_vector.git
+    - url: https://github.com/bemanproject/inplace_vector/archive/refs/tags/v0.1.0.tar.gz
+  recipe_path: packages/b/beman-inplace-vector/xmake.lua
+- id: xmake:beman-transform-view
+  registry: xmake
+  name: beman-transform-view
+  summary: An updated version of std::ranges::transform_view that enables conditional borrowability
+  licenses:
+  - Apache-2.0 WITH LLVM-exception
+  homepage: https://github.com/bemanproject/transform_view
+  repository_url: https://github.com/bemanproject/transform_view
+  package_type: library
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  versions:
+  - version: 0.2.2
+    artifacts:
+    - url: https://github.com/bemanproject/transform_view.git
+    - url: https://github.com/bemanproject/transform_view/archive/refs/tags/v0.2.2.tar.gz
+  recipe_path: packages/b/beman-transform-view/xmake.lua
+- id: xmake:beman-utf-view
+  registry: xmake
+  name: beman-utf-view
+  summary: 'UTF transcoding views (P2728): to_utf8, to_utf16, to_utf32, null_term and the charN_t casts'
+  licenses:
+  - BSL-1.0
+  homepage: https://github.com/bemanproject/utf_view
+  repository_url: https://github.com/bemanproject/utf_view
+  package_type: library
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  dependencies:
+  - beman-transform-view
+  versions:
+  - version: 0.3.0
+    artifacts:
+    - url: https://github.com/bemanproject/utf_view.git
+    - url: https://github.com/bemanproject/utf_view/archive/refs/tags/v0.3.0.tar.gz
+  recipe_path: packages/b/beman-utf-view/xmake.lua
 - id: xmake:benchmark
   registry: xmake
   name: benchmark
@@ -8453,6 +8610,11 @@ packages:
     artifacts:
     - url: https://github.com/erincatto/box2d.git
     - url: https://github.com/erincatto/box2d/archive/refs/tags/v3.1.1.tar.gz
+  - version: v3.2.0
+    upstream_version: 3.2.0
+    artifacts:
+    - url: https://github.com/erincatto/box2d.git
+    - url: https://github.com/erincatto/box2d/archive/refs/tags/v3.2.0.tar.gz
   recipe_path: packages/b/box2d/xmake.lua
 - id: xmake:box3d
   registry: xmake
@@ -10167,6 +10329,10 @@ packages:
     artifacts:
     - url: https://github.com/artem-ogre/CDT.git
     - url: https://github.com/artem-ogre/CDT/archive/refs/tags/2.0.2.tar.gz
+  - version: 2.1.0
+    artifacts:
+    - url: https://github.com/artem-ogre/CDT.git
+    - url: https://github.com/artem-ogre/CDT/archive/refs/tags/2.1.0.tar.gz
   recipe_path: packages/c/cdt/xmake.lua
 - id: xmake:cef
   registry: xmake
@@ -16347,7 +16513,7 @@ packages:
     default: 'false'
   - name: utils
     description: Enabled cuda utilities.
-    default: 'table: 0x57a2d0d05210'
+    default: 'table: 0x5e3bf92919d0'
   recipe_path: packages/c/cuda/xmake.lua
 - id: xmake:cuda-samples
   registry: xmake
@@ -16422,7 +16588,44 @@ packages:
     artifacts:
     - url: https://github.com/NVIDIA/cuda-samples.git
     - url: https://github.com/NVIDIA/cuda-samples/archive/refs/tags/v13.4.tar.gz
+  - version: v13.5
+    upstream_version: '13.5'
+    artifacts:
+    - url: https://github.com/NVIDIA/cuda-samples.git
+    - url: https://github.com/NVIDIA/cuda-samples/archive/refs/tags/v13.5.tar.gz
   recipe_path: packages/c/cuda-samples/xmake.lua
+- id: xmake:cui
+  registry: xmake
+  name: cui
+  summary: Native UI components for C, with spring motion and full keyboard support
+  licenses:
+  - MIT
+  homepage: https://github.com/yappologistic/CUI
+  repository_url: https://github.com/yappologistic/cui
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  dependencies:
+  - cmake
+  - libx11
+  versions:
+  - version: v1.5.0
+    upstream_version: 1.5.0
+    artifacts:
+    - url: https://github.com/yappologistic/CUI/archive/refs/tags/v1.5.0.tar.gz
+      checksums:
+      - sha256:3fe33f12c12562c5b32998afe4334608083eed789d93617b06fe7461c32ea662
+  recipe_path: packages/c/cui/xmake.lua
 - id: xmake:cumem
   registry: xmake
   name: cumem
@@ -17510,6 +17713,11 @@ packages:
     artifacts:
     - url: https://github.com/beached/header_libraries.git
     - url: https://github.com/beached/header_libraries/archive/refs/tags/v2.135.0.tar.gz
+  - version: v2.136.0
+    upstream_version: 2.136.0
+    artifacts:
+    - url: https://github.com/beached/header_libraries.git
+    - url: https://github.com/beached/header_libraries/archive/refs/tags/v2.136.0.tar.gz
   - version: v2.96.1
     upstream_version: 2.96.1
     artifacts:
@@ -23698,6 +23906,11 @@ packages:
     artifacts:
     - url: https://github.com/spnda/fastgltf.git
     - url: https://github.com/spnda/fastgltf/archive/refs/tags/v0.9.1.tar.gz
+  - version: v1.0.1
+    upstream_version: 1.0.1
+    artifacts:
+    - url: https://github.com/spnda/fastgltf.git
+    - url: https://github.com/spnda/fastgltf/archive/refs/tags/v1.0.1.tar.gz
   recipe_path: packages/f/fastgltf/xmake.lua
 - id: xmake:fastmod
   registry: xmake
@@ -24333,7 +24546,7 @@ packages:
     default: 'false'
   - name: optimizations
     description: Optimization options enabled for each precision target.
-    default: 'table: 0x57a2d2534090'
+    default: 'table: 0x5e3bfe7ced50'
   - name: precision
     description: Float number precision. (deprecated)
     values:
@@ -24343,7 +24556,7 @@ packages:
     - quad
   - name: precisions
     description: The floating point precision to enable. (float|double|quad|long)
-    default: 'table: 0x57a2cd2a9830'
+    default: 'table: 0x5e3bfc8ac610'
   - name: simd
     description: SIMD instruction sets used. (deprecated)
     values:
@@ -26412,6 +26625,11 @@ packages:
     artifacts:
     - url: https://github.com/fribidi/fribidi.git
     - url: https://github.com/fribidi/fribidi/releases/download/v1.0.17/fribidi-1.0.17.tar.xz
+  - version: v1.0.18
+    upstream_version: 1.0.18
+    artifacts:
+    - url: https://github.com/fribidi/fribidi.git
+    - url: https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz
   recipe_path: packages/f/fribidi/xmake.lua
 - id: xmake:frozen
   registry: xmake
@@ -27668,6 +27886,11 @@ packages:
     artifacts:
     - url: https://github.com/geode-sdk/result.git
     - url: https://github.com/geode-sdk/result/archive/refs/tags/v1.4.1.tar.gz
+  - version: v1.5.0
+    upstream_version: 1.5.0
+    artifacts:
+    - url: https://github.com/geode-sdk/result.git
+    - url: https://github.com/geode-sdk/result/archive/refs/tags/v1.5.0.tar.gz
   recipe_path: packages/g/geode-sdk-result/xmake.lua
 - id: xmake:geode-sdk-tuliphook
   registry: xmake
@@ -27709,6 +27932,11 @@ packages:
     artifacts:
     - url: https://github.com/geode-sdk/TulipHook.git
     - url: https://github.com/geode-sdk/TulipHook/archive/refs/tags/v3.1.14.tar.gz
+  - version: v3.1.16
+    upstream_version: 3.1.16
+    artifacts:
+    - url: https://github.com/geode-sdk/TulipHook.git
+    - url: https://github.com/geode-sdk/TulipHook/archive/refs/tags/v3.1.16.tar.gz
   - version: v3.1.7
     upstream_version: 3.1.7
     artifacts:
@@ -30284,7 +30512,7 @@ packages:
     default: 'true'
   - name: libraries
     description: 'Enable subset of the libraries (default: google_cloud_cpp_common)'
-    default: 'table: 0x57a2cacb7790'
+    default: 'table: 0x5e3bf358dad0'
   versions:
   - version: v2.33.0
     upstream_version: 2.33.0
@@ -31850,6 +32078,11 @@ packages:
     - url: '**/test'
     - url: https://github.com/harfbuzz/harfbuzz.git
     - url: https://github.com/harfbuzz/harfbuzz/archive/refs/tags/15.0.0.tar.gz
+  - version: 15.2.0
+    artifacts:
+    - url: '**/test'
+    - url: https://github.com/harfbuzz/harfbuzz.git
+    - url: https://github.com/harfbuzz/harfbuzz/archive/refs/tags/15.2.0.tar.gz
   - version: 2.8.1
     artifacts:
     - url: '**/test'
@@ -32543,6 +32776,11 @@ packages:
     artifacts:
     - url: https://github.com/redis/hiredis.git
     - url: https://github.com/redis/hiredis/archive/refs/tags/v1.5.0.tar.gz
+  - version: v1.5.1
+    upstream_version: 1.5.1
+    artifacts:
+    - url: https://github.com/redis/hiredis.git
+    - url: https://github.com/redis/hiredis/archive/refs/tags/v1.5.1.tar.gz
   recipe_path: packages/h/hiredis/xmake.lua
 - id: xmake:hiredis-vip
   registry: xmake
@@ -32777,7 +33015,7 @@ packages:
   features:
   - name: utils
     description: Enabled Houdini utilities.
-    default: 'table: 0x57a2cbe5b230'
+    default: 'table: 0x5e3befc4a2a0'
   recipe_path: packages/h/houdini/xmake.lua
 - id: xmake:hpsocket
   registry: xmake
@@ -33246,6 +33484,11 @@ packages:
     artifacts:
     - url: https://github.com/hypre-space/hypre.git
     - url: https://github.com/hypre-space/hypre/archive/refs/tags/v3.2.0.tar.gz
+  - version: v3.2.1
+    upstream_version: 3.2.1
+    artifacts:
+    - url: https://github.com/hypre-space/hypre.git
+    - url: https://github.com/hypre-space/hypre/archive/refs/tags/v3.2.1.tar.gz
   recipe_path: packages/h/hypre/xmake.lua
 - id: xmake:hyprwayland-scanner
   registry: xmake
@@ -37856,6 +38099,10 @@ packages:
     artifacts:
     - url: https://github.com/kokkos/kokkos-kernels.git
     - url: https://github.com/kokkos/kokkos-kernels/archive/refs/tags/5.2.1.tar.gz
+  - version: 5.3.0
+    artifacts:
+    - url: https://github.com/kokkos/kokkos-kernels.git
+    - url: https://github.com/kokkos/kokkos-kernels/archive/refs/tags/5.3.0.tar.gz
   recipe_path: packages/k/kokkos-kernels/xmake.lua
 - id: xmake:kokyu
   registry: xmake
@@ -39536,6 +39783,11 @@ packages:
     artifacts:
     - url: https://github.com/libbpf/libbpf.git
     - url: https://github.com/libbpf/libbpf/archive/refs/tags/v1.7.0.tar.gz
+  - version: v1.8.0
+    upstream_version: 1.8.0
+    artifacts:
+    - url: https://github.com/libbpf/libbpf.git
+    - url: https://github.com/libbpf/libbpf/archive/refs/tags/v1.8.0.tar.gz
   recipe_path: packages/l/libbpf/xmake.lua
 - id: xmake:libbpg
   registry: xmake
@@ -39770,6 +40022,11 @@ packages:
     artifacts:
     - url: https://github.com/pjk/libcbor.git
     - url: https://github.com/pjk/libcbor/archive/refs/tags/v0.14.0.tar.gz
+  - version: v0.15.0
+    upstream_version: 0.15.0
+    artifacts:
+    - url: https://github.com/pjk/libcbor.git
+    - url: https://github.com/pjk/libcbor/archive/refs/tags/v0.15.0.tar.gz
   recipe_path: packages/l/libcbor/xmake.lua
 - id: xmake:libccd
   registry: xmake
@@ -43633,6 +43890,12 @@ packages:
     - url: https://github.com/libjxl/libjxl.git
     - url: https://github.com/libjxl/libjxl/archive/refs/tags/v0.12.0.tar.gz
     - url: https://gitlab.com/wg1/jpeg-xl.git
+  - version: v0.13.0
+    upstream_version: 0.13.0
+    artifacts:
+    - url: https://github.com/libjxl/libjxl.git
+    - url: https://github.com/libjxl/libjxl/archive/refs/tags/v0.13.0.tar.gz
+    - url: https://gitlab.com/wg1/jpeg-xl.git
   recipe_path: packages/l/libjxl/xmake.lua
 - id: xmake:libkdtree
   registry: xmake
@@ -44596,6 +44859,11 @@ packages:
     artifacts:
     - url: https://github.com/kyz/libmspack.git
     - url: https://github.com/kyz/libmspack/archive/refs/tags/v1.11.zip
+  - version: v1.12
+    upstream_version: '1.12'
+    artifacts:
+    - url: https://github.com/kyz/libmspack.git
+    - url: https://github.com/kyz/libmspack/archive/refs/tags/v1.12.zip
   recipe_path: packages/l/libmspack/xmake.lua
 - id: xmake:libmysofa
   registry: xmake
@@ -46457,6 +46725,11 @@ packages:
     artifacts:
     - url: https://github.com/confluentinc/librdkafka.git
     - url: https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.15.1.tar.gz
+  - version: v2.16.0
+    upstream_version: 2.16.0
+    artifacts:
+    - url: https://github.com/confluentinc/librdkafka.git
+    - url: https://github.com/confluentinc/librdkafka/archive/refs/tags/v2.16.0.tar.gz
   recipe_path: packages/l/librdkafka/xmake.lua
 - id: xmake:librealsense
   registry: xmake
@@ -52545,6 +52818,12 @@ packages:
     - url: https://github.com/nih-at/libzip.git
     - url: https://github.com/nih-at/libzip/releases/download/v1.11.4/libzip-1.11.4.tar.gz
     - url: https://libzip.org/download/libzip-1.11.4.tar.gz
+  - version: v1.12.1
+    upstream_version: 1.12.1
+    artifacts:
+    - url: https://github.com/nih-at/libzip.git
+    - url: https://github.com/nih-at/libzip/releases/download/v1.12.1/libzip-1.12.1.tar.gz
+    - url: https://libzip.org/download/libzip-1.12.1.tar.gz
   - version: v1.8.0
     upstream_version: 1.8.0
     artifacts:
@@ -53592,6 +53871,12 @@ packages:
     - url: https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.4.3.tar.gz
       checksums:
       - sha256:1eb813c7437b31a87496a1cd3ed79f00746720f5e7e29c79b42c02cb69f36c39
+  - version: v9.4.4
+    upstream_version: 9.4.4
+    artifacts:
+    - url: https://github.com/nodejs/llhttp/archive/refs/tags/release/v9.4.4.tar.gz
+      checksums:
+      - sha256:5600adb1498f82a9c719b8eb19310021737388e0d92362a6d47be532710d3c96
   recipe_path: packages/l/llhttp/xmake.lua
 - id: xmake:llm-cpp
   registry: xmake
@@ -55369,6 +55654,11 @@ packages:
     description: Build with C++20 modules support.
     default: 'false'
   versions:
+  - version: v0.10.0
+    upstream_version: 0.10.0
+    artifacts:
+    - url: https://github.com/Neargye/magic_enum.git
+    - url: https://github.com/Neargye/magic_enum/archive/refs/tags/v0.10.0.tar.gz
   - version: v0.7.3
     upstream_version: 0.7.3
     artifacts:
@@ -57801,6 +58091,11 @@ packages:
     artifacts:
     - url: https://github.com/LLNL/metall.git
     - url: https://github.com/LLNL/metall/archive/refs/tags/v0.35.tar.gz
+  - version: v0.36
+    upstream_version: '0.36'
+    artifacts:
+    - url: https://github.com/LLNL/metall.git
+    - url: https://github.com/LLNL/metall/archive/refs/tags/v0.36.tar.gz
   recipe_path: packages/m/metall/xmake.lua
 - id: xmake:metis
   registry: xmake
@@ -58672,10 +58967,10 @@ packages:
     default: 'true'
   - name: disabled_backends
     description: Disabled backends (none if empty)
-    default: 'table: 0x57a2d726a560'
+    default: 'table: 0x5e3bfae6a330'
   - name: enabled_backends
     description: Enabled backends (all if empty)
-    default: 'table: 0x57a2d92246e0'
+    default: 'table: 0x5e3bff0c3770'
   - name: encoding
     description: Enable encoding APIs
     default: 'true'
@@ -59057,6 +59352,11 @@ packages:
     artifacts:
     - url: https://github.com/madler/zlib.git
     - url: https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz
+  - version: v1.4
+    upstream_version: '1.4'
+    artifacts:
+    - url: https://github.com/madler/zlib.git
+    - url: https://github.com/madler/zlib/archive/refs/tags/v1.4.tar.gz
   recipe_path: packages/m/minizip/xmake.lua
 - id: xmake:minizip-ng
   registry: xmake
@@ -60706,6 +61006,11 @@ packages:
     artifacts:
     - url: https://github.com/rwindegger/msgpack23.git
     - url: https://github.com/rwindegger/msgpack23/archive/refs/tags/v3.1.tar.gz
+  - version: v3.2
+    upstream_version: '3.2'
+    artifacts:
+    - url: https://github.com/rwindegger/msgpack23.git
+    - url: https://github.com/rwindegger/msgpack23/archive/refs/tags/v3.2.tar.gz
   recipe_path: packages/m/msgpack23/xmake.lua
 - id: xmake:msmpi
   registry: xmake
@@ -67181,6 +67486,11 @@ packages:
     artifacts:
     - url: https://github.com/AcademySoftwareFoundation/openexr.git
     - url: https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v3.4.9.tar.gz
+  - version: v3.5.4
+    upstream_version: 3.5.4
+    artifacts:
+    - url: https://github.com/AcademySoftwareFoundation/openexr.git
+    - url: https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v3.5.4.tar.gz
   recipe_path: packages/o/openexr/xmake.lua
 - id: xmake:openfbx
   registry: xmake
@@ -67309,6 +67619,11 @@ packages:
     artifacts:
     - url: https://github.com/cisco/openh264.git
     - url: https://github.com/cisco/openh264/archive/refs/tags/v2.6.0.tar.gz
+  - version: v2.7.0
+    upstream_version: 2.7.0
+    artifacts:
+    - url: https://github.com/cisco/openh264.git
+    - url: https://github.com/cisco/openh264/archive/refs/tags/v2.7.0.tar.gz
   recipe_path: packages/o/openh264/xmake.lua
 - id: xmake:openimagedenoise
   registry: xmake
@@ -69815,6 +70130,10 @@ packages:
     artifacts:
     - url: https://github.com/TabNahida/PACE.git
     - url: https://github.com/TabNahida/PACE/archive/refs/tags/v0.6.0.tar.gz
+  - version: 0.6.1
+    artifacts:
+    - url: https://github.com/TabNahida/PACE.git
+    - url: https://github.com/TabNahida/PACE/archive/refs/tags/v0.6.1.tar.gz
   recipe_path: packages/p/pace/xmake.lua
 - id: xmake:pagmo
   registry: xmake
@@ -73356,6 +73675,74 @@ packages:
     - url: https://gamma.cs.unc.edu/software/downloads/SSV/pqp-1.3.tar.gz
     - url: https://github.com/GammaUNC/PQP.git
   recipe_path: packages/p/pqp/xmake.lua
+- id: xmake:praxo-core
+  registry: xmake
+  name: praxo-core
+  summary: Embeddable C agent runtime with policy, tools, streaming, and plugin hosts
+  licenses:
+  - MIT
+  homepage: https://github.com/axisvela/praxo-core
+  repository_url: https://github.com/axisvela/praxo-core
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  dependencies:
+  - cmake
+  features:
+  - name: shared
+    description: Build shared library.
+    default: 'false'
+  versions:
+  - version: 0.13.0
+    artifacts:
+    - url: https://github.com/axisvela/praxo-core/archive/refs/tags/c/v0.13.0.tar.gz
+      checksums:
+      - sha256:ec14a35a635da7569ccc3d3a986cfbcd93d210c2a8e1c74f078654b18c92b136
+  recipe_path: packages/p/praxo-core/xmake.lua
+- id: xmake:praxo-core-cpp
+  registry: xmake
+  name: praxo-core-cpp
+  summary: C++20 agent runtime with policy, tools, streaming, and plugin hosts
+  licenses:
+  - MIT
+  homepage: https://github.com/axisvela/praxo-core
+  repository_url: https://github.com/axisvela/praxo-core
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  dependencies:
+  - cmake
+  features:
+  - name: shared
+    description: Build shared library.
+    default: 'false'
+  versions:
+  - version: 0.9.0
+    artifacts:
+    - url: https://github.com/axisvela/praxo-core/archive/refs/tags/cpp/v0.9.0.tar.gz
+      checksums:
+      - sha256:1aa9b3a2ec53572efb1c5c6f70c10f8ecb851a3d7aaeec926d6638c1deb7ff20
+  recipe_path: packages/p/praxo-core-cpp/xmake.lua
 - id: xmake:premake5
   registry: xmake
   name: premake5
@@ -79165,6 +79552,11 @@ packages:
     artifacts:
     - url: https://github.com/ArthurSonzogni/RTXUI.git
     - url: https://github.com/ArthurSonzogni/RTXUI/archive/refs/tags/v0.1.4.tar.gz
+  - version: v0.1.5
+    upstream_version: 0.1.5
+    artifacts:
+    - url: https://github.com/ArthurSonzogni/RTXUI.git
+    - url: https://github.com/ArthurSonzogni/RTXUI/archive/refs/tags/v0.1.5.tar.gz
   recipe_path: packages/r/rtxui/xmake.lua
 - id: xmake:ruapu
   registry: xmake
@@ -81677,6 +82069,16 @@ packages:
     artifacts:
     - url: https://github.com/simdutf/simdutf.git
     - url: https://github.com/simdutf/simdutf/archive/refs/tags/v8.2.0.tar.gz
+  - version: v9.3.3
+    upstream_version: 9.3.3
+    artifacts:
+    - url: https://github.com/simdutf/simdutf.git
+    - url: https://github.com/simdutf/simdutf/archive/refs/tags/v9.3.3.tar.gz
+  - version: v9.5.0
+    upstream_version: 9.5.0
+    artifacts:
+    - url: https://github.com/simdutf/simdutf.git
+    - url: https://github.com/simdutf/simdutf/archive/refs/tags/v9.5.0.tar.gz
   recipe_path: packages/s/simdutf/xmake.lua
 - id: xmake:simple_http
   registry: xmake
@@ -83107,6 +83509,43 @@ packages:
       checksums:
       - sha256:eaaf3b1d0e8832b25e9f4c1e44bd935c869a487b26e86c2c41856f850b22f4dd
   recipe_path: packages/s/soplex/xmake.lua
+- id: xmake:soralog
+  registry: xmake
+  name: soralog
+  summary: Fast and flexible C++ logger with low-overhead logging calls
+  licenses:
+  - Apache-2.0
+  homepage: https://github.com/xDimon/soralog
+  repository_url: https://github.com/xdimon/soralog
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  dependencies:
+  - cmake
+  - fmt
+  - yaml-cpp
+  versions:
+  - version: v0.4.0
+    upstream_version: 0.4.0
+    artifacts:
+    - url: https://github.com/xDimon/soralog.git
+    - url: https://github.com/xDimon/soralog/archive/refs/tags/v0.4.0.tar.gz
+  - version: v0.4.1
+    upstream_version: 0.4.1
+    artifacts:
+    - url: https://github.com/xDimon/soralog.git
+    - url: https://github.com/xDimon/soralog/archive/refs/tags/v0.4.1.tar.gz
+  recipe_path: packages/s/soralog/xmake.lua
 - id: xmake:sord
   registry: xmake
   name: sord
@@ -85965,6 +86404,11 @@ packages:
     artifacts:
     - url: https://github.com/rollbear/strong_type.git
     - url: https://github.com/rollbear/strong_type/archive/refs/tags/v15.tar.gz
+  - version: v16
+    upstream_version: '16'
+    artifacts:
+    - url: https://github.com/rollbear/strong_type.git
+    - url: https://github.com/rollbear/strong_type/archive/refs/tags/v16.tar.gz
   recipe_path: packages/s/strong_type/xmake.lua
 - id: xmake:strtk
   registry: xmake
@@ -86496,6 +86940,11 @@ packages:
     artifacts:
     - url: https://github.com/aloistr/swisseph.git
     - url: https://github.com/aloistr/swisseph/archive/refs/tags/v2.10.03.tar.gz
+  - version: v2.10.04
+    upstream_version: 2.10.04
+    artifacts:
+    - url: https://github.com/aloistr/swisseph.git
+    - url: https://github.com/aloistr/swisseph/archive/refs/tags/v2.10.04.tar.gz
   recipe_path: packages/s/swisseph/xmake.lua
 - id: xmake:swxjson
   registry: xmake
@@ -86767,6 +87216,11 @@ packages:
     - url: https://github.com/TA-Lib/ta-lib/releases/download/v0.7.1/ta-lib-0.7.1-src.tar.gz
       checksums:
       - sha256:508981a5b85edab42ecee0b2d9c7dcd2c4ae9831e859e1aa4e549232734c27e1
+  - version: 0.8.3
+    artifacts:
+    - url: https://github.com/TA-Lib/ta-lib/releases/download/v0.8.3/ta-lib-0.8.3-src.tar.gz
+      checksums:
+      - sha256:28b1179b178a0db15f3dad0d846ef77f18eb06db5dfc5b5a8ca153a9ea5d84e6
   recipe_path: packages/t/ta-lib/xmake.lua
 - id: xmake:tabulate
   registry: xmake
@@ -86796,6 +87250,11 @@ packages:
     artifacts:
     - url: https://github.com/p-ranav/tabulate.git
     - url: https://github.com/p-ranav/tabulate/archive/refs/tags/v1.5.tar.gz
+  - version: v2.2
+    upstream_version: '2.2'
+    artifacts:
+    - url: https://github.com/p-ranav/tabulate.git
+    - url: https://github.com/p-ranav/tabulate/archive/refs/tags/v2.2.tar.gz
   recipe_path: packages/t/tabulate/xmake.lua
 - id: xmake:taglib
   registry: xmake
@@ -88013,7 +88472,7 @@ packages:
     default: 'false'
   - name: engines
     description: Enable Rasterizer Engine in thorvg
-    default: 'table: 0x57a2e14da310'
+    default: 'table: 0x5e3c08d96090'
   - name: extra
     description: Enable support for exceptionally advanced features
   - name: loaders
@@ -91072,7 +91531,7 @@ packages:
   features:
   - name: archs
     description: Enabled unicorn architectures
-    default: 'table: 0x57a2e76f19a0'
+    default: 'table: 0x5e3c0f056d80'
   - name: logging
     description: Enable logging
     default: 'false'
@@ -91473,6 +91932,45 @@ packages:
     - url: https://github.com/upa-url/upa.git
     - url: https://github.com/upa-url/upa/archive/refs/tags/v2.6.0.tar.gz
   recipe_path: packages/u/upa-url/xmake.lua
+- id: xmake:ur_client_library
+  registry: xmake
+  name: ur_client_library
+  summary: A C++ library for accessing the UR interfaces that facilitate the use of UR robotic manipulators by external applications.
+  licenses:
+  - Apache-2.0
+  homepage: https://github.com/UniversalRobots/Universal_Robots_Client_Library
+  repository_url: https://github.com/universalrobots/universal_robots_client_library
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  dependencies:
+  - cmake
+  features:
+  - name: asan
+    description: Compile with address sanitizer support.
+    default: 'false'
+  - name: primary_client_strict_parsing
+    description: Enable strict parsing of primary client messages
+    default: 'false'
+  - name: shared
+    description: Build shared library.
+    default: 'false'
+  versions:
+  - version: 2.18.0
+    artifacts:
+    - url: https://github.com/UniversalRobots/Universal_Robots_Client_Library
+    - url: https://github.com/UniversalRobots/Universal_Robots_Client_Library/archive/refs/tags/2.18.0.tar.gz
+  recipe_path: packages/u/ur_client_library/xmake.lua
 - id: xmake:urdfdom
   registry: xmake
   name: urdfdom
@@ -94763,7 +95261,7 @@ packages:
     default: 'true'
   - name: utils
     description: Enabled vulkan utilities.
-    default: 'table: 0x57a2cb54c140'
+    default: 'table: 0x5e3bf1e87c70'
   recipe_path: packages/v/vulkansdk/xmake.lua
 - id: xmake:vvenc
   registry: xmake
@@ -97718,6 +98216,11 @@ packages:
     artifacts:
     - url: https://github.com/mlc-ai/xgrammar.git
     - url: https://github.com/mlc-ai/xgrammar/archive/refs/tags/v0.2.5.tar.gz
+  - version: v0.2.9
+    upstream_version: 0.2.9
+    artifacts:
+    - url: https://github.com/mlc-ai/xgrammar.git
+    - url: https://github.com/mlc-ai/xgrammar/archive/refs/tags/v0.2.9.tar.gz
   recipe_path: packages/x/xgrammar/xmake.lua
 - id: xmake:xhook
   registry: xmake
@@ -99495,7 +99998,7 @@ packages:
   features:
   - name: symbologies
     description: Select symbologies to compile
-    default: 'table: 0x57a2c85768a0'
+    default: 'table: 0x5e3bf0fef690'
   versions:
   - version: 0.23.93
     artifacts:
@@ -100142,6 +100645,10 @@ packages:
     artifacts:
     - url: https://github.com/HardySimpson/zlog.git
     - url: https://github.com/HardySimpson/zlog/archive/refs/tags/1.2.19.tar.gz
+  - version: 1.2.20
+    artifacts:
+    - url: https://github.com/HardySimpson/zlog.git
+    - url: https://github.com/HardySimpson/zlog/archive/refs/tags/1.2.20.tar.gz
   recipe_path: packages/z/zlog/xmake.lua
 - id: xmake:zltoolkit
   registry: xmake

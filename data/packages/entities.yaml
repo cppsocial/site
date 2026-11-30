@@ -1497,6 +1497,7 @@ entities:
   - taywee-args
   - taywee_args
   packages:
+  - bazel:taywee_args
   - conan:taywee-args
   - cppget:args
   - spack:args
@@ -1622,9 +1623,11 @@ entities:
   - vcpkg:arpack-ng
 - id: array-record
   name: array_record
-  aliases: []
+  aliases:
+  - py-array-record
   packages:
   - bazel:array_record
+  - spack:py-array-record
 - id: arrayfire
   name: arrayfire
   aliases:
@@ -3211,6 +3214,26 @@ entities:
   aliases: []
   packages:
   - bazel:behaviortree_ros2
+- id: beman-execution
+  name: beman-execution
+  aliases: []
+  packages:
+  - xmake:beman-execution
+- id: beman-inplace-vector
+  name: beman-inplace-vector
+  aliases: []
+  packages:
+  - xmake:beman-inplace-vector
+- id: beman-transform-view
+  name: beman-transform-view
+  aliases: []
+  packages:
+  - xmake:beman-transform-view
+- id: beman-utf-view
+  name: beman-utf-view
+  aliases: []
+  packages:
+  - xmake:beman-utf-view
 - id: benchmark
   name: benchmark
   aliases:
@@ -3288,6 +3311,11 @@ entities:
   aliases: []
   packages:
   - conan:bezier
+- id: bfreis-rules-pulumi
+  name: bfreis_rules_pulumi
+  aliases: []
+  packages:
+  - bazel:bfreis_rules_pulumi
 - id: bfs
   name: bfs
   aliases: []
@@ -6062,6 +6090,7 @@ entities:
   name: capstone
   aliases: []
   packages:
+  - bazel:capstone
   - conan:capstone
   - spack:capstone
   - vcpkg:capstone
@@ -9230,6 +9259,11 @@ entities:
   aliases: []
   packages:
   - spack:cufftmp
+- id: cui
+  name: cui
+  aliases: []
+  packages:
+  - xmake:cui
 - id: cumem
   name: cumem
   aliases: []
@@ -12898,10 +12932,12 @@ entities:
   - xmake:ffts
 - id: fftw
   name: fftw
-  aliases: []
+  aliases:
+  - libfftw3
   packages:
   - bazel:fftw
   - conan:fftw
+  - cppget:libfftw3
   - spack:fftw
   - xmake:fftw
 - id: fftw3
@@ -12990,6 +13026,11 @@ entities:
   aliases: []
   packages:
   - bazel:filmil_upspin
+- id: filmil-upspin-drive
+  name: filmil_upspin_drive
+  aliases: []
+  packages:
+  - bazel:filmil_upspin_drive
 - id: filo
   name: filo
   aliases: []
@@ -15191,17 +15232,20 @@ entities:
   - xmake:gli
 - id: glib
   name: glib
-  aliases:
-  - glib-bootstrap
+  aliases: []
   packages:
   - bazel:glib
   - conan:glib
   - hunter:glib
   - meson:glib
   - spack:glib
-  - spack:glib-bootstrap
   - vcpkg:glib
   - xmake:glib
+- id: glib-bootstrap
+  name: glib-bootstrap
+  aliases: []
+  packages:
+  - spack:glib-bootstrap
 - id: glib-networking
   name: glib-networking
   aliases: []
@@ -15659,7 +15703,6 @@ entities:
   name: gobject-introspection
   aliases: []
   packages:
-  - conan:gobject-introspection
   - meson:gobject-introspection
   - spack:gobject-introspection
   - vcpkg:gobject-introspection
@@ -17602,6 +17645,11 @@ entities:
   aliases: []
   packages:
   - spack:hsf-cmaketools
+- id: hsmcpp
+  name: hsmcpp
+  aliases: []
+  packages:
+  - conan:hsmcpp
 - id: hssp
   name: hssp
   aliases: []
@@ -19734,6 +19782,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:kcenon-common-system
+- id: kcmutils
+  name: kcmutils
+  aliases: []
+  packages:
+  - vcpkg:kcmutils
 - id: kcodecs
   name: kcodecs
   aliases: []
@@ -20132,6 +20185,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:kf6-solid
+- id: kfparticle
+  name: kfparticle
+  aliases: []
+  packages:
+  - spack:kfparticle
 - id: kfr
   name: kfr
   aliases: []
@@ -21301,6 +21359,7 @@ entities:
   packages:
   - bazel:libbacktrace
   - conan:libbacktrace
+  - cppget:libbacktrace
   - hunter:libbacktrace
   - spack:libbacktrace
   - vcpkg:libbacktrace
@@ -21838,6 +21897,11 @@ entities:
   - spack:libdc1394
   - vcpkg:libdc1394
   - xmake:libdc1394
+- id: libddla
+  name: libddla
+  aliases: []
+  packages:
+  - spack:libddla
 - id: libde265
   name: libde265
   aliases: []
@@ -21847,6 +21911,11 @@ entities:
   - spack:libde265
   - vcpkg:libde265
   - xmake:libde265
+- id: libdecor
+  name: libdecor
+  aliases: []
+  packages:
+  - conan:libdecor
 - id: libdeflate
   name: libdeflate
   aliases: []
@@ -22641,6 +22710,11 @@ entities:
   aliases: []
   packages:
   - spack:libhio
+- id: libhornsignal
+  name: libhornsignal
+  aliases: []
+  packages:
+  - cppget:libhornsignal
 - id: libhsplasma
   name: libhsplasma
   aliases: []
@@ -24107,6 +24181,11 @@ entities:
   aliases: []
   packages:
   - cppget:libpostproc
+- id: libppqsort-tests
+  name: libppqsort-tests
+  aliases: []
+  packages:
+  - cppget:libppqsort-tests
 - id: libpq
   name: libpq
   aliases:
@@ -25171,6 +25250,7 @@ entities:
   aliases: []
   packages:
   - conan:libtomcrypt
+  - cppget:libtomcrypt
   - meson:libtomcrypt
   - vcpkg:libtomcrypt
   - xmake:libtomcrypt
@@ -25184,6 +25264,7 @@ entities:
   aliases: []
   packages:
   - conan:libtommath
+  - cppget:libtommath
   - spack:libtommath
   - vcpkg:libtommath
   - xmake:libtommath
@@ -25318,10 +25399,8 @@ entities:
   - xmake:libunwind
 - id: liburcu
   name: liburcu
-  aliases:
-  - userspace_rcu
+  aliases: []
   packages:
-  - bazel:userspace_rcu
   - spack:liburcu
   - vcpkg:liburcu
 - id: liburing
@@ -28913,6 +28992,16 @@ entities:
   aliases: []
   packages:
   - spack:modeltest-ng
+- id: modemmanager-headers
+  name: modemmanager-headers
+  aliases: []
+  packages:
+  - vcpkg:modemmanager-headers
+- id: modemmanager-qt
+  name: modemmanager-qt
+  aliases: []
+  packages:
+  - vcpkg:modemmanager-qt
 - id: modern-cpp-kafka
   name: modern-cpp-kafka
   aliases: []
@@ -31023,6 +31112,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:nonius
+- id: nono
+  name: nono
+  aliases: []
+  packages:
+  - spack:nono
 - id: nonstd-any-lite
   name: nonstd-any-lite
   aliases: []
@@ -32838,11 +32932,6 @@ entities:
   - spack:opensubdiv
   - vcpkg:opensubdiv
   - xmake:opensubdiv
-- id: opentdf-client
-  name: opentdf-client
-  aliases: []
-  packages:
-  - conan:opentdf-client
 - id: opentelemetry-cpp
   name: opentelemetry-cpp
   aliases: []
@@ -33496,6 +33585,11 @@ entities:
   aliases: []
   packages:
   - spack:palisade-development
+- id: palp
+  name: palp
+  aliases: []
+  packages:
+  - spack:palp
 - id: palsigslot
   name: palsigslot
   aliases: []
@@ -34036,9 +34130,11 @@ entities:
   - spack:pdiplugin-user-code
 - id: pdqsort
   name: pdqsort
-  aliases: []
+  aliases:
+  - libpdqsort
   packages:
   - conan:pdqsort
+  - cppget:libpdqsort
   - vcpkg:pdqsort
 - id: pdsh
   name: pdsh
@@ -37933,9 +38029,11 @@ entities:
   - bazel:ppp
 - id: ppqsort
   name: ppqsort
-  aliases: []
+  aliases:
+  - libppqsort
   packages:
   - conan:ppqsort
+  - cppget:libppqsort
   - vcpkg:ppqsort
   - xmake:ppqsort
 - id: pprint
@@ -37976,6 +38074,16 @@ entities:
   aliases: []
   packages:
   - vcpkg:pravila00-make-vector
+- id: praxo-core
+  name: praxo-core
+  aliases: []
+  packages:
+  - xmake:praxo-core
+- id: praxo-core-cpp
+  name: praxo-core-cpp
+  aliases: []
+  packages:
+  - xmake:praxo-core-cpp
 - id: pre-commit
   name: pre-commit
   aliases: []
@@ -44919,6 +45027,11 @@ entities:
   aliases: []
   packages:
   - spack:py-jsonschema
+- id: py-jsonschema-rs
+  name: py-jsonschema-rs
+  aliases: []
+  packages:
+  - spack:py-jsonschema-rs
 - id: py-jsonschema-specifications
   name: py-jsonschema-specifications
   aliases: []
@@ -50208,6 +50321,11 @@ entities:
   aliases: []
   packages:
   - spack:py-python-rapidjson
+- id: py-python-sbom
+  name: py-python-sbom
+  aliases: []
+  packages:
+  - spack:py-python-sbom
 - id: py-python-slugify
   name: py-python-slugify
   aliases: []
@@ -51558,6 +51676,11 @@ entities:
   aliases: []
   packages:
   - spack:py-simpervisor
+- id: py-simple-parsing
+  name: py-simple-parsing
+  aliases: []
+  packages:
+  - spack:py-simple-parsing
 - id: py-simple-slurm
   name: py-simple-slurm
   aliases: []
@@ -54266,6 +54389,11 @@ entities:
   aliases: []
   packages:
   - spack:py-zipp
+- id: py-zipremove
+  name: py-zipremove
+  aliases: []
+  packages:
+  - spack:py-zipremove
 - id: py-zipstream-new
   name: py-zipstream-new
   aliases: []
@@ -55079,6 +55207,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:qtbase
+- id: qtcanvaspainter
+  name: qtcanvaspainter
+  aliases: []
+  packages:
+  - vcpkg:qtcanvaspainter
 - id: qtcharts
   name: qtcharts
   aliases: []
@@ -55289,6 +55422,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:qtsvg
+- id: qttasktree
+  name: qttasktree
+  aliases: []
+  packages:
+  - vcpkg:qttasktree
 - id: qttools
   name: qttools
   aliases: []
@@ -63150,8 +63288,10 @@ entities:
   - xmake:rpm
 - id: rpmalloc
   name: rpmalloc
-  aliases: []
+  aliases:
+  - librpmalloc
   packages:
+  - cppget:librpmalloc
   - xmake:rpmalloc
 - id: rpmpack
   name: rpmpack
@@ -63336,6 +63476,7 @@ entities:
   name: rtxui
   aliases: []
   packages:
+  - bazel:rtxui
   - xmake:rtxui
 - id: ruapu
   name: ruapu
@@ -63913,6 +64054,11 @@ entities:
   aliases: []
   packages:
   - bazel:rules_helm_oci
+- id: rules-hugo
+  name: rules_hugo
+  aliases: []
+  packages:
+  - bazel:rules_hugo
 - id: rules-idb
   name: rules_idb
   aliases: []
@@ -63928,6 +64074,11 @@ entities:
   aliases: []
   packages:
   - bazel:rules_img_pull_tool
+- id: rules-img-sbom
+  name: rules_img_sbom
+  aliases: []
+  packages:
+  - bazel:rules_img_sbom
 - id: rules-img-signer-cosign
   name: rules_img_signer_cosign
   aliases: []
@@ -65375,6 +65526,11 @@ entities:
   - bazel:sdformat
   - vcpkg:sdformat
   - xmake:sdformat
+- id: sdl-painter
+  name: sdl-painter
+  aliases: []
+  packages:
+  - vcpkg:sdl-painter
 - id: sdl2
   name: sdl2
   aliases:
@@ -65475,11 +65631,18 @@ entities:
   - meson:sdl3
   - vcpkg:sdl3
   - xmake:libsdl3
+- id: sdl3-gfx
+  name: sdl3-gfx
+  aliases: []
+  packages:
+  - vcpkg:sdl3-gfx
 - id: sdl3-mixer
   name: sdl3-mixer
   aliases:
   - libsdl3_mixer
+  - sdl3_mixer
   packages:
+  - bazel:sdl3_mixer
   - vcpkg:sdl3-mixer
   - xmake:libsdl3_mixer
 - id: sdl3-net
@@ -66527,6 +66690,11 @@ entities:
   aliases: []
   packages:
   - spack:sloccount
+- id: sloth
+  name: sloth
+  aliases: []
+  packages:
+  - spack:sloth
 - id: sltbench
   name: sltbench
   aliases: []
@@ -66905,6 +67073,7 @@ entities:
   packages:
   - hunter:soralog
   - vcpkg:soralog
+  - xmake:soralog
 - id: sord
   name: sord
   aliases: []
@@ -67317,6 +67486,11 @@ entities:
   - hunter:SPIRV-Headers
   - vcpkg:spirv-headers
   - xmake:spirv-headers
+- id: spirv-llvm-translator
+  name: spirv-llvm-translator
+  aliases: []
+  packages:
+  - vcpkg:spirv-llvm-translator
 - id: spirv-reflect
   name: spirv-reflect
   aliases: []
@@ -67397,9 +67571,11 @@ entities:
   - vcpkg:sprout
 - id: spscqueue
   name: spscqueue
-  aliases: []
+  aliases:
+  - libspscqueue
   packages:
   - conan:spscqueue
+  - cppget:libspscqueue
   - vcpkg:spscqueue
 - id: spy
   name: spy
@@ -71163,11 +71339,6 @@ entities:
   aliases: []
   packages:
   - spack:universal-ctags
-- id: universal-robots-client-library
-  name: universal-robots-client-library
-  aliases: []
-  packages:
-  - bazel:universal-robots-client-library
 - id: universal-stacktrace
   name: universal_stacktrace
   aliases: []
@@ -71253,6 +71424,13 @@ entities:
   aliases: []
   packages:
   - spack:uqtk
+- id: universal-robots-client-library
+  name: ur_client_library
+  aliases:
+  - universal-robots-client-library
+  packages:
+  - bazel:universal-robots-client-library
+  - xmake:ur_client_library
 - id: urdfdom
   name: urdfdom
   aliases: []
@@ -71321,8 +71499,10 @@ entities:
   - vcpkg:usearch
 - id: userspace-rcu-0491cc95
   name: userspace-rcu
-  aliases: []
+  aliases:
+  - userspace_rcu
   packages:
+  - bazel:userspace_rcu
   - conan:userspace-rcu
   - spack:userspace-rcu
 - id: usockets
@@ -71409,10 +71589,12 @@ entities:
   - vcpkg:utfz
 - id: uthash
   name: uthash
-  aliases: []
+  aliases:
+  - libuthash
   packages:
   - bazel:uthash
   - conan:uthash
+  - cppget:libuthash
   - meson:uthash
   - spack:uthash
   - vcpkg:uthash
@@ -71709,6 +71891,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:vcpkg-qmake
+- id: vcpkg-qt-android-gradle
+  name: vcpkg-qt-android-gradle
+  aliases: []
+  packages:
+  - vcpkg:vcpkg-qt-android-gradle
 - id: vcpkg-tool-castxml
   name: vcpkg-tool-castxml
   aliases: []
@@ -73311,8 +73498,10 @@ entities:
   - xmake:xcb-util
 - id: xcb-util-cursor
   name: xcb-util-cursor
-  aliases: []
+  aliases:
+  - libxcb-cursor
   packages:
+  - bazel:libxcb-cursor
   - spack:xcb-util-cursor
   - xmake:xcb-util-cursor
 - id: xcb-util-errors

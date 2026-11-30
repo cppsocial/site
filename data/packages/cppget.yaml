@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: cppget
 repository: https://pkg.cppget.org/1/
-revision: fb6737f069ecc78cca2ba078f9b0ec4158554bb5dd7929c1f88fdea3559e89db
+revision: 661a4d00335f554e62b8a152d8d561a9e378793b38273748cb4ae34fc2891e06
 packages:
 - id: cppget:Eigen
   registry: cppget
@@ -5423,6 +5423,17 @@ packages:
       url: https://pkg.cppget.org/1/testing/angelscript/libangelscript-2.38.0+2.tar.gz
       checksums:
       - sha256:6b289feead8320e555fc2848d68457b90e58642145477531cb7ac49fe82857d3
+  - version: 2.39.0
+    channel: testing
+    description: '<p>The AngelCode Scripting Library, or AngelScript as it is also known, is an\ extremely flexible cross-platform scripting library designed to allow\ applications to extend their functionality through external scripts. It has\ been designed from the beginning to be an easy to use component, both for\ the application programmer and the script writer.</p><p>The official repository for AngelScript is: https://github.com/anjo76/angelsc\ ript</p>'
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/angelscript/libangelscript-2.39.0.tar.gz
+      checksums:
+      - sha256:68ca673e8b87a17fd3074ef6792ca83cd627b563b84bb05399667c054b1e379f
   recipe_url: https://cppget.org/libangelscript
 - id: cppget:libangelscript-addon
   registry: cppget
@@ -5455,6 +5466,18 @@ packages:
       url: https://pkg.cppget.org/1/testing/angelscript/libangelscript-addon-2.38.0+2.tar.gz
       checksums:
       - sha256:a64cb1500e1ae5c843601d6c8112b2f3ee7424e2cf62fb2dfb222a9caa6674ea
+  - version: 2.39.0
+    channel: testing
+    description: '<p>The AngelCode Scripting Library, or AngelScript as it is also known, is an\ extremely flexible cross-platform scripting library designed to allow\ applications to extend their functionality through external scripts. It has\ been designed from the beginning to be an easy to use component, both for\ the application programmer and the script writer.</p><p>The official repository for AngelScript is: https://github.com/anjo76/angelsc\ ript</p>'
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: libangelscript
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/angelscript/libangelscript-addon-2.39.0.tar.gz
+      checksums:
+      - sha256:613ec3dd99cba56440a3ccae843926f2afb389e4606c35bd5805327675a23679
   recipe_url: https://cppget.org/libangelscript-addon
 - id: cppget:libapr1
   registry: cppget
@@ -5944,6 +5967,36 @@ packages:
       checksums:
       - sha256:ba58ec89e9825a968960d6a240f8c55051e8ee557b7821b77239ef0cb967ff33
   recipe_url: https://cppget.org/libb2
+- id: cppget:libbacktrace
+  registry: cppget
+  name: libbacktrace
+  summary: C library for producing symbolic backtraces with debug info
+  description: <p>A C library that may be linked into a C/C++ program to produce symbolic\ backtraces</p><p>Initially written by Ian Lance Taylor &lt;iant@golang.org&gt;.</p>
+  description_format: html
+  licenses:
+  - BSD-3-Clause
+  homepage: https://github.com/ianlancetaylor/libbacktrace
+  repository_url: https://github.com/ianlancetaylor/libbacktrace
+  topics:
+  - debugging, stack trace, DWARF, symbolization
+  - stacktrace dwarf elf unwind symbols
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 1.0.0
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/libbacktrace/libbacktrace-1.0.0.tar.gz
+      checksums:
+      - sha256:7d3e1e638f7173778c4da5fbdbac843418e32d2c7f15923bb3d7189bee41905b
+  recipe_url: https://cppget.org/libbacktrace
 - id: cppget:libbbot
   registry: cppget
   name: libbbot
@@ -20651,6 +20704,36 @@ packages:
       checksums:
       - sha256:04f0d9b9b670473879c56ab35896f3812f8810be184f21e94892db8aa3d71e83
   recipe_url: https://cppget.org/libfcpp
+- id: cppget:libfftw3
+  registry: cppget
+  name: libfftw3
+  summary: Discrete Fourier transform C library
+  description: <p>FFTW is a free collection of fast C routines for computing the Discrete Fourier Transform in one or more dimensions. It includes complex, real, symmetric, and parallel transforms, and can handle arbitrary array sizes efficiently. FFTW is typically faster than other publically-available FFT implementations, and is even competitive with vendor-tuned libraries. (See our web page http://fftw.org/ for extensive benchmarks.) To achieve this performance, FFTW uses novel code-generation and runtime self-optimization techniques (along with many other tricks).</p><p>The doc/ directory contains the manual in texinfo, PDF, info, and HTML formats. Frequently asked questions and answers can be found in the doc/FAQ/ directory in ASCII and HTML.</p>
+  description_format: html
+  licenses:
+  - GPL-2.0-or-later; GNU General Public License v2.0 or later.
+  homepage: https://www.fftw.org/
+  repository_url: https://github.com/fftw/fftw3
+  documentation_url: https://www.fftw.org/fftw3_doc/
+  topics:
+  - discrete Fourier transform, FFT, DFT, DCT, signal processing
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 3.3.10
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/fftw3/libfftw3-3.3.10.tar.gz
+      checksums:
+      - sha256:f169be3ea070007402631776a425e5c54905bc79e7dc65a519809d39996ce706
+  recipe_url: https://cppget.org/libfftw3
 - id: cppget:libfineftp-server
   registry: cppget
   name: libfineftp-server
@@ -21952,6 +22035,33 @@ packages:
       checksums:
       - sha256:28b71740eed97e92c1215dbb5326190625aa5165d58fcd27f20933d7d2565ce5
   recipe_url: https://cppget.org/libhello
+- id: cppget:libhornsignal
+  registry: cppget
+  name: libhornsignal
+  summary: C++ parser and GCOR Rule 5.8.2 catalog for railroad horn signal notation
+  description: <p>libhornsignal is a small C++ library that parses railroad horn and whistle signal notation, checks that a pattern is well-formed, and maps it to the named signals in General Code of Operating Rules (GCOR) Rule 5.8.2, Sounding Whistle.</p><p>The GCOR chart writes a short sound as o and a longer sound as -. A space is just a pause between blasts. The library accepts that chart form (- - o -), a compact form (--o-), typographic dashes, and plain-language tokens such as long long short long. Five or more short sounds in a row are treated as a succession — the emergency warning — because GCOR does not fix the number of shorts for that signal.</p>
+  description_format: html
+  licenses:
+  - MIT
+  homepage: https://gitlab.com/horngun-glossary/libhornsignal
+  repository_url: https://gitlab.com/horngun-glossary/libhornsignal
+  languages:
+  - c++
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 1.0.0
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/libhornsignal/libhornsignal-1.0.0.tar.gz
+      checksums:
+      - sha256:67b68e4af09e2e109f3aef511f983822812957f7bf3e3326ed6a36ab84f486a2
+  recipe_url: https://cppget.org/libhornsignal
 - id: cppget:libiconfontcppheaders
   registry: cppget
   name: libiconfontcppheaders
@@ -26326,6 +26436,8 @@ packages:
   dependencies:
   - bpkg
   - build2
+  - i
+  - nasm
   versions:
   - version: 2.1.3+2
     upstream_version: 2.1.3
@@ -26339,6 +26451,19 @@ packages:
       url: https://pkg.cppget.org/1/stable/libjpeg-turbo/libjpeg-turbo-2.1.3+2.tar.gz
       checksums:
       - sha256:298fcc76a2007780a928145370d8f539de46cb7bf2011346e6bebf983d735e5b
+  - version: 3.2.1
+    channel: testing
+    description: <p>libjpeg-turbo is a JPEG image codec that uses SIMD instructions to accelerate baseline and progressive JPEG compression and decompression on systems with common CPU architectures. On such systems, libjpeg-turbo is generally 2-6x as fast as libjpeg, all else being equal. On other types of systems, libjpeg-turbo can still outperform libjpeg by a significant amount, by virtue of its highly-optimized Huffman coding routines. In many cases, the performance of libjpeg-turbo rivals that of proprietary high-speed JPEG\ codecs.</p><p>libjpeg-turbo implements both the traditional libjpeg API as well as the less powerful but more straightforward TurboJPEG API. libjpeg-turbo also features colorspace extensions that allow it to compress from/decompress to 32-bit and big-endian pixel buffers (RGBX, XBGR, etc.)</p>
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: i
+    - name: nasm
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/libjpeg-turbo/libjpeg-turbo-3.2.1.tar.gz
+      checksums:
+      - sha256:be28070a63083c0464823393bc9a49ae5b167fcc73569056419b5b256dda3031
   recipe_url: https://cppget.org/libjpeg-turbo
 - id: cppget:libjsoncpp
   registry: cppget
@@ -27322,16 +27447,18 @@ packages:
   - bpkg
   - build2
   versions:
-  - version: 2026.3.0
+  - version: 2026.3.0+1
+    upstream_version: 2026.3.0
+    packaging_revision: '1'
     channel: testing
     dependencies:
     - name: bpkg
     - name: build2
     artifacts:
     - kind: registry_package
-      url: https://pkg.cppget.org/1/testing/nvidia-nsight-perf-sdk/libnvperf-2026.3.0.tar.gz
+      url: https://pkg.cppget.org/1/testing/nvidia-nsight-perf-sdk/libnvperf-2026.3.0+1.tar.gz
       checksums:
-      - sha256:23ed3278646aa5621ca59d04d14c38b365983d288fe3cc67ff0e4c23fd774148
+      - sha256:b90b78648cf77e18c7d51b02f74d9a003c5984d561999fc45a7a9f2346d2263a
   recipe_url: https://cppget.org/libnvperf
 - id: cppget:libnvvm
   registry: cppget
@@ -28261,6 +28388,39 @@ packages:
       checksums:
       - sha256:4a8e32d76ea69ee2682a78cdeb4703f43a961ef3ab1ca551e11c29095f6b2ddc
   recipe_url: https://cppget.org/libpdjson5
+- id: cppget:libpdqsort
+  registry: cppget
+  name: libpdqsort
+  summary: Pattern-defeating quicksort C++ library
+  description: <p>Pattern-defeating quicksort (pdqsort) is a novel sorting algorithm that\ combines the fast average case of randomized quicksort with the fast worst case of heapsort, while\ achieving linear time on inputs with certain patterns. pdqsort is an extension and improvement of\ David Mussers introsort. All code is available for free under the zlib license.</p><p>Best Average Worst Memory Stable Deterministic n n log n n log n log n No Yes</p>
+  description_format: html
+  licenses:
+  - Zlib
+  homepage: https://github.com/orlp/pdqsort
+  repository_url: https://github.com/orlp/pdqsort
+  topics:
+  - sort introsort heapsort branchless header-only
+  - 'sorting algorithm, comparison sort, introspective sort, branchless
+
+    partitioning'
+  languages:
+  - c++
+  package_type: lib,binless
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 0.0.1
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/pdqsort/libpdqsort-0.0.1.tar.gz
+      checksums:
+      - sha256:2bba4c495cada6dda0b3018063a0c6b1766b4262f6654c595323a8c06973dcac
+  recipe_url: https://cppget.org/libpdqsort
 - id: cppget:libpkg-config
   registry: cppget
   name: libpkg-config
@@ -28592,6 +28752,67 @@ packages:
       checksums:
       - sha256:ae456a531f99bf609cf533850d74c03c60b43f4173cf10a1089d61b9c621ed70
   recipe_url: https://cppget.org/libpostproc
+- id: cppget:libppqsort
+  registry: cppget
+  name: libppqsort
+  summary: Parallel quicksort C++ library
+  description: '<p>Parallel Pattern Quicksort (PPQSort) is a efficient implementation of\ parallel quicksort algorithm, written by using only the C++20 features\ without using third party libraries (such as Intel TBB). PPQSort draws\ inspiration from pdqsort,\ BlockQuicksort and\ cpp11sort and adds some further\ optimizations.</p><p>Focus on ease of use: Using only C++20 features, header only\ implementation, user-friendly API.</p>'
+  description_format: html
+  licenses:
+  - MIT; MIT License.
+  homepage: https://github.com/GabTux/PPQSort
+  repository_url: https://github.com/gabtux/ppqsort
+  topics:
+  - sort pdqsort multithreading openmp concurrency
+  - sorting algorithm, parallel sorting, parallel algorithms
+  languages:
+  - c++
+  package_type: lib,binless
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 1.0.6
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/ppqsort/libppqsort-1.0.6.tar.gz
+      checksums:
+      - sha256:2f43513ee3b1475500264c25ca5a3efe582ed214fff4d5f351c9bee24e759479
+  recipe_url: https://cppget.org/libppqsort
+- id: cppget:libppqsort-tests
+  registry: cppget
+  name: libppqsort-tests
+  summary: Parallel quicksort C++ library (tests)
+  licenses:
+  - MIT; MIT License.
+  homepage: https://github.com/GabTux/PPQSort
+  repository_url: https://github.com/gabtux/ppqsort
+  languages:
+  - c++
+  package_type: exe
+  dependencies:
+  - bpkg
+  - build2
+  - gmock
+  - gtest
+  versions:
+  - version: 1.0.6
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: gmock
+    - name: gtest
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/ppqsort/libppqsort-tests-1.0.6.tar.gz
+      checksums:
+      - sha256:caa943b70cd8cabf5b3aebd45220ae236288689c8660ccac8870d2003fd0702a
+  recipe_url: https://cppget.org/libppqsort-tests
 - id: cppget:libpq
   registry: cppget
   name: libpq
@@ -28991,6 +29212,35 @@ packages:
       checksums:
       - sha256:273136d282267f34cf062d3b59543313c305803a6b14d3ef6dca2faaeaa2c4c5
   recipe_url: https://cppget.org/libreprocxx
+- id: cppget:librpmalloc
+  registry: cppget
+  name: librpmalloc
+  summary: Lock-free thread-caching memory allocator C library
+  description: <p>This library provides a public domain cross platform lock free thread caching\ 16-byte aligned memory allocator implemented in C. The latest source code is\ always available at https://github.com/mjansson/rpmalloc</p><p>Created by Mattias Jansson (@maniccoder) -\ Discord server for discussions at https://discord.gg/M8BwTQrt6c</p>
+  description_format: html
+  licenses:
+  - Unlicense OR MIT
+  homepage: https://github.com/mjansson/rpmalloc
+  repository_url: https://github.com/mjansson/rpmalloc
+  topics:
+  - memory allocator, malloc replacement, thread caching
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 2.0.1
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/rpmalloc/librpmalloc-2.0.1.tar.gz
+      checksums:
+      - sha256:01723fba0034b4b73152a26d322a14ff697b302da67cadb87831faaecf9025bb
+  recipe_url: https://cppget.org/librpmalloc
 - id: cppget:libsfml-graphics
   registry: cppget
   name: libsfml-graphics
@@ -29432,6 +29682,34 @@ packages:
       checksums:
       - sha256:28c2a2bb544128dc311f1d83e4925f78c6016f81a01bbcc5162fa4d6cd9a4cbd
   recipe_url: https://cppget.org/libspirv-tools
+- id: cppget:libspscqueue
+  registry: cppget
+  name: libspscqueue
+  summary: Single producer single consumer wait-free queue C++ library
+  description: <p>A single-header, wait-free single-producer single-consumer queue written in C++20.</p><p>Why choose SPSCQueue:</p>
+  description_format: html
+  licenses:
+  - MIT
+  homepage: https://github.com/rigtorp/SPSCQueue
+  repository_url: https://github.com/rigtorp/spscqueue
+  languages:
+  - c++
+  package_type: lib,binless
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 2.0.1
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/spscqueue/libspscqueue-2.0.1.tar.gz
+      checksums:
+      - sha256:e815d36a17872ebe3c18579a29acd2abdc3c937fd258f8f0787e686ed1310820
+  recipe_url: https://cppget.org/libspscqueue
 - id: cppget:libsqlite3
   registry: cppget
   name: libsqlite3
@@ -30515,6 +30793,38 @@ packages:
       checksums:
       - sha256:4abbcc6ef03a28bc7a00b931b60c6c807b3de68fe354019c1b2bfb588ec0c69f
   recipe_url: https://cppget.org/libtinystl-tests
+- id: cppget:libtomcrypt
+  registry: cppget
+  name: libtomcrypt
+  summary: Cryptographic toolkit C library
+  description: <p>Previously the git repository contained doc/crypt.pdf for detailed\ documentation. This was changed and the file is now only available from the tarball of the\ appropriate version or from the page https://github.com/libtom/libtomcrypt/releases .</p><p>master:</p>
+  description_format: html
+  licenses:
+  - WTFPL; Do What The F*ck You Want To Public License.
+  - 'other: public domain; Released into the public domain.'
+  homepage: https://www.libtom.net/LibTomCrypt/
+  repository_url: https://github.com/libtom/libtomcrypt
+  topics:
+  - cryptography, encryption, ciphers, hash functions
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - libtommath
+  versions:
+  - version: 1.18.2
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: libtommath
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/libtomcrypt/libtomcrypt-1.18.2.tar.gz
+      checksums:
+      - sha256:923f6d13150fcfa672f34ed8ad5b7a2e9ed1052a1f7afc44161c4e691c313693
+  recipe_url: https://cppget.org/libtomcrypt
 - id: cppget:libtomlplusplus
   registry: cppget
   name: libtomlplusplus
@@ -30569,6 +30879,35 @@ packages:
       checksums:
       - sha256:a2953df6f2ab7bc226644299ec64bae5a1dfd70ecf69ecc0a209f27ad1819c00
   recipe_url: https://cppget.org/libtomlplusplus-tests
+- id: cppget:libtommath
+  registry: cppget
+  name: libtommath
+  summary: Multiple-precision integer arithmetic C library
+  description: <p>This is the git repository for LibTomMath, a free open source portable number theoretic multiple-precision integer\ (MPI) library written entirely in C.</p><p>master:</p>
+  description_format: html
+  licenses:
+  - Unlicense; The Unlicense (public domain).
+  homepage: https://www.libtom.net/LibTomMath/
+  repository_url: https://github.com/libtom/libtommath
+  topics:
+  - multiple-precision arithmetic, bignum, number theory, cryptography
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 1.3.0
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/libtommath/libtommath-1.3.0.tar.gz
+      checksums:
+      - sha256:bd50c1554ad77cdb6227e3ef3768e1f07fbc17d81be93b604b5d5d1207716f84
+  recipe_url: https://cppget.org/libtommath
 - id: cppget:libutf8proc
   registry: cppget
   name: libutf8proc
@@ -30597,6 +30936,37 @@ packages:
       checksums:
       - sha256:47106fde45110f632a28932acb951b9495e5642e5ae25dc752a60e99ae2f0432
   recipe_url: https://cppget.org/libutf8proc
+- id: cppget:libuthash
+  registry: cppget
+  name: libuthash
+  summary: Macro-based hash table and data structure C library
+  description: <p>Documentation for uthash is available at:</p><p>https://troydhanson.github.io/uthash/</p>
+  description_format: html
+  licenses:
+  - BSD-1-Clause; BSD 1-Clause License.
+  homepage: https://troydhanson.github.io/uthash/
+  repository_url: https://github.com/troydhanson/uthash
+  documentation_url: https://troydhanson.github.io/uthash/userguide.html
+  topics:
+  - hash table, linked list, dynamic array, data structures, macros
+  languages:
+  - c
+  package_type: lib,binless
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 2.4.0
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/uthash/libuthash-2.4.0.tar.gz
+      checksums:
+      - sha256:9def0ba0f8835a2f8236a5c45e1ee572b9167314e11bd394654d87fbd2e802ef
+  recipe_url: https://cppget.org/libuthash
 - id: cppget:libuv
   registry: cppget
   name: libuv

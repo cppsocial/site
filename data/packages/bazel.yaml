@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: bazel
 repository: https://github.com/bazelbuild/bazel-central-registry
-revision: 4bed398cbc38695070a12a94d1d5321439d220f9
+revision: 3c08025c64b8395080eece9b78255afb98c8b96e
 packages:
 - id: bazel:abc
   registry: bazel
@@ -32401,6 +32401,25 @@ packages:
       checksums:
       - sha256:3ec0eab8d9bd1b85e23b08f3962ef7632fc3feb29fc0ba49f7b45eadff601179
   recipe_path: modules/behaviortree_ros2/metadata.json
+- id: bazel:bfreis_rules_pulumi
+  registry: bazel
+  name: bfreis_rules_pulumi
+  homepage: https://github.com/bfreis/rules_pulumi
+  repository_url: https://github.com/bfreis/rules_pulumi
+  maintainers:
+  - Bruno Franca dos Reis (@bfreis)
+  dependencies:
+  - platforms
+  versions:
+  - version: 0.2.0
+    dependencies:
+    - name: platforms
+      constraint: 1.1.0
+    artifacts:
+    - url: https://github.com/bfreis/rules_pulumi/releases/download/v0.2.0/rules_pulumi-v0.2.0.zip
+      checksums:
+      - sha256:b53478c368a61cbf4a7e2218f4c3fba74fb6345a088d99c5fd6f31a83954cb8f
+  recipe_path: modules/bfreis_rules_pulumi/metadata.json
 - id: bazel:binutils
   registry: bazel
   name: binutils
@@ -81300,6 +81319,7 @@ packages:
   dependencies:
   - bazel_skylib
   - nasm
+  - package_metadata
   - platforms
   - rules_cc
   - rules_nasm
@@ -81332,6 +81352,29 @@ packages:
       constraint: 1.8.2
     - name: nasm
       constraint: 2.16.03.bcr.2
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.14
+    - name: rules_nasm
+      constraint: 0.5.0
+    - name: rules_perl
+      constraint: 1.0.0
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/briansmith/ring/archive/2723abbca9e83347d82b056d5b239c6604f786df.zip
+      checksums:
+      - sha256:0cb2516b3d506a0d0fefaf1041d8bc4661198f5257ff6340b65c7b384ea6d5cd
+  - version: 0.17.14
+    packaging_revision: '2'
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: nasm
+      constraint: 2.16.03.bcr.2
+    - name: package_metadata
+      constraint: 0.0.15
     - name: platforms
       constraint: 1.0.0
     - name: rules_cc
@@ -83570,6 +83613,30 @@ packages:
       checksums:
       - sha256:d5ebdf858e9885c33d4b3f765006d68bd66e9b002bf4d607ff4317ef9c1aac6a
   recipe_path: modules/capnp-cpp/metadata.json
+- id: bazel:capstone
+  registry: bazel
+  name: capstone
+  homepage: https://www.capstone-engine.org/
+  repository_url: https://github.com/capstone-engine/capstone
+  maintainers:
+  - Andrew Symington (@asymingt)
+  dependencies:
+  - rules_cc
+  - rules_license
+  versions:
+  - version: 6.0.0-alpha.11
+    dependencies:
+    - name: rules_cc
+      constraint: 0.2.22
+    - name: rules_license
+      constraint: 1.0.0
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/capstone-engine/capstone/releases/download/6.0.0-Alpha11/capstone-6.0.0-Alpha11.tar.xz
+      checksums:
+      - sha256:9883a30a139142caaa01694b1cb0f5e2fee6f029f10c60140a03ff1446ddc988
+  recipe_path: modules/capstone/metadata.json
 - id: bazel:cargo_env.bzl
   registry: bazel
   name: cargo_env.bzl
@@ -83584,6 +83651,7 @@ packages:
   - bazel_skylib
   - package_metadata
   - platforms
+  - rules_cc
   - rules_shell
   versions:
   - version: 0.2.4
@@ -83746,6 +83814,30 @@ packages:
     - url: https://github.com/ZiplineTeam/cargo_env.bzl/releases/download/v1.0.0/cargo_env.bzl-v1.0.0.tar.gz
       checksums:
       - sha256:f11188f2123ecb8be64ce137b7e53d0cc3ff7c88d5d95f03c5f7d86c1e164cb3
+  - version: 2.0.0
+    dependencies:
+    - name: aspect_gazelle_prebuilt
+      constraint: 0.0.29
+      kind: dev
+    - name: bazel_lib
+      constraint: 3.8.0
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: bazelrc-preset.bzl
+      constraint: 1.10.0
+      kind: dev
+    - name: package_metadata
+      constraint: 0.0.15
+    - name: platforms
+      constraint: 1.1.0
+    - name: rules_cc
+      constraint: 0.2.17
+    - name: rules_shell
+      constraint: 0.10.0
+    artifacts:
+    - url: https://github.com/ZiplineTeam/cargo_env.bzl/releases/download/v2.0.0/cargo_env.bzl-v2.0.0.tar.gz
+      checksums:
+      - sha256:22d0095f339ec3c33bbf54f6c0887c8b10bda593e27959659bcb08c27b1739c6
   recipe_path: modules/cargo_env.bzl/metadata.json
 - id: bazel:caseyduquettesc_rules_python_pytest
   registry: bazel
@@ -95949,6 +96041,22 @@ packages:
     - url: https://github.com/emscripten-core/emsdk/archive/refs/tags/7.0.0.tar.gz
       checksums:
       - sha256:b2d153874f97b3c41f76b91239407d124c8d22f60a5e1a3f0a4ebc92a44479e4
+  - version: 7.0.1
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.16
+    - name: rules_nodejs
+      constraint: 6.7.3
+    - name: rules_python
+      constraint: 1.8.4
+    artifacts:
+    - url: https://github.com/emscripten-core/emsdk/archive/refs/tags/7.0.1.tar.gz
+      checksums:
+      - sha256:bfd13deac54e4cbefac37aec0277a24f46c33823c17004d99caa62b37f122bf3
   recipe_path: modules/emsdk/metadata.json
 - id: bazel:engflowapis
   registry: bazel
@@ -97597,7 +97705,6 @@ packages:
   dependencies:
   - bazel_skylib
   - package_metadata
-  - platforms
   - rules_cc
   - simdjson
   - simdutf
@@ -97640,6 +97747,24 @@ packages:
     - url: https://github.com/spnda/fastgltf/archive/refs/tags/v1.0.1.tar.gz
       checksums:
       - sha256:8399c5ed2cd90d0aef0704e65c02be59f866a9baf56bdc310cb647a6744ead94
+  - version: 1.0.2
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: package_metadata
+      constraint: 0.0.15
+    - name: rules_cc
+      constraint: 0.2.28
+    - name: simdjson
+      constraint: 5.3.0
+    - name: simdutf
+      constraint: 9.4.0
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/spnda/fastgltf/archive/refs/tags/v1.0.2.tar.gz
+      checksums:
+      - sha256:a0c5eb24f39e1fc5f54f104ca30648856f8618a6d8eaf3fcc15f1c0ac65de073
   recipe_path: modules/fastgltf/metadata.json
 - id: bazel:fastjson
   registry: bazel
@@ -99965,7 +100090,70 @@ packages:
     - url: https://github.com/filmil/upspin/releases/download/v46.5.5/v46.5.5.tar.gz
       checksums:
       - sha256:71f01ad4497d91d7a9e76f8ed53de72bbc9449e7afe17c4a02eac76870f98abd
+  - version: 46.5.6
+    dependencies:
+    - name: gazelle
+      constraint: 0.51.3
+    - name: protobuf
+      constraint: '35.1'
+    - name: rules_android
+      constraint: 0.7.3
+    - name: rules_go
+      constraint: 0.61.1
+    - name: rules_oci
+      constraint: 2.3.0
+      kind: dev
+    - name: rules_pkg
+      constraint: 1.2.0
+      kind: dev
+    - name: rules_proto
+      constraint: 7.1.0
+    compatibility:
+    - '>=8.0.0'
+    artifacts:
+    - url: https://github.com/filmil/upspin/releases/download/v46.5.6/v46.5.6.tar.gz
+      checksums:
+      - sha256:6149bb2c79a932c2a069559a803ef2e302cb7d81d312a064dd96e2828984d43c
   recipe_path: modules/filmil_upspin/metadata.json
+- id: bazel:filmil_upspin_drive
+  registry: bazel
+  name: filmil_upspin_drive
+  homepage: https://github.com/filmil/upspin-gdrive
+  repository_url: https://github.com/filmil/upspin-gdrive
+  maintainers:
+  - Filip Filmar (@filmil)
+  dependencies:
+  - filmil_upspin
+  - gazelle
+  - rules_go
+  versions:
+  - version: 46.1.3
+    dependencies:
+    - name: bazel_lib
+      constraint: 3.3.1
+      kind: dev
+    - name: filmil_upspin
+      constraint: 46.5.3
+    - name: gazelle
+      constraint: 0.51.3
+    - name: platforms
+      constraint: 1.1.0
+      kind: dev
+    - name: rules_go
+      constraint: 0.61.1
+    - name: rules_oci
+      constraint: 2.3.0
+      kind: dev
+    - name: rules_pkg
+      constraint: 1.2.0
+      kind: dev
+    compatibility:
+    - '>=8.0.0'
+    artifacts:
+    - url: https://github.com/filmil/upspin-gdrive/releases/download/v46.1.3/v46.1.3.tar.gz
+      checksums:
+      - sha256:228695f958e552d446525d50c63443b642a9dd1afa7fc2934c2fba4f55c68daa
+  recipe_path: modules/filmil_upspin_drive/metadata.json
 - id: bazel:fire
   registry: bazel
   name: fire
@@ -109616,6 +109804,110 @@ packages:
     - url: https://github.com/googleapis/google-cloud-cpp/archive/refs/tags/v3.14.0.tar.gz
       checksums:
       - sha256:2f5648f6c1c57532d9146b2c22b649f5f68bdcb50932e3610d6885d5a8b6efc8
+  - version: 3.14.1
+    dependencies:
+    - name: abseil-cpp
+      constraint: '20260526.0'
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: boringssl
+      constraint: 0.20251124.0
+    - name: curl
+      constraint: 8.12.0.bcr.2
+    - name: google_benchmark
+      constraint: 1.9.5
+      kind: dev
+    - name: googleapis
+      constraint: 0.0.0-20261103-57aa4dbc
+    - name: googleapis-cc
+      constraint: 1.1.5
+    - name: googleapis-grpc-cc
+      constraint: 1.1.5
+    - name: googletest
+      constraint: 1.17.0.bcr.2
+    - name: grpc
+      constraint: 1.85.4
+    - name: nlohmann_json
+      constraint: 3.12.0.bcr.1
+    - name: opentelemetry-cpp
+      constraint: 1.24.0
+    - name: platforms
+      constraint: 1.1.0
+    - name: protobuf
+      constraint: '35.1'
+    - name: protoc-gen-validate
+      constraint: 1.3.3
+      kind: dev
+    - name: pugixml
+      constraint: '1.15'
+      kind: dev
+    - name: rules_apple
+      constraint: 5.2.0
+    - name: rules_cc
+      constraint: 0.2.17
+    - name: rules_proto
+      constraint: 7.1.0
+    - name: rules_python
+      constraint: 2.4.1
+    - name: yaml-cpp
+      constraint: 0.9.0.bcr.1
+      kind: dev
+    artifacts:
+    - url: https://github.com/googleapis/google-cloud-cpp/archive/refs/tags/v3.14.1.tar.gz
+      checksums:
+      - sha256:e8ed19ddb68755332262b613dea3f98d2a044fceecd7a60d862523b6eba84daf
+  - version: 3.14.2
+    dependencies:
+    - name: abseil-cpp
+      constraint: '20260526.0'
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: boringssl
+      constraint: 0.20251124.0
+    - name: curl
+      constraint: 8.12.0.bcr.2
+    - name: google_benchmark
+      constraint: 1.9.5
+      kind: dev
+    - name: googleapis
+      constraint: 0.0.0-20261103-57aa4dbc
+    - name: googleapis-cc
+      constraint: 1.1.5
+    - name: googleapis-grpc-cc
+      constraint: 1.1.5
+    - name: googletest
+      constraint: 1.17.0.bcr.2
+    - name: grpc
+      constraint: 1.85.4
+    - name: nlohmann_json
+      constraint: 3.12.0.bcr.1
+    - name: opentelemetry-cpp
+      constraint: 1.24.0
+    - name: platforms
+      constraint: 1.1.0
+    - name: protobuf
+      constraint: '35.1'
+    - name: protoc-gen-validate
+      constraint: 1.3.3
+      kind: dev
+    - name: pugixml
+      constraint: '1.15'
+      kind: dev
+    - name: rules_apple
+      constraint: 5.2.0
+    - name: rules_cc
+      constraint: 0.2.17
+    - name: rules_proto
+      constraint: 7.1.0
+    - name: rules_python
+      constraint: 2.4.1
+    - name: yaml-cpp
+      constraint: 0.9.0.bcr.1
+      kind: dev
+    artifacts:
+    - url: https://github.com/googleapis/google-cloud-cpp/archive/refs/tags/v3.14.2.tar.gz
+      checksums:
+      - sha256:156895c3d3c11c78eac4881454715fef01837889bb2d19226b94d66545f53519
   - version: 3.2.0
     dependencies:
     - name: abseil-cpp
@@ -109989,6 +110281,7 @@ packages:
   maintainers:
   - Alex Ghiondea (@alexghiondea)
   - Alvaro Viebrantz (@alvarowolfx)
+  - Colin Moy (@colinmoy)
   - Darren Bolduc (@dbolduc)
   - Scott Hart (@scotthart)
   dependencies:
@@ -118754,6 +119047,40 @@ packages:
     - url: https://github.com/gazebosim/gz-physics/archive/refs/tags/gz-physics8_8.5.0.tar.gz
       checksums:
       - sha256:3e0a2ca7cff8a823023c5fea0ac6ba9eed8d2b385f07a1c114c262d979cc57e9
+  - version: 8.5.1
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.7.1
+    - name: buildifier_prebuilt
+      constraint: 8.2.0.2
+    - name: bullet
+      constraint: 3.26.0-rc0.bcr.1
+    - name: dartsim
+      constraint: 6.13.2.bcr.2
+    - name: eigen
+      constraint: 3.4.0.bcr.3
+    - name: googletest
+      constraint: 1.15.2
+    - name: gz-common
+      constraint: 6.2.1
+    - name: gz-math
+      constraint: 8.1.1.bcr.1
+    - name: gz-plugin
+      constraint: 3.1.0
+    - name: gz-utils
+      constraint: 3.1.1
+    - name: rules_cc
+      constraint: 0.1.2
+    - name: rules_gazebo
+      constraint: 0.0.6
+    - name: rules_license
+      constraint: 1.0.0
+    - name: sdformat
+      constraint: 15.3.0.bcr.2
+    artifacts:
+    - url: https://github.com/gazebosim/gz-physics/archive/refs/tags/gz-physics8_8.5.1.tar.gz
+      checksums:
+      - sha256:dbff0910f1efbe91d20563a09e40ef2a4363969799fbb123a892c2e11060e395
   - version: 9.0.0
     dependencies:
     - name: bazel_skylib
@@ -126345,6 +126672,26 @@ packages:
     - url: https://github.com/Thalhammer/jwt-cpp/releases/download/v0.7.2/jwt-cpp-v0.7.2.tar.gz
       checksums:
       - sha256:7c1b4f767bdd14f727f6114d9e35b761f10d00d6a27ef7650ee8c628f08df27c
+  - version: 0.7.3
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: boringssl
+      constraint: 0.20251124.0
+    - name: nlohmann_json
+      constraint: 3.12.0.bcr.2
+    - name: openssl
+      constraint: 3.5.9.bcr.1
+    - name: package_metadata
+      constraint: 0.0.15
+    - name: rules_cc
+      constraint: 0.2.17
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/Thalhammer/jwt-cpp/releases/download/v0.7.3/jwt-cpp-v0.7.3.tar.gz
+      checksums:
+      - sha256:a1a42bdb432b5a8bb1e3a0bca4c67d3f5c2296effb9cae55df3c248d2674637a
   recipe_path: modules/jwt-cpp/metadata.json
 - id: bazel:jwt_verify_lib
   registry: bazel
@@ -131045,6 +131392,7 @@ packages:
   - '@aschleck'
   dependencies:
   - aspect_bazel_lib
+  - bazel_skylib
   - nlohmann_json
   - platforms
   - rules_cc
@@ -131056,6 +131404,31 @@ packages:
     dependencies:
     - name: aspect_bazel_lib
       constraint: 2.22.5
+    - name: nlohmann_json
+      constraint: 3.12.0.bcr.1
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.19
+    - name: rules_libusb
+      constraint: 0.1.0-rc2.bcr.1
+    - name: rules_license
+      constraint: 1.0.0
+    - name: systemd
+      constraint: 260.1.bcr.1
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/realsenseai/librealsense/archive/refs/tags/v2.57.7.zip
+      checksums:
+      - sha256:9863cb671642867075a21c61bffb5f3063721b6dc6a612ba5f1854698a928a8e
+  - version: 2.57.7
+    packaging_revision: '1'
+    dependencies:
+    - name: aspect_bazel_lib
+      constraint: 2.22.5
+    - name: bazel_skylib
+      constraint: 1.7.1
     - name: nlohmann_json
       constraint: 3.12.0.bcr.1
     - name: platforms
@@ -131297,6 +131670,20 @@ packages:
     - url: https://github.com/jedisct1/libsodium/releases/download/1.0.19-RELEASE/libsodium-1.0.19.tar.gz
       checksums:
       - sha256:018d79fe0a045cca07331d37bd0cb57b2e838c51bc48fd837a1472e50068bbea
+  - version: 1.0.22
+    dependencies:
+    - name: platforms
+      constraint: 0.0.11
+    - name: rules_cc
+      constraint: 0.0.17
+    - name: rules_license
+      constraint: 1.0.0
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz
+      checksums:
+      - sha256:adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349
   recipe_path: modules/libsodium/metadata.json
 - id: bazel:libssh2
   registry: bazel
@@ -132507,6 +132894,53 @@ packages:
       checksums:
       - sha256:113a6f8f614e037ff03cad218cdcbfe307dfc9d909a842b17276a694476ed639
   recipe_path: modules/libxcb/metadata.json
+- id: bazel:libxcb-cursor
+  registry: bazel
+  name: libxcb-cursor
+  homepage: https://xcb.freedesktop.org/
+  maintainers:
+  - Andrew Symington (@asymingt)
+  dependencies:
+  - libxcb
+  - libxcb-image
+  - libxcb-render-util
+  - platforms
+  - rules_cc
+  - rules_cc_autoconf
+  - rules_license
+  versions:
+  - version: 0.1.5
+    dependencies:
+    - name: libxcb
+      constraint: 1.17.0.bcr.3
+    - name: libxcb-image
+      constraint: 0.4.1
+    - name: libxcb-render-util
+      constraint: 0.3.10
+    - name: platforms
+      constraint: 1.1.0
+    - name: rules_cc
+      constraint: 0.2.26
+    - name: rules_cc_autoconf
+      constraint: 0.27.0
+    - name: rules_license
+      constraint: 1.0.0
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://ftp.x.org/pub/individual/xcb/xcb-util-cursor-0.1.5.tar.xz
+      checksums:
+      - sha256:0caf99b0d60970f81ce41c7ba694e5eaaf833227bb2cbcdb2f6dc9666a663c57
+    - url: https://src.fedoraproject.org/repo/pkgs/xcb-util-cursor/xcb-util-cursor-0.1.5.tar.xz/sha512/e2d14c3f0ab117524ba90d1a992b61717ccee04bc9e66c587a6a0f10571f15e89fc5db3413882ca7ce14ebc07b6b7b0a4ddecd59ba910e6ca654ea9b1c705ed5/xcb-util-cursor-0.1.5.tar.xz
+      checksums:
+      - sha256:0caf99b0d60970f81ce41c7ba694e5eaaf833227bb2cbcdb2f6dc9666a663c57
+    - url: https://www.x.org/releases/individual/xcb/xcb-util-cursor-0.1.5.tar.xz
+      checksums:
+      - sha256:0caf99b0d60970f81ce41c7ba694e5eaaf833227bb2cbcdb2f6dc9666a663c57
+    - url: https://xcb.freedesktop.org/dist/xcb-util-cursor-0.1.5.tar.xz
+      checksums:
+      - sha256:0caf99b0d60970f81ce41c7ba694e5eaaf833227bb2cbcdb2f6dc9666a663c57
+  recipe_path: modules/libxcb-cursor/metadata.json
 - id: bazel:libxcb-image
   registry: bazel
   name: libxcb-image
@@ -136829,6 +137263,34 @@ packages:
     - url: https://github.com/bazel-contrib/llvm-project-redist/releases/download/llvmorg-17.0.6/llvm-project-17.0.6.bzl.tar.zst
       checksums:
       - sha256:1db7ca22e2e482c7fde5d290b86473006294ced70cfbbb7cb2253ff6426b0553
+  - version: 19.1.0
+    dependencies:
+    - name: apple_support
+      constraint: 2.6.1
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: gmp
+      constraint: 6.3.0.bcr.5
+    - name: libpfm
+      constraint: 4.13.0
+    - name: mpfr
+      constraint: 4.2.2.bcr.5
+    - name: platforms
+      constraint: 1.1.0
+    - name: rules_cc
+      constraint: 0.2.25
+    - name: rules_python
+      constraint: 1.9.0
+    - name: rules_shell
+      constraint: 0.8.0
+    - name: zlib-ng
+      constraint: 2.3.3.bcr.2
+    - name: zstd
+      constraint: 1.5.7.bcr.3
+    artifacts:
+    - url: https://github.com/bazel-contrib/llvm-project-redist/releases/download/llvmorg-19.1.0/llvm-project-19.1.0.bzl.tar.zst
+      checksums:
+      - sha256:5f01c1dc8e01cb1360a651a9529f39057a1204ef39397fba1ac85a9858036540
   recipe_path: modules/llvm-project/metadata.json
 - id: bazel:lmdb
   registry: bazel
@@ -136858,10 +137320,9 @@ packages:
   - Ambuj Singh Kushwaha (@AAmbuj)
   - RAHUL SUTARIYA (@Rahul-Sutariya)
   dependencies:
-  - gazelle
   - googletest
+  - platforms
   - rules_python
-  - rules_python_gazelle_plugin
   - trlc
   versions:
   - version: 0.13.2
@@ -136928,6 +137389,20 @@ packages:
     - url: https://github.com/bmw-software-engineering/lobster/releases/download/lobster-1.0.6/lobster-1.0.6.tar.gz
       checksums:
       - sha256:6757c48725daf4aab76ce41c6fc0001c5e1d5def3f6b12664794a61c964ef8d3
+  - version: 1.1.1
+    dependencies:
+    - name: googletest
+      constraint: 1.13.0
+    - name: platforms
+      constraint: 0.0.11
+    - name: rules_python
+      constraint: 1.5.1
+    - name: trlc
+      constraint: 3.0.1
+    artifacts:
+    - url: https://github.com/bmw-software-engineering/lobster/releases/download/lobster-1.1.1/lobster-1.1.1.tar.gz
+      checksums:
+      - sha256:24ddc74d4b9c617f299a2cfccc3a2d5f8bf05629164815ff0e9ff5600f7fbe98
   recipe_path: modules/lobster/metadata.json
 - id: bazel:lodepng
   registry: bazel
@@ -141592,6 +142067,43 @@ packages:
     - url: https://mosquitto.org/files/source/mosquitto-2.1.2.tar.gz
       checksums:
       - sha256:fd905380691ac65ea5a93779e8214941829e3d6e038d5edff9eac5fd74cbed02
+  - version: 2.1.2
+    packaging_revision: '3'
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: c-ares
+      constraint: 1.34.9
+    - name: cjson
+      constraint: 1.7.19-0.20240923110858-12c4bf1986c2.bcr.4
+    - name: cunit
+      constraint: 2.1.3
+      kind: dev
+    - name: googletest
+      constraint: 1.17.0.bcr.2
+      kind: dev
+    - name: libmicrohttpd
+      constraint: 1.0.2.bcr.1
+    - name: openssl
+      constraint: 3.5.5.bcr.3
+    - name: platforms
+      constraint: 1.0.0
+    - name: readline
+      constraint: 8.3.bcr.1
+    - name: rules_cc
+      constraint: 0.2.4
+    - name: rules_cc_autoconf
+      constraint: 0.9.0
+    - name: rules_shell
+      constraint: 0.6.1
+    - name: sqlite3
+      constraint: 3.51.2
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://mosquitto.org/files/source/mosquitto-2.1.2.tar.gz
+      checksums:
+      - sha256:fd905380691ac65ea5a93779e8214941829e3d6e038d5edff9eac5fd74cbed02
   recipe_path: modules/mosquitto/metadata.json
 - id: bazel:mp-units
   registry: bazel
@@ -145980,6 +146492,19 @@ packages:
     - url: https://github.com/rimelabs/onnxruntime_prebuilt/releases/download/v0.1.1/onnxruntime_prebuilt-v0.1.1.tar.gz
       checksums:
       - sha256:a9692edc5d39b19eb8d46e43945e02038403d22b08f4ebe28dfbcba942c9cc91
+  - version: 0.2.0
+    dependencies:
+    - name: platforms
+      constraint: 1.1.0
+    - name: rules_pkg
+      constraint: 1.2.0
+    - name: rules_python
+      constraint: 1.9.2
+      kind: dev
+    artifacts:
+    - url: https://github.com/rimelabs/onnxruntime_prebuilt/releases/download/v0.2.0/onnxruntime_prebuilt-v0.2.0.tar.gz
+      checksums:
+      - sha256:8a4530f871d4e6140f6ae2f8cc0217d31f74ce4194b9a0d77c623c5538f7a6d3
   recipe_path: modules/onnxruntime_prebuilt/metadata.json
 - id: bazel:open-inference-protocol
   registry: bazel
@@ -152338,6 +152863,47 @@ packages:
     - url: https://github.com/google/p4-infra/releases/download/20261026.0/p4-infra-release-20261026.zip
       checksums:
       - sha256:b1a034342bcd3c6267c04bb3e61babb14bc089d2b1054e09ef324b327100e518
+  - version: '20261124.0'
+    dependencies:
+    - name: abseil-cpp
+      constraint: '20260107.1'
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: boost.bimap
+      constraint: 1.90.0.bcr.1
+    - name: boost.graph
+      constraint: 1.90.0.bcr.1
+    - name: buildifier_prebuilt
+      constraint: 8.2.1.2
+      kind: dev
+    - name: google_benchmark
+      constraint: 1.9.5
+    - name: googleapis
+      constraint: 0.0.0-20260130-c0fcb356
+    - name: googleapis-cc
+      constraint: 1.0.0
+    - name: googletest
+      constraint: 1.17.0.bcr.2
+    - name: grpc
+      constraint: 1.80.0-pre1
+    - name: gutil
+      constraint: '20260924.0'
+    - name: p4c
+      constraint: 1.2.5.11
+    - name: p4runtime
+      constraint: 1.6.0
+    - name: protobuf
+      constraint: '33.5'
+    - name: rules_cc
+      constraint: 0.2.17
+    - name: rules_license
+      constraint: 1.0.0
+    compatibility:
+    - '>=7.6.0'
+    artifacts:
+    - url: https://github.com/google/p4-infra/releases/download/20261124.0/p4-infra-release-20261124.zip
+      checksums:
+      - sha256:7cc74241a4a1052ee0f7865e11e3e1b46f40e168235f7a63adeb0d8a368fc336
   recipe_path: modules/p4_infra/metadata.json
 - id: bazel:p4c
   registry: bazel
@@ -155120,6 +155686,50 @@ packages:
     - url: https://github.com/google/peregrine/releases/download/v0.1.23/peregrine-v0.1.23.tar.gz
       checksums:
       - sha256:056f9c79abb906b2834fd3f56edb412f54d6423fb5e039967887c62a3fef30e0
+  - version: 0.1.24
+    dependencies:
+    - name: abseil-cpp
+      constraint: '20260817.0'
+    - name: abseil-py
+      constraint: 2.4.0
+    - name: bazel_features
+      constraint: 1.56.0
+    - name: envoy_api
+      constraint: 0.0.0-20261109-0a161d3
+    - name: flatbuffers
+      constraint: 25.12.19.bcr.1
+    - name: fuzztest
+      constraint: 20260629.0.bcr.1
+    - name: google_benchmark
+      constraint: 1.10.0
+    - name: googletest
+      constraint: 1.18.0.bcr.1
+    - name: grpc
+      constraint: 1.85.4
+    - name: nanobind
+      constraint: 3.1.0
+    - name: nanobind_bazel
+      constraint: 3.1.0.bcr.1
+    - name: ncurses
+      constraint: 6.6.20261024
+    - name: platforms
+      constraint: 1.1.0
+    - name: protobuf
+      constraint: '36.2'
+    - name: rules_cc
+      constraint: 0.2.28
+    - name: rules_proto
+      constraint: 7.1.0
+    - name: rules_python
+      constraint: 2.5.1
+    - name: rules_shell
+      constraint: 0.10.0
+    - name: xxhash
+      constraint: 0.8.3.bcr.1
+    artifacts:
+    - url: https://github.com/google/peregrine/releases/download/v0.1.24/peregrine-v0.1.24.tar.gz
+      checksums:
+      - sha256:8ffdb55e2abcf42c21a07358048da0d7d70219bcfcf625fddc00ed04e6cbb4ac
   - version: 0.1.3
     dependencies:
     - name: abseil-cpp
@@ -156457,6 +157067,25 @@ packages:
     - url: https://github.com/raspberrypi/pico-sdk/releases/download/2.3.0/pico-sdk-2.3.0.tar.gz
       checksums:
       - sha256:d8ab6e8da66eb54f7ec2e69e3275036704736ba25d6a11be327ecf4a51e068f4
+  - version: 2.3.1
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.6.1
+    - name: buildifier_prebuilt
+      constraint: 8.5.1.2
+      kind: dev
+    - name: picotool
+      constraint: 2.3.0
+    - name: platforms
+      constraint: 0.0.9
+    - name: rules_cc
+      constraint: 0.0.10
+    - name: rules_python
+      constraint: 0.36.0
+    artifacts:
+    - url: https://github.com/raspberrypi/pico-sdk/releases/download/2.3.1/pico-sdk-2.3.1.tar.gz
+      checksums:
+      - sha256:4cd9f1f36feb34b6853ca866b5e0d977e3d344a361b9b7c94ae383693303591a
   recipe_path: modules/pico-sdk/metadata.json
 - id: bazel:picotool
   registry: bazel
@@ -157793,6 +158422,7 @@ packages:
   - pcre2
   - rules_cc
   - rules_license
+  - zlib
   versions:
   - version: 1.14.2-20250528
     dependencies:
@@ -157815,6 +158445,23 @@ packages:
       constraint: 0.2.0
     - name: rules_license
       constraint: 1.0.0
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/pocoproject/poco/archive/15d987fbb076d5810faf39f1e9a67b5025281bb8.tar.gz
+      checksums:
+      - sha256:4da5068139e0d98444de2ed3c85cb722584e25da5d45ebe63b88f048c5774b00
+  - version: 1.14.2-20250528
+    packaging_revision: '2'
+    dependencies:
+    - name: pcre2
+      constraint: '10.45'
+    - name: rules_cc
+      constraint: 0.2.0
+    - name: rules_license
+      constraint: 1.0.0
+    - name: zlib
+      constraint: 1.3.1.bcr.5
     compatibility:
     - '>=7.2.1'
     artifacts:
@@ -166760,6 +167407,20 @@ packages:
     - url: https://github.com/odygrd/quill/releases/download/v13.1.0/quill-13.1.0.zip
       checksums:
       - sha256:f4dbdc05f4cb65964a46cfd0b0a3f6508cadd9f1022dd50f026bf207d3f5e183
+  - version: 14.0.0
+    dependencies:
+    - name: bazel_features
+      constraint: 1.50.0
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: platforms
+      constraint: 1.1.0
+    - name: rules_cc
+      constraint: 0.2.22
+    artifacts:
+    - url: https://github.com/odygrd/quill/releases/download/v14.0.0/quill-14.0.0.zip
+      checksums:
+      - sha256:29eb5573512f308f46c7df9a5cb09e37bbd66b5b3cbb63b17c7e1b0848a6bc13
   - version: 4.3.0
     dependencies:
     - name: platforms
@@ -169670,6 +170331,28 @@ packages:
       checksums:
       - sha256:e13d0315415d260883bc061e5ab8365c8459d091255afb30bd25f399a31cf84c
   recipe_path: modules/rtipc/metadata.json
+- id: bazel:rtxui
+  registry: bazel
+  name: rtxui
+  homepage: https://github.com/ArthurSonzogni/RTXUI
+  repository_url: https://github.com/arthursonzogni/rtxui
+  maintainers:
+  - Arthur Sonzogni (@ArthurSonzogni)
+  dependencies:
+  - rules_cc
+  versions:
+  - version: 0.1.5
+    dependencies:
+    - name: catch2
+      constraint: 3.15.1
+      kind: dev
+    - name: rules_cc
+      constraint: 0.2.26
+    artifacts:
+    - url: https://github.com/ArthurSonzogni/RTXUI/releases/download/v0.1.5/rtxui-0.1.5.tar.gz
+      checksums:
+      - sha256:5bf80baecb184fcb5fa7399f66dfd5b7d1fa2dc68e1b47c2c12752af52cd0159
+  recipe_path: modules/rtxui/metadata.json
 - id: bazel:ruff_prebuilt
   registry: bazel
   name: ruff_prebuilt
@@ -169851,6 +170534,25 @@ packages:
     - url: https://github.com/RobotLocomotion/ruff_prebuilt/releases/download/0.16.0.1/ruff_prebuilt-0.16.0.1.tar.gz
       checksums:
       - sha256:e5376da186064bec4f9adaa7d65cfaa38e647abfc51364c298da5c40c37e7daa
+  - version: 0.17.6.1
+    dependencies:
+    - name: buildifier_prebuilt
+      constraint: 10.2.0
+      kind: dev
+    - name: platforms
+      constraint: 1.1.0
+    - name: rules_pkg
+      constraint: 1.3.0
+      kind: dev
+    - name: rules_python
+      constraint: 2.5.1
+      kind: dev
+    compatibility:
+    - '>=8.0.1'
+    artifacts:
+    - url: https://github.com/RobotLocomotion/ruff_prebuilt/releases/download/0.17.6.1/ruff_prebuilt-0.17.6.1.tar.gz
+      checksums:
+      - sha256:e1a4885c78d2a0a5263f4b722b48faff8957e7cc4ce1830e004e85a0ad673cf0
   recipe_path: modules/ruff_prebuilt/metadata.json
 - id: bazel:rules_abs
   registry: bazel
@@ -181998,6 +182700,38 @@ packages:
     - url: https://github.com/zegl/rules_codeowners/releases/download/v0.3.1/rules_codeowners-v0.3.1.tar.gz
       checksums:
       - sha256:37dfbdb91f6ad39dfd1edc838216751bdee94a46f8d9f518d4ba09daa2d7fac4
+  - version: 0.3.2
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: protobuf
+      constraint: '33.4'
+      kind: dev
+    - name: rules_shell
+      constraint: 0.8.0
+    - name: stardoc
+      constraint: 0.8.1
+      kind: dev
+    artifacts:
+    - url: https://github.com/zegl/rules_codeowners/releases/download/v0.3.2/rules_codeowners-v0.3.2.tar.gz
+      checksums:
+      - sha256:9710f2df7995ec06f0f4eb3ee62e79c6cd02ddadcc8546a290471faf49f66f5f
+  - version: 0.4.0
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: protobuf
+      constraint: '33.4'
+      kind: dev
+    - name: rules_shell
+      constraint: 0.8.0
+    - name: stardoc
+      constraint: 0.8.1
+      kind: dev
+    artifacts:
+    - url: https://github.com/zegl/rules_codeowners/releases/download/v0.4.0/rules_codeowners-v0.4.0.tar.gz
+      checksums:
+      - sha256:976ee04ba3899997d27b1440ef985648d87dc17da2d7de376eeb95d3213ef775
   recipe_path: modules/rules_codeowners/metadata.json
 - id: bazel:rules_conda
   registry: bazel
@@ -187438,7 +188172,9 @@ packages:
   dependencies:
   - bazel_lib
   - bazel_skylib
+  - icu
   - platforms
+  - rules_cc
   - rules_shell
   versions:
   - version: 0.14.0
@@ -188088,6 +188824,49 @@ packages:
     - url: https://github.com/bazel-contrib/rules_dotnet/releases/download/v0.22.2/rules_dotnet-v0.22.2.tar.gz
       checksums:
       - sha256:ce35dad18db31cd68323b568dc09c689cc6d75ec16eba1510ccd128bb5f1264e
+  - version: 0.23.0
+    dependencies:
+    - name: bazel_ci_rules
+      constraint: 1.0.0
+      kind: dev
+    - name: bazel_lib
+      constraint: 3.0.0
+    - name: bazel_skylib
+      constraint: 1.8.1
+    - name: bazel_skylib_gazelle_plugin
+      constraint: 1.9.0
+      kind: dev
+    - name: dotnet_test_resources_other_repo
+      kind: dev
+    - name: gazelle
+      constraint: 0.51.3
+      kind: dev
+    - name: icu
+      constraint: 78.2.bcr.2
+    - name: llvm
+      constraint: 0.8.19
+      kind: dev
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.19
+    - name: rules_img
+      constraint: 0.3.22
+      kind: dev
+    - name: rules_pkg
+      constraint: 1.1.0
+      kind: dev
+    - name: rules_shell
+      constraint: 0.5.0
+    - name: rules_testing
+      constraint: 0.8.0
+      kind: dev
+    compatibility:
+    - '>=9.0.0'
+    artifacts:
+    - url: https://github.com/bazel-contrib/rules_dotnet/releases/download/v0.23.0/rules_dotnet-v0.23.0.tar.gz
+      checksums:
+      - sha256:aff55abade9f0327149075fbfd0c477c86f7e65a0e087b1dd2797445ecfb4b05
   recipe_path: modules/rules_dotnet/metadata.json
 - id: bazel:rules_doxygen
   registry: bazel
@@ -192839,6 +193618,7 @@ packages:
   - bazel_features
   - bazel_skylib
   - platforms
+  - rules_cc
   - rules_java
   versions:
   - version: 0.10.0
@@ -193225,6 +194005,68 @@ packages:
     - url: https://github.com/sgammon/rules_graalvm/releases/download/v0.11.1/rules_graalvm-0.11.1.zip
       checksums:
       - sha256:e4fa275b062dcd03b1ecb02bb25f01ead512023006a874a5e0c2cb78ba6d8e73
+  - version: 0.12.0
+    dependencies:
+    - name: apple_rules_lint
+      constraint: 0.3.2
+      kind: dev
+    - name: apple_support
+      constraint: 1.15.1
+    - name: aspect_bazel_lib
+      constraint: 1.34.1
+      kind: dev
+    - name: aspect_rules_js
+      constraint: 1.32.0
+      kind: dev
+    - name: bazel_features
+      constraint: 1.0.0
+    - name: bazel_skylib
+      constraint: 1.5.0
+    - name: bazel_skylib_gazelle_plugin
+      constraint: 1.4.2
+      kind: dev
+    - name: buildifier_prebuilt
+      constraint: 6.3.3
+      kind: dev
+    - name: contrib_rules_jvm
+      constraint: 0.18.0
+      kind: dev
+    - name: gazelle
+      constraint: 0.32.0
+      kind: dev
+    - name: platforms
+      constraint: 0.0.10
+    - name: protobuf
+      constraint: '21.7'
+      kind: dev
+    - name: rules_cc
+      constraint: 0.1.1
+    - name: rules_go
+      constraint: 0.41.0
+      kind: dev
+    - name: rules_java
+      constraint: 8.6.1
+    - name: rules_jvm_external
+      constraint: '5.3'
+      kind: dev
+    - name: rules_license
+      constraint: 0.0.7
+      kind: dev
+    - name: rules_nodejs
+      constraint: 6.0.1
+      kind: dev
+    - name: rules_testing
+      constraint: 0.4.0
+      kind: dev
+    - name: stardoc
+      constraint: 0.7.2
+      kind: dev
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/sgammon/rules_graalvm/releases/download/v0.12.0/rules_graalvm-0.12.0.tar.gz
+      checksums:
+      - sha256:d8892d42a54e574f6e64ab10cedc18debbc9a5e463c561384ad7f51711ff8022
   recipe_path: modules/rules_graalvm/metadata.json
 - id: bazel:rules_graphql
   registry: bazel
@@ -195341,6 +196183,27 @@ packages:
       checksums:
       - sha256:5b659c5ddb5d6aeca651cff118e5c314f51b38716c1d564a97c2587711c63668
   recipe_path: modules/rules_helm_oci/metadata.json
+- id: bazel:rules_hugo
+  registry: bazel
+  name: rules_hugo
+  homepage: https://github.com/Vertexwahn/rules_hugo
+  repository_url: https://github.com/vertexwahn/rules_hugo
+  maintainers:
+  - Julian Amann (@Vertexwahn)
+  dependencies:
+  - platforms
+  versions:
+  - version: 0.1.0
+    dependencies:
+    - name: platforms
+      constraint: 1.1.0
+    compatibility:
+    - '>=8.0.0'
+    artifacts:
+    - url: https://github.com/Vertexwahn/rules_hugo/releases/download/0.1.0/rules_hugo-0.1.0.tar.gz
+      checksums:
+      - sha256:e19a630283479baa2f8d9d3c27ebd91a31192a006c168a34ebcdbb953daf0df3
+  recipe_path: modules/rules_hugo/metadata.json
 - id: bazel:rules_idb
   registry: bazel
   name: rules_idb
@@ -196428,6 +197291,26 @@ packages:
     - url: https://github.com/bazel-contrib/rules_img/releases/download/v0.3.26/rules_img-v0.3.26.tar.gz
       checksums:
       - sha256:1b8ef0bedce532f634b07ed7d38be6f8079afe7e9a5209a20c52621281291c5b
+  - version: 0.3.27
+    dependencies:
+    - name: bazel_features
+      constraint: 1.47.0
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: hermetic_launcher
+      constraint: 0.0.17
+    - name: package_metadata
+      constraint: 0.0.10
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_runfiles_group
+      constraint: 0.1.0
+    - name: sha256.bzl
+      constraint: 0.0.1
+    artifacts:
+    - url: https://github.com/bazel-contrib/rules_img/releases/download/v0.3.27/rules_img-v0.3.27.tar.gz
+      checksums:
+      - sha256:fd95cc9e90a24c0050fe52330cbdc99bc4b881c1a7df262b078151d2b5f6f3dc
   - version: 0.3.3
     dependencies:
     - name: bazel_skylib
@@ -196803,6 +197686,43 @@ packages:
       checksums:
       - sha256:7b9ae42d2fb768f488c4a021dca328478094f36d22b93f34745a5936659b1d9a
   recipe_path: modules/rules_img_pull_tool/metadata.json
+- id: bazel:rules_img_sbom
+  registry: bazel
+  name: rules_img_sbom
+  homepage: https://github.com/bazel-contrib/rules_img
+  repository_url: https://github.com/bazel-contrib/rules_img
+  maintainers:
+  - Malte Poll (@malt3)
+  dependencies:
+  - bazel_skylib
+  - platforms
+  - rules_img
+  versions:
+  - version: 0.0.1
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_img
+      constraint: 0.3.27
+    artifacts:
+    - url: https://github.com/bazel-contrib/rules_img/releases/download/rules_img_sbom-v0.0.1/rules_img_sbom-v0.0.1.tar.gz
+      checksums:
+      - sha256:477deb4e3377a21021fdbeef0de4121a361a58f2d56c6db410808ede09503a30
+  - version: 0.0.2
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_img
+      constraint: 0.3.27
+    artifacts:
+    - url: https://github.com/bazel-contrib/rules_img/releases/download/rules_img_sbom-v0.0.2/rules_img_sbom-v0.0.2.tar.gz
+      checksums:
+      - sha256:11dc4777dcd6f0a5c74aaa36ad2cc90baa1339961f12b4de6bc73316cb115a4b
+  recipe_path: modules/rules_img_sbom/metadata.json
 - id: bazel:rules_img_signer_cosign
   registry: bazel
   name: rules_img_signer_cosign
@@ -196824,6 +197744,16 @@ packages:
     - url: https://github.com/bazel-contrib/rules_img/releases/download/rules_img_signer_cosign-v0.0.1/rules_img_signer_cosign-v0.0.1.tar.gz
       checksums:
       - sha256:daa7b4eb5f87e56ac38566d22abd6c0486244b1fded00c5f62edc11a714c7ba6
+  - version: 0.0.2
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: platforms
+      constraint: 1.0.0
+    artifacts:
+    - url: https://github.com/bazel-contrib/rules_img/releases/download/rules_img_signer_cosign-v0.0.2/rules_img_signer_cosign-v0.0.2.tar.gz
+      checksums:
+      - sha256:a8c6b68d9e16693698f7d498df478424859871b42f704cb9095e801c853c9843
   recipe_path: modules/rules_img_signer_cosign/metadata.json
 - id: bazel:rules_img_signer_notation
   registry: bazel
@@ -196834,9 +197764,7 @@ packages:
   - Malte Poll (@malt3)
   dependencies:
   - bazel_skylib
-  - gazelle
   - platforms
-  - rules_go
   versions:
   - version: 0.0.1
     dependencies:
@@ -196852,6 +197780,16 @@ packages:
     - url: https://github.com/bazel-contrib/rules_img/releases/download/rules_img_signer_notation-v0.0.1/rules_img_signer_notation-v0.0.1.tar.gz
       checksums:
       - sha256:956834f6da46505081beb3e933f7ff0417d47b75dfdc15a892789015b0942a10
+  - version: 0.0.2
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: platforms
+      constraint: 1.0.0
+    artifacts:
+    - url: https://github.com/bazel-contrib/rules_img/releases/download/rules_img_signer_notation-v0.0.2/rules_img_signer_notation-v0.0.2.tar.gz
+      checksums:
+      - sha256:1eb7fffecb3580d0b2848338cf59f3d4f3bd52ad00df900efc97149ac37ac598
   recipe_path: modules/rules_img_signer_notation/metadata.json
 - id: bazel:rules_img_tool
   registry: bazel
@@ -197598,6 +198536,28 @@ packages:
     - url: https://github.com/bazel-contrib/rules_img/releases/download/v0.3.26/rules_img_tool-v0.3.26.tar.gz
       checksums:
       - sha256:6b0b725f6c4ed295b0ad3dfbf9d09be3ecd358db4ddf53b5072766bd4d56490c
+  - version: 0.3.27
+    dependencies:
+    - name: bazel_lib
+      constraint: 3.7.2
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: gazelle
+      constraint: 0.54.0
+    - name: googleapis
+      constraint: 0.0.0-20261103-57aa4dbc
+    - name: platforms
+      constraint: 1.1.0
+    - name: protobuf
+      constraint: '36.2'
+    - name: rules_go
+      constraint: 0.65.0
+    - name: rules_img
+      constraint: 0.3.27
+    artifacts:
+    - url: https://github.com/bazel-contrib/rules_img/releases/download/v0.3.27/rules_img_tool-v0.3.27.tar.gz
+      checksums:
+      - sha256:74495e4e4bf512f742f8fbfb7f40450da6e843b9f051836ead8378f4e8bf76f6
   - version: 0.3.3
     dependencies:
     - name: bazel_lib
@@ -203483,11 +204443,12 @@ packages:
   - Spencer Putt (@sputt)
   dependencies:
   - bazel_skylib
+  - bison
+  - flex
+  - ncurses
   - platforms
   - rules_cc
   - rules_cc_autoconf
-  - rules_python
-  - rules_venv
   versions:
   - version: 0.0.1
     dependencies:
@@ -203609,6 +204570,76 @@ packages:
     - url: https://github.com/periareon/rules_kconfig/releases/download/0.1.0/rules_kconfig-0.1.0.tar.gz
       checksums:
       - sha256:14b340b0922cd7d9ac145235e3ace5c6368f411ff56bb8913520c33fe601c817
+  - version: 0.10.0
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: bison
+      constraint: 3.8.2.bcr.13
+    - name: flex
+      constraint: 2.6.4.bcr.10
+    - name: ncurses
+      constraint: 6.6.20261024
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.9
+    - name: rules_cc_autoconf
+      constraint: 0.38.0
+    - name: rules_rust
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_rust_mdbook
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_shell
+      constraint: 0.6.1
+      kind: dev
+    - name: stardoc
+      constraint: 0.8.0
+      kind: dev
+    - name: toolchains_musl
+      constraint: 0.2.0
+      kind: dev
+    artifacts:
+    - url: https://github.com/periareon/rules_kconfig/releases/download/0.10.0/rules_kconfig-0.10.0.tar.gz
+      checksums:
+      - sha256:a9a0f24654ea753b2b2b81c0669400d458ccce939c48a761f8808570bcf5fd22
+  - version: 0.10.1
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: bison
+      constraint: 3.8.2.bcr.13
+    - name: flex
+      constraint: 2.6.4.bcr.10
+    - name: ncurses
+      constraint: 6.6.20261024
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.9
+    - name: rules_cc_autoconf
+      constraint: 0.38.0
+    - name: rules_rust
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_rust_mdbook
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_shell
+      constraint: 0.6.1
+      kind: dev
+    - name: stardoc
+      constraint: 0.8.0
+      kind: dev
+    - name: toolchains_musl
+      constraint: 0.2.0
+      kind: dev
+    artifacts:
+    - url: https://github.com/periareon/rules_kconfig/releases/download/0.10.1/rules_kconfig-0.10.1.tar.gz
+      checksums:
+      - sha256:a18781df38f1d9ac25f91e1bd281dbcb797402b9b9ed83c4f47e0cd2a54c3348
   - version: 0.2.0
     dependencies:
     - name: bazel_skylib
@@ -203849,6 +204880,199 @@ packages:
     - url: https://github.com/periareon/rules_kconfig/releases/download/0.6.1/rules_kconfig-0.6.1.tar.gz
       checksums:
       - sha256:298aed567bf12f8457c8e28d04728908a8e8926b785ca23ccc461856dab10448
+  - version: 0.7.0
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: bison
+      constraint: 3.8.2.bcr.13
+      kind: dev
+    - name: flex
+      constraint: 2.6.4.bcr.10
+      kind: dev
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.9
+    - name: rules_cc_autoconf
+      constraint: 0.35.0
+    - name: rules_python
+      constraint: 1.7.0
+    - name: rules_req_compile
+      constraint: 1.7.1
+      kind: dev
+    - name: rules_rust
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_rust_mdbook
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_shell
+      constraint: 0.6.1
+      kind: dev
+    - name: rules_venv
+      constraint: 0.37.0
+    - name: stardoc
+      constraint: 0.8.0
+      kind: dev
+    artifacts:
+    - url: https://github.com/periareon/rules_kconfig/releases/download/0.7.0/rules_kconfig-0.7.0.tar.gz
+      checksums:
+      - sha256:de24a16913f78ae698be123c0c87d28e0d1a308915c777aa9897b18451caee19
+  - version: 0.8.0
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: bison
+      constraint: 3.8.2.bcr.13
+      kind: dev
+    - name: flex
+      constraint: 2.6.4.bcr.10
+      kind: dev
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.9
+    - name: rules_cc_autoconf
+      constraint: 0.35.0
+    - name: rules_python
+      constraint: 1.7.0
+    - name: rules_req_compile
+      constraint: 1.7.1
+      kind: dev
+    - name: rules_rust
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_rust_mdbook
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_shell
+      constraint: 0.6.1
+      kind: dev
+    - name: rules_venv
+      constraint: 0.37.0
+    - name: stardoc
+      constraint: 0.8.0
+      kind: dev
+    - name: toolchains_musl
+      constraint: 0.2.0
+      kind: dev
+    artifacts:
+    - url: https://github.com/periareon/rules_kconfig/releases/download/0.8.0/rules_kconfig-0.8.0.tar.gz
+      checksums:
+      - sha256:01645ff79b22df9d8e1ba04fdc3b9cc84bccae3b268908b4eca0200c9b2bcc81
+  - version: 0.8.1
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: bison
+      constraint: 3.8.2.bcr.13
+      kind: dev
+    - name: flex
+      constraint: 2.6.4.bcr.10
+      kind: dev
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.9
+    - name: rules_cc_autoconf
+      constraint: 0.35.0
+    - name: rules_python
+      constraint: 1.7.0
+    - name: rules_req_compile
+      constraint: 1.7.1
+      kind: dev
+    - name: rules_rust
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_rust_mdbook
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_shell
+      constraint: 0.6.1
+      kind: dev
+    - name: rules_venv
+      constraint: 0.37.0
+    - name: stardoc
+      constraint: 0.8.0
+      kind: dev
+    - name: toolchains_musl
+      constraint: 0.2.0
+      kind: dev
+    artifacts:
+    - url: https://github.com/periareon/rules_kconfig/releases/download/0.8.1/rules_kconfig-0.8.1.tar.gz
+      checksums:
+      - sha256:8f4f5273a5718292533e1009ca0b8bcf37fd4df2ff1514a3f8d462e579f42438
+  - version: 0.9.0
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: bison
+      constraint: 3.8.2.bcr.13
+    - name: flex
+      constraint: 2.6.4.bcr.10
+    - name: ncurses
+      constraint: 6.6.20261024
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.9
+    - name: rules_cc_autoconf
+      constraint: 0.35.0
+    - name: rules_rust
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_rust_mdbook
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_shell
+      constraint: 0.6.1
+      kind: dev
+    - name: stardoc
+      constraint: 0.8.0
+      kind: dev
+    - name: toolchains_musl
+      constraint: 0.2.0
+      kind: dev
+    artifacts:
+    - url: https://github.com/periareon/rules_kconfig/releases/download/0.9.0/rules_kconfig-0.9.0.tar.gz
+      checksums:
+      - sha256:0e273cc47925aef7b985299f9c9003ffb30ef153c9e254cdd25a73949d4ca7aa
+  - version: 0.9.1
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: bison
+      constraint: 3.8.2.bcr.13
+    - name: flex
+      constraint: 2.6.4.bcr.10
+    - name: ncurses
+      constraint: 6.6.20261024
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.9
+    - name: rules_cc_autoconf
+      constraint: 0.35.0
+    - name: rules_rust
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_rust_mdbook
+      constraint: 0.75.0
+      kind: dev
+    - name: rules_shell
+      constraint: 0.6.1
+      kind: dev
+    - name: stardoc
+      constraint: 0.8.0
+      kind: dev
+    - name: toolchains_musl
+      constraint: 0.2.0
+      kind: dev
+    artifacts:
+    - url: https://github.com/periareon/rules_kconfig/releases/download/0.9.1/rules_kconfig-0.9.1.tar.gz
+      checksums:
+      - sha256:cf33e32248a20f9d6fe71024d7a465f9dafb4fc2a42244fecc4eaacf61cccda2
   recipe_path: modules/rules_kconfig/metadata.json
 - id: bazel:rules_kotlin
   registry: bazel
@@ -208103,6 +209327,32 @@ packages:
     - url: https://github.com/EliSauder/rules_nsis/releases/download/v0.1.1/rules_nsis-v0.1.1.tar.gz
       checksums:
       - sha256:83a75b3e87d0e4b91549eaa1870d44331848162a9cdb8ad48de5d4f34ce69617
+  - version: 0.1.2
+    dependencies:
+    - name: aspect_bazel_lib
+      constraint: 2.22.5
+      kind: dev
+    - name: bazel_lib
+      constraint: 3.8.0
+    - name: bazel_skylib
+      constraint: 1.9.2
+    - name: hermetic_cc_toolchain
+      constraint: 4.3.0
+    - name: package_metadata
+      constraint: 0.0.15
+    - name: platforms
+      constraint: 1.1.0
+    - name: rules_cc
+      constraint: 0.2.28
+      kind: dev
+    - name: rules_python
+      constraint: 2.5.1
+    - name: rules_signing
+      constraint: 0.3.4
+    artifacts:
+    - url: https://github.com/EliSauder/rules_nsis/releases/download/v0.1.2/rules_nsis-v0.1.2.tar.gz
+      checksums:
+      - sha256:c0e822f691586b68a10c42ecae8a99d5758bb359b760916d5ff7d03ea9c713a4
   recipe_path: modules/rules_nsis/metadata.json
 - id: bazel:rules_nu
   registry: bazel
@@ -215045,6 +216295,43 @@ packages:
     - url: https://github.com/jvolkman/rules_pycross/releases/download/v2.2.0/rules_pycross-v2.2.0.tar.gz
       checksums:
       - sha256:c6306dd77b74c3b007fbc3bb7a2c34054212e0cf2920df456616dfea94c9d2da
+  - version: 2.3.0
+    dependencies:
+    - name: bazel_features
+      constraint: 1.11.0
+    - name: bazel_lib
+      constraint: 3.2.0
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: bazel_skylib_gazelle_plugin
+      constraint: 1.5.0
+      kind: dev
+    - name: buildifier_prebuilt
+      constraint: 8.2.1
+      kind: dev
+    - name: gazelle
+      constraint: 0.50.0
+      kind: dev
+    - name: platforms
+      constraint: 0.0.4
+    - name: pypackaging.bzl
+      constraint: 0.4.1
+    - name: rules_cc
+      constraint: 0.2.18
+    - name: rules_python
+      constraint: 1.7.0
+    - name: rules_shell
+      constraint: 0.3.0
+      kind: dev
+    - name: rules_testing
+      constraint: 0.9.0
+      kind: dev
+    - name: toml.bzl
+      constraint: 0.6.1
+    artifacts:
+    - url: https://github.com/jvolkman/rules_pycross/releases/download/v2.3.0/rules_pycross-v2.3.0.tar.gz
+      checksums:
+      - sha256:4c8fc97482eaf7ecf93a94f6253e14881dbc11f7ddfd36064f5114f965be2268
   recipe_path: modules/rules_pycross/metadata.json
 - id: bazel:rules_pycross_backend_maturin
   registry: bazel
@@ -215265,6 +216552,35 @@ packages:
     - url: https://github.com/jvolkman/rules_pycross/releases/download/v2.2.0/rules_pycross-v2.2.0.tar.gz
       checksums:
       - sha256:c6306dd77b74c3b007fbc3bb7a2c34054212e0cf2920df456616dfea94c9d2da
+  - version: 2.3.0
+    dependencies:
+    - name: bazel_features
+      constraint: 1.11.0
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: bazel_skylib_gazelle_plugin
+      constraint: 1.5.0
+      kind: dev
+    - name: gazelle
+      constraint: 0.50.0
+      kind: dev
+    - name: rules_cc
+      constraint: 0.2.18
+    - name: rules_pycross
+      constraint: 2.3.0
+    - name: rules_python
+      constraint: 1.0.0
+    - name: rules_rust
+      constraint: 0.68.0
+    - name: rules_testing
+      constraint: 0.9.0
+      kind: dev
+    - name: toml.bzl
+      constraint: 0.6.1
+    artifacts:
+    - url: https://github.com/jvolkman/rules_pycross/releases/download/v2.3.0/rules_pycross-v2.3.0.tar.gz
+      checksums:
+      - sha256:4c8fc97482eaf7ecf93a94f6253e14881dbc11f7ddfd36064f5114f965be2268
   recipe_path: modules/rules_pycross_backend_maturin/metadata.json
 - id: bazel:rules_pydeps
   registry: bazel
@@ -223201,6 +224517,48 @@ packages:
     - url: https://github.com/quarkusio/quarkus-bazel-rules/releases/download/v1.0.0/rules_quarkus-v1.0.0.tar.gz
       checksums:
       - sha256:bbc6bdc9e396e1ab643f354d679c267332e603d81ca37ef65b5a81227d19b48a
+  - version: 1.0.1
+    dependencies:
+    - name: aspect_rules_lint
+      constraint: 2.5.0
+      kind: dev
+    - name: bazel_lib
+      constraint: 3.0.0
+      kind: dev
+    - name: bazel_skylib
+      constraint: 1.4.1
+    - name: bazel_skylib_gazelle_plugin
+      constraint: 1.9.0
+      kind: dev
+    - name: buildifier_prebuilt
+      constraint: 6.1.2
+      kind: dev
+    - name: gazelle
+      constraint: 0.50.0
+      kind: dev
+    - name: package_metadata
+      constraint: 0.0.5
+    - name: platforms
+      constraint: 0.0.5
+    - name: rules_android
+      constraint: 0.7.1
+      kind: dev
+    - name: rules_cc
+      constraint: 0.2.19
+    - name: rules_go
+      constraint: 0.61.0
+      kind: dev
+    - name: rules_graalvm
+      constraint: 0.11.1
+    - name: rules_java
+      constraint: 9.6.1
+    - name: rules_jvm_external
+      constraint: '6.10'
+      kind: dev
+    artifacts:
+    - url: https://github.com/quarkusio/quarkus-bazel-rules/releases/download/v1.0.1/rules_quarkus-v1.0.1.tar.gz
+      checksums:
+      - sha256:952e5c0e19105959a1c656ea612a94adaf75b0201b73c1d127c5e34ccd7a7364
   recipe_path: modules/rules_quarkus/metadata.json
 - id: bazel:rules_req_compile
   registry: bazel
@@ -224342,6 +225700,23 @@ packages:
     - url: https://github.com/robolectric/robolectric-bazel/releases/download/4.18.1/robolectric-bazel-4.18.1.tar.gz
       checksums:
       - sha256:7db6f2218b993782a7c108ace571f0f08e1c60d1b59d75d43f7d8c3f78facf31
+  - version: 4.19-beta-1
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: buildifier_prebuilt
+      constraint: 10.2.0
+      kind: dev
+    - name: rules_java
+      constraint: 8.16.1
+    - name: rules_python
+      constraint: 0.40.0
+    compatibility:
+    - '>=8.4.2'
+    artifacts:
+    - url: https://github.com/robolectric/robolectric-bazel/releases/download/4.19-beta-1/robolectric-bazel-4.19-beta-1.tar.gz
+      checksums:
+      - sha256:947c752b5b79490b6ec89329f4ef83ec316d191e021580717af0d59d718a34ab
   recipe_path: modules/rules_robolectric/metadata.json
 - id: bazel:rules_rs
   registry: bazel
@@ -243908,6 +245283,32 @@ packages:
     - url: https://github.com/benbirt/rules_tofu/releases/download/v0.6.0/rules_tofu-v0.6.0.tar.gz
       checksums:
       - sha256:e787cff8dfb1319aa09b35d22f2bdcabb18c54c3fbcc2fed4b1fcf9e9e7793a9
+  - version: 0.7.0
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.2
+      kind: dev
+    - name: bazel_style
+      constraint: 0.0.0
+      kind: dev
+    - name: gazelle
+      constraint: 0.40.0
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_bazel_integration_test
+      constraint: 0.37.1
+      kind: dev
+    - name: rules_go
+      constraint: 0.60.0
+    - name: rules_shell
+      constraint: 0.6.1
+      kind: dev
+    compatibility:
+    - '>=8.5.0'
+    artifacts:
+    - url: https://github.com/benbirt/rules_tofu/releases/download/v0.7.0/rules_tofu-v0.7.0.tar.gz
+      checksums:
+      - sha256:9748078a7d20137d2f2f929f6481fd28eba1edcc9af66bffe22876389d6f4661
   recipe_path: modules/rules_tofu/metadata.json
 - id: bazel:rules_tsickle
   registry: bazel
@@ -252557,6 +253958,96 @@ packages:
     - url: https://github.com/dfed/SafeDI/releases/download/2.3.3/SafeDI-2.3.3.tar.gz
       checksums:
       - sha256:08d2d5c4ed0f262c2780eaa78e27f8de8b4cd8f1b38ad8f262aff5f7d08a163e
+  - version: 2.3.5
+    dependencies:
+    - name: apple_support
+      constraint: 2.5.4
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_swift
+      constraint: 3.6.1
+    - name: swift-syntax
+      constraint: 603.0.0.bcr.1
+    - name: swift_argument_parser
+      constraint: 1.7.1
+    artifacts:
+    - url: https://github.com/dfed/SafeDI/releases/download/2.3.5/SafeDI-2.3.5.tar.gz
+      checksums:
+      - sha256:01a7d8f3ad9bc79fffef73b389a27d07809bdb905d8739c6aa3ddd7dc7dc33de
+  - version: 2.4.0
+    dependencies:
+    - name: apple_support
+      constraint: 2.5.4
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_swift
+      constraint: 3.6.1
+    - name: swift-syntax
+      constraint: 603.0.0.bcr.1
+    - name: swift_argument_parser
+      constraint: 1.7.1
+    artifacts:
+    - url: https://github.com/dfed/SafeDI/releases/download/2.4.0/SafeDI-2.4.0.tar.gz
+      checksums:
+      - sha256:42aae36328cd509009e2998f37918c462b41469b19c38d3ac18ee9945c9ebdef
+  - version: 2.4.1
+    dependencies:
+    - name: apple_support
+      constraint: 2.5.4
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_swift
+      constraint: 3.6.1
+    - name: swift-syntax
+      constraint: 603.0.0.bcr.1
+    - name: swift_argument_parser
+      constraint: 1.7.1
+    artifacts:
+    - url: https://github.com/dfed/SafeDI/releases/download/2.4.1/SafeDI-2.4.1.tar.gz
+      checksums:
+      - sha256:59025939a07e863f3565908724fb71c28ce711e3bb533a8dd35141648b2595f5
+  - version: 2.4.2
+    dependencies:
+    - name: apple_support
+      constraint: 2.5.4
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_swift
+      constraint: 3.6.1
+    - name: swift-syntax
+      constraint: 603.0.0.bcr.1
+    - name: swift_argument_parser
+      constraint: 1.7.1
+    artifacts:
+    - url: https://github.com/dfed/SafeDI/releases/download/2.4.2/SafeDI-2.4.2.tar.gz
+      checksums:
+      - sha256:50373953299a2192bd11c0b5311a5a46849bfbdeaf3e73e00aa6c362c75c2d3c
+  - version: 2.4.3
+    dependencies:
+    - name: apple_support
+      constraint: 2.5.4
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_swift
+      constraint: 3.6.1
+    - name: swift-syntax
+      constraint: 603.0.0.bcr.1
+    - name: swift_argument_parser
+      constraint: 1.7.1
+    artifacts:
+    - url: https://github.com/dfed/SafeDI/releases/download/2.4.3/SafeDI-2.4.3.tar.gz
+      checksums:
+      - sha256:5c492824f9ec11219032bfc7f9342678ab836054baeb73b0f0ed99b3102baac0
   recipe_path: modules/safedi/metadata.json
 - id: bazel:safeint
   registry: bazel
@@ -253605,6 +255096,36 @@ packages:
       checksums:
       - sha256:f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f
   recipe_path: modules/sdl3/metadata.json
+- id: bazel:sdl3_mixer
+  registry: bazel
+  name: sdl3_mixer
+  homepage: https://github.com/libsdl-org/SDL_mixer
+  repository_url: https://github.com/libsdl-org/sdl_mixer
+  maintainers:
+  - Z.Liu (@6ziv)
+  dependencies:
+  - package_metadata
+  - platforms
+  - rules_cc
+  - sdl3
+  versions:
+  - version: 3.2.4
+    dependencies:
+    - name: package_metadata
+      constraint: 0.0.13
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.16
+    - name: sdl3
+      constraint: 3.4.16
+    compatibility:
+    - '>=8.0.0'
+    artifacts:
+    - url: https://github.com/libsdl-org/SDL_mixer/releases/download/release-3.2.4/SDL3_mixer-3.2.4.tar.gz
+      checksums:
+      - sha256:182a07c745375e113dc740d43964ff21b0be29f29f59876c4dbc4db3d32f6901
+  recipe_path: modules/sdl3_mixer/metadata.json
 - id: bazel:seastar
   registry: bazel
   name: seastar
@@ -258889,6 +260410,30 @@ packages:
     - url: https://github.com/povik/sv-elab/releases/download/2026-11-09/sv-elab-2026-11-09.tar.gz
       checksums:
       - sha256:771882afecefb64baea757cb42c77e8428f1c70aecfaef38bd87f6b3caef62b2
+  - version: '2026-11-24'
+    dependencies:
+    - name: bazel_skylib
+      constraint: 1.9.0
+    - name: platforms
+      constraint: 1.0.0
+    - name: rules_cc
+      constraint: 0.2.17
+    - name: rules_license
+      constraint: 1.0.0
+    - name: rules_python
+      constraint: 2.0.0
+    - name: rules_shell
+      constraint: 0.6.1
+    - name: sv-lang
+      constraint: 12.1.0.bcr.1
+    - name: yosys
+      constraint: 0.68.bcr.3
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/povik/sv-elab/releases/download/2026-11-24/sv-elab-2026-11-24.tar.gz
+      checksums:
+      - sha256:052e689792238ac6770e7e79a542024274d1413547756d812ffbcc52c7d9c55e
   recipe_path: modules/sv-elab/metadata.json
 - id: bazel:sv-lang
   registry: bazel
@@ -261774,6 +263319,30 @@ packages:
       checksums:
       - sha256:4bd59d41aac03b6c4cf3f6acd8c1c50355a19d2887a140e793da54d40e116913
   recipe_path: modules/tar.bzl/metadata.json
+- id: bazel:taywee_args
+  registry: bazel
+  name: taywee_args
+  homepage: https://github.com/Taywee/args
+  repository_url: https://github.com/taywee/args
+  maintainers:
+  - Julian Amann (@Vertexwahn)
+  dependencies:
+  - package_metadata
+  - rules_cc
+  versions:
+  - version: 6.4.8
+    dependencies:
+    - name: package_metadata
+      constraint: 0.0.15
+    - name: rules_cc
+      constraint: 0.2.28
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/Taywee/args/archive/refs/tags/6.4.8.tar.gz
+      checksums:
+      - sha256:52ecaceb92c3865c8a210091f288b4902e0a08280327a80c4b8d8aec5d7a3bbe
+  recipe_path: modules/taywee_args/metadata.json
 - id: bazel:tcl_lang
   registry: bazel
   name: tcl_lang
@@ -263756,6 +265325,28 @@ packages:
     - url: https://github.com/jvolkman/toml.bzl/releases/download/v0.6.0/toml.bzl-v0.6.0.tar.gz
       checksums:
       - sha256:2f5fa6182b70081441dd292f4f8b810571f9d003f7b243f67fa06a5108fe3370
+  - version: 0.6.1
+    dependencies:
+    - name: bazel_lib
+      constraint: 3.0.0
+      kind: dev
+    - name: bazel_skylib
+      constraint: 1.8.2
+    - name: bazelrc-preset.bzl
+      constraint: 1.8.0
+      kind: dev
+    - name: buildifier_prebuilt
+      constraint: 8.2.1.1
+      kind: dev
+    - name: package_metadata
+      constraint: 0.0.7
+    - name: rules_testing
+      constraint: 0.9.0
+      kind: dev
+    artifacts:
+    - url: https://github.com/jvolkman/toml.bzl/releases/download/v0.6.1/toml.bzl-v0.6.1.tar.gz
+      checksums:
+      - sha256:d265c06119da3083a06d68983438084c022142ed8f965518ce9452984a5ba603
   recipe_path: modules/toml.bzl/metadata.json
 - id: bazel:tomlplusplus
   registry: bazel
@@ -266632,6 +268223,19 @@ packages:
     - url: https://github.com/triton-inference-server/common/archive/ecb874c3126f9f07810f4900d4e7b088fee5eb8c.tar.gz
       checksums:
       - sha256:81e5f9aef14cc70b9c0570e2a465c69d2fdac55ee9c8bc8f729879244cb7a26e
+  - version: 0.0.0-20260505-ecb874c
+    packaging_revision: '1'
+    dependencies:
+    - name: grpc
+      constraint: 1.74.0
+    - name: protobuf
+      constraint: '32.1'
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/triton-inference-server/common/archive/ecb874c3126f9f07810f4900d4e7b088fee5eb8c.tar.gz
+      checksums:
+      - sha256:81e5f9aef14cc70b9c0570e2a465c69d2fdac55ee9c8bc8f729879244cb7a26e
   recipe_path: modules/triton-inference-server-common/metadata.json
 - id: bazel:trlc
   registry: bazel
@@ -266749,6 +268353,22 @@ packages:
     - url: https://github.com/bmw-software-engineering/trlc/releases/download/trlc-3.1.2/trlc-3.1.2.tar.gz
       checksums:
       - sha256:06a560d82f7cb778eb820d243693c3aa560145358064e7ad19ae1010dbfa8213
+  - version: 3.1.3
+    dependencies:
+    - name: aspect_rules_lint
+      constraint: 2.2.0
+      kind: dev
+    - name: buildifier_prebuilt
+      constraint: 8.2.1.1
+      kind: dev
+    - name: rules_python
+      constraint: 1.1.0
+    - name: rules_shell
+      constraint: 0.6.1
+    artifacts:
+    - url: https://github.com/bmw-software-engineering/trlc/releases/download/trlc-3.1.3/trlc-3.1.3.tar.gz
+      checksums:
+      - sha256:814ecc1b1de2dbb88957fb6eb49dd02726df8c86a89bc5fd8711de8c9e8c1855
   recipe_path: modules/trlc/metadata.json
 - id: bazel:trompeloeil
   registry: bazel
@@ -273196,6 +274816,16 @@ packages:
     - url: https://github.com/ibireme/yyjson/archive/refs/tags/0.10.0.tar.gz
       checksums:
       - sha256:0d901cb2c45c5586e3f3a4245e58c2252d6b24bf4b402723f6179523d389b165
+  - version: 0.6.0
+    dependencies:
+    - name: rules_cc
+      constraint: 0.1.1
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/ibireme/yyjson/archive/refs/tags/0.6.0.tar.gz
+      checksums:
+      - sha256:75aa65d2944b3f64ce5918aa3da00f738dc695a0e8e0662de0063aafe1a8662f
   recipe_path: modules/yyjson/metadata.json
 - id: bazel:z3
   registry: bazel
@@ -274412,6 +276042,18 @@ packages:
     - url: https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
       checksums:
       - sha256:eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+  - version: 1.6.0
+    dependencies:
+    - name: platforms
+      constraint: 0.0.8
+    - name: rules_cc
+      constraint: 0.0.10
+    compatibility:
+    - '>=7.2.1'
+    artifacts:
+    - url: https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz
+      checksums:
+      - sha256:2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
   recipe_path: modules/zstd/metadata.json
 - id: bazel:zstd-jni
   registry: bazel

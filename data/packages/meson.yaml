@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: meson
 repository: https://github.com/mesonbuild/wrapdb
-revision: 7b3c93faeb56ba25ace849aa3975db068bdd2f14
+revision: 63da02617d1323a8839a5f76b970981e4f670409
 packages:
 - id: meson:abseil-cpp
   registry: meson
@@ -3473,6 +3473,112 @@ packages:
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/abseil-cpp_20250127.1-1/abseil-cpp.wrap
   - version: '20250814.1'
+    packaging_revision: '3'
+    capabilities:
+    - absl_algorithm_container
+    - absl_any_invocable
+    - absl_bad_any_cast_impl
+    - absl_bad_optional_access
+    - absl_bad_variant_access
+    - absl_base
+    - absl_bind_front
+    - absl_city
+    - absl_civil_time
+    - absl_cleanup
+    - absl_container
+    - absl_cord
+    - absl_cord_internal
+    - absl_cordz_functions
+    - absl_cordz_handle
+    - absl_cordz_info
+    - absl_cordz_sample_token
+    - absl_core_headers
+    - absl_crc
+    - absl_crc32c
+    - absl_debugging
+    - absl_debugging_internal
+    - absl_demangle_internal
+    - absl_die_if_null
+    - absl_examine_stack
+    - absl_exponential_biased
+    - absl_failure_signal_handler
+    - absl_flags
+    - absl_flags_commandlineflag
+    - absl_flags_commandlineflag_internal
+    - absl_flags_config
+    - absl_flags_internal
+    - absl_flags_marshalling
+    - absl_flags_parse
+    - absl_flags_private_handle_accessor
+    - absl_flags_program_name
+    - absl_flags_reflection
+    - absl_flags_usage
+    - absl_flags_usage_internal
+    - absl_flat_hash_map
+    - absl_flat_hash_set
+    - absl_function_ref
+    - absl_graphcycles_internal
+    - absl_hash
+    - absl_hashtablez_sampler
+    - absl_inlined_vector
+    - absl_int128
+    - absl_leak_check
+    - absl_log
+    - absl_log_initialize
+    - absl_log_internal_check_op
+    - absl_log_internal_message
+    - absl_log_severity
+    - absl_low_level_hash
+    - absl_memory
+    - absl_numeric
+    - absl_optional
+    - absl_periodic_sampler
+    - absl_profiling
+    - absl_random
+    - absl_random_bit_gen_ref
+    - absl_random_distributions
+    - absl_random_internal_distribution_test_util
+    - absl_random_internal_platform
+    - absl_random_internal_pool_urbg
+    - absl_random_internal_randen
+    - absl_random_internal_randen_hwaes
+    - absl_random_internal_randen_hwaes_impl
+    - absl_random_internal_randen_slow
+    - absl_random_internal_seed_material
+    - absl_random_random
+    - absl_random_seed_gen_exception
+    - absl_random_seed_sequences
+    - absl_raw_hash_set
+    - absl_raw_logging_internal
+    - absl_scoped_set_env
+    - absl_span
+    - absl_spinlock_wait
+    - absl_stacktrace
+    - absl_status
+    - absl_statusor
+    - absl_str_format
+    - absl_str_format_internal
+    - absl_strerror
+    - absl_string_view
+    - absl_strings
+    - absl_strings_internal
+    - absl_symbolize
+    - absl_synchronization
+    - absl_throw_delegate
+    - absl_time
+    - absl_time_zone
+    - absl_type_traits
+    - absl_types
+    - absl_utility
+    - absl_variant
+    artifacts:
+    - url: https://github.com/abseil/abseil-cpp/releases/download/20250814.1/abseil-cpp-20250814.1.tar.gz
+      checksums:
+      - sha256:1692f77d1739bacf3f94337188b78583cf09bab7e420d2dc6c5605a4f86785a1
+      filename: abseil-cpp-20250814.1.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/abseil-cpp_20250814.1-3/abseil-cpp.wrap
+  - version: '20250814.1'
     packaging_revision: '2'
     capabilities:
     - absl_algorithm_container
@@ -6196,12 +6302,19 @@ packages:
     capabilities:
     - cpp-httplib
     artifacts:
-    - url: https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.67.0.tar.gz
-      checksums:
-      - sha256:be711ddaf7a3655d8f23aa5655709250b24d247aedd4b2629989d18b6164e5be
-      filename: cpp-httplib-0.67.0.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/cpp-httplib_0.67.0-1/cpp-httplib.wrap
+  - version: 0.68.0
+    packaging_revision: '1'
+    capabilities:
+    - cpp-httplib
+    artifacts:
+    - url: https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.68.0.tar.gz
+      checksums:
+      - sha256:637eb1e976c613b035bfa36f158bb4710eb48127da6947c20cda24c19d43f4d8
+      filename: cpp-httplib-0.68.0.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/cpp-httplib_0.68.0-1/cpp-httplib.wrap
   - version: 0.8.9
     packaging_revision: '2'
     capabilities:
@@ -12459,12 +12572,20 @@ packages:
     - inih
     - inireader
     artifacts:
-    - url: https://github.com/benhoyt/inih/archive/r62.tar.gz
-      checksums:
-      - sha256:9c15fa751bb8093d042dae1b9f125eb45198c32c6704cd5481ccde460d4f8151
-      filename: inih-r62.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/inih_r62-1/inih.wrap
+  - version: r63
+    packaging_revision: '1'
+    capabilities:
+    - inih
+    - inireader
+    artifacts:
+    - url: https://github.com/benhoyt/inih/archive/r63.tar.gz
+      checksums:
+      - sha256:5d7967de62c5bfdc4f9f5ab06ce44c9e498bae021c7dac5792c0696e76aa9963
+      filename: inih-r63.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/inih_r63-1/inih.wrap
   recipe_path: subprojects/inih.wrap
 - id: meson:irepeat
   registry: meson
@@ -15204,12 +15325,19 @@ packages:
     capabilities:
     - libnpupnp
     artifacts:
-    - url: https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.1.tar.gz
-      checksums:
-      - sha256:1e6271dd2e641a5b095d994be6976031e5f6b32a22df3bb1988636f51b0f52b7
-      filename: libnpupnp-6.3.1.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/libnpupnp_6.3.1-1/libnpupnp.wrap
+  - version: 6.3.2
+    packaging_revision: '1'
+    capabilities:
+    - libnpupnp
+    artifacts:
+    - url: https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.2.tar.gz
+      checksums:
+      - sha256:eedf9d9d05d048f88200d5226db065c16f7dcc2e3baefb0fed823185fa3fc024
+      filename: libnpupnp-6.3.2.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/libnpupnp_6.3.2-1/libnpupnp.wrap
   recipe_path: subprojects/libnpupnp.wrap
 - id: meson:libobsd
   registry: meson
@@ -18391,6 +18519,17 @@ packages:
   components:
   - magic_enum
   versions:
+  - version: 0.10.0
+    packaging_revision: '1'
+    capabilities:
+    - magic_enum
+    artifacts:
+    - url: https://github.com/Neargye/magic_enum/archive/refs/tags/v0.10.0.tar.gz
+      checksums:
+      - sha256:931ff9bc24e6e0712d524692dc95943b2679048be7e1732b9637134f6f2a58c1
+      filename: magic_enum-0.10.0.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/magic_enum_0.10.0-1/magic_enum.wrap
   - version: 0.8.1
     packaging_revision: '1'
     capabilities:
@@ -18445,10 +18584,6 @@ packages:
     capabilities:
     - magic_enum
     artifacts:
-    - url: https://github.com/Neargye/magic_enum/archive/refs/tags/v0.9.8.tar.gz
-      checksums:
-      - sha256:1e54959a3f3cb675938d858603ad69d0f3f7c82439fc2bf86d7232daec2bd10e
-      filename: magic_enum-0.9.8.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/magic_enum_0.9.8-1/magic_enum.wrap
   recipe_path: subprojects/magic_enum.wrap
@@ -18582,12 +18717,19 @@ packages:
     capabilities:
     - mimalloc
     artifacts:
-    - url: https://github.com/microsoft/mimalloc/archive/refs/tags/v3.5.3.tar.gz
-      checksums:
-      - sha256:3b4a15153a59905995f7070296ed604bb5ccc00cabb8b93446931aff77224d47
-      filename: mimalloc-3.5.3.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/mimalloc_3.5.3-1/mimalloc.wrap
+  - version: 3.7.1
+    packaging_revision: '1'
+    capabilities:
+    - mimalloc
+    artifacts:
+    - url: https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.1.tar.gz
+      checksums:
+      - sha256:8bc9f820eaf3dad3509d7930d80c40512bc51e04989641f892ee64c46b7ab0d8
+      filename: mimalloc-3.7.1.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/mimalloc_3.7.1-1/mimalloc.wrap
   recipe_path: subprojects/mimalloc.wrap
 - id: meson:miniaudio
   registry: meson
@@ -20228,6 +20370,7 @@ packages:
 - id: meson:openssl
   registry: meson
   name: openssl
+  repository_url: https://github.com/openssl/openssl
   components:
   - libcrypto
   - libssl
@@ -20285,10 +20428,6 @@ packages:
     - libssl
     - openssl
     artifacts:
-    - url: https://www.openssl.org/source/openssl-3.0.10.tar.gz
-      checksums:
-      - sha256:1761d4f5b13a1028b9b6f3d4b8e17feb0cedc9370f6afe61d7193d2cdce83323
-      filename: openssl-3.0.10.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/openssl_3.0.10-1/openssl.wrap
   - version: 3.0.2
@@ -20345,6 +20484,32 @@ packages:
     artifacts:
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/openssl_3.0.8-1/openssl.wrap
+  - version: 3.5.9
+    packaging_revision: '2'
+    capabilities:
+    - libcrypto
+    - libssl
+    - openssl
+    artifacts:
+    - url: https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz
+      checksums:
+      - sha256:603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
+      filename: openssl-3.5.9.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/openssl_3.5.9-2/openssl.wrap
+  - version: 3.5.9
+    packaging_revision: '1'
+    capabilities:
+    - libcrypto
+    - libssl
+    - openssl
+    artifacts:
+    - url: https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz
+      checksums:
+      - sha256:603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
+      filename: openssl-3.5.9.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/openssl_3.5.9-1/openssl.wrap
   recipe_path: subprojects/openssl.wrap
 - id: meson:opus
   registry: meson
@@ -25554,12 +25719,19 @@ packages:
     capabilities:
     - tomlplusplus
     artifacts:
-    - url: https://github.com/marzer/tomlplusplus/archive/v3.4.0.tar.gz
-      checksums:
-      - sha256:8517f65938a4faae9ccf8ebb36631a38c1cadfb5efa85d9a72e15b9e97d25155
-      filename: tomlplusplus-3.4.0.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/tomlplusplus_3.4.0-1/tomlplusplus.wrap
+  - version: 3.5.1
+    packaging_revision: '1'
+    capabilities:
+    - tomlplusplus
+    artifacts:
+    - url: https://github.com/marzer/tomlplusplus/archive/v3.5.1.tar.gz
+      checksums:
+      - sha256:4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b
+      filename: tomlplusplus-3.5.1.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/tomlplusplus_3.5.1-1/tomlplusplus.wrap
   recipe_path: subprojects/tomlplusplus.wrap
 - id: meson:tracy
   registry: meson
@@ -26299,6 +26471,13 @@ packages:
     artifacts:
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/vulkan-headers_1.4.346-1/vulkan-headers.wrap
+  - version: 1.4.368
+    packaging_revision: '1'
+    capabilities:
+    - VulkanHeaders
+    artifacts:
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/vulkan-headers_1.4.368-1/vulkan-headers.wrap
   recipe_path: subprojects/vulkan-headers.wrap
 - id: meson:vulkan-memory-allocator
   registry: meson
@@ -27272,12 +27451,19 @@ packages:
     capabilities:
     - zpp_bits
     artifacts:
-    - url: https://github.com/eyalz800/zpp_bits/archive/refs/tags/v4.5.1.tar.gz
-      checksums:
-      - sha256:2589469c86700264e4746b3efb0319b6911f2b9899fbd7cefddb6a01a7001f3b
-      filename: zpp_bits-4.5.1.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/zpp_bits_4.5.1-1/zpp_bits.wrap
+  - version: 4.7.7
+    packaging_revision: '1'
+    capabilities:
+    - zpp_bits
+    artifacts:
+    - url: https://github.com/eyalz800/zpp_bits/archive/refs/tags/v4.7.7.tar.gz
+      checksums:
+      - sha256:cb813308e51ad1922c6578759202927c3efa4588227fd9f182934bf1f38ecd4c
+      filename: zpp_bits-4.7.7.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/zpp_bits_4.7.7-1/zpp_bits.wrap
   recipe_path: subprojects/zpp_bits.wrap
 - id: meson:zstd
   registry: meson
@@ -27340,10 +27526,6 @@ packages:
     capabilities:
     - libzstd
     artifacts:
-    - url: https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
-      checksums:
-      - sha256:eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
-      filename: zstd-1.5.7.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/zstd_1.5.7-3/zstd.wrap
   - version: 1.5.7
@@ -27351,10 +27533,6 @@ packages:
     capabilities:
     - libzstd
     artifacts:
-    - url: https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
-      checksums:
-      - sha256:eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
-      filename: zstd-1.5.7.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/zstd_1.5.7-2/zstd.wrap
   - version: 1.5.7
@@ -27362,12 +27540,19 @@ packages:
     capabilities:
     - libzstd
     artifacts:
-    - url: https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
-      checksums:
-      - sha256:eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
-      filename: zstd-1.5.7.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/zstd_1.5.7-1/zstd.wrap
+  - version: 1.6.0
+    packaging_revision: '1'
+    capabilities:
+    - libzstd
+    artifacts:
+    - url: https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz
+      checksums:
+      - sha256:2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
+      filename: zstd-1.6.0.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/zstd_1.6.0-1/zstd.wrap
   recipe_path: subprojects/zstd.wrap
 - id: meson:zycore
   registry: meson

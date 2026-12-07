@@ -1,5 +1,72 @@
 # Maintained by meta-updater youtube. Manual edits are preserved.
 # Set hidden: true and retain only video_id to suppress an item.
+- video_id: y3N25cHE8fc
+  title: Coroutines (wonder)land - Damir Ljubic - Meeting C++ 2026
+  url: https://www.youtube.com/watch?v=y3N25cHE8fc
+  published: 2026-12-06 10:00:25+00:00
+  updated: 2026-12-06 10:00:25+00:00
+  description: "Coroutines (wonder)land - Damir Ljubic \nMeeting C++ 2026: https://meetingcpp.com/2026\nSlides: https://slides.meetingcpp.com\nSurvey: https://survey.meetingcpp.com\n\nI’ll give a practical example of using coroutines in socket-based communication.\n\nThe precondition: I've developed the fully functional library for the purpose of my book: \"Infotainment Development on Android\".\n\nWe will redesign the receiver component, common for both endpoints – for handling the data exchange.\n\nWe will start with naïve approach – trying directly to replace existing code with coroutine and explain why this is\n\nan antipattern. Then we will redesign the receiver to be coroutines “friendly” and how we can reimplement\n\nthe Server and Client components – to handle multiple connections within a single thread, instead of having one receiver\n\nthread per connection.\n\nThen, we will also try to employ a new asynchronous mechanism introduced with C++26: Sender/Receiver library and executors,\
+    \ to see how we can leverage this to reimplement the receiver part and compare it with previous solutions.\n\nWe will also explore how we can employ custom allocators to override the coroutine default allocation strategy – allocation on the heap.\n\nI’ll describe the implementation, starting with the fixed-size stack allocator – as internal memory storage on the stack, and how to build the pool of fixed-size allocators of different sizes on top of it. We will wrap this implementation into\n\nstd::pmr::memory_resource interface to have polymorphic, type-erased allocator that can be used in most generic way - along with std::pmr containers. We will use it to override the coroutine default allocation strategy, allocating memory primarily on the stack, with fallback strategy – allocating on the heap, only when the capacity of the internal stack storage is exhausted."
+  thumbnail_url: https://i2.ytimg.com/vi/y3N25cHE8fc/hqdefault.jpg
+- video_id: _qGOijkWh8o
+  title: Zero Cost Scripting Languages For Game Engines With C++26 reflection - Koen Samyn - Meeting C++26
+  url: https://www.youtube.com/watch?v=_qGOijkWh8o
+  published: 2026-12-04 14:00:02+00:00
+  updated: 2026-12-06 02:29:20+00:00
+  description: 'Meeting C++ 2026: Cost Scripting Languages For Game Engines With C++26 reflection - Koen Samyn
+
+    Slides: https://slides.meetingcpp.com
+
+    Survey: https://survey.meetingcpp.com
+
+
+    Scripting in a C++ game engine should not cost you the engine''s native performance. This talk shows how C++26 static reflection and std::meta::substitute in particular can lift a scripting language''s bytecode into C++ template structures that the compiler optimizes away entirely, collapsing the interpreter dispatch loop into the same machine code you''d write by hand.
+
+    Scripting languages like AngelScript and Lua are invaluable in C++ engines: they give designers a fast iteration loop without rebuilding the engine. But they come with a paradox. The engine you chose for raw performance now spends cycles on every frame interpreting a slower language, juggling a software stack and checking types at runtime.
+
+    We will walk through the technique step by step, starting from a plain bytecode interpreter and ending at a fully reflected program where a scripted sum compiles to mov eax, 45; ret. Along the way you''ll learn the core C++26 reflection primitives, how to assemble byte code into structural templates like block and loop, and how these techniques generalize to embedding any stack or register based scripting language in your engine with zero runtime overhead.'
+  thumbnail_url: https://i4.ytimg.com/vi/_qGOijkWh8o/hqdefault.jpg
+- video_id: 8Y8NbVYL1ws
+  title: Distributed programming with coroutines and asynchronous communication framework - J. Vanslembrouk
+  url: https://www.youtube.com/watch?v=8Y8NbVYL1ws
+  published: 2026-12-02 15:00:04+00:00
+  updated: 2026-12-02 15:00:04+00:00
+  description: 'Meeting C++ 2026: Programming with coroutines and asynchronous communication framework - Johan Vanslembrouk
+
+    Slides: https://slides.meetingcpp.com
+
+    Survey: https://survey.meetingcpp.com
+
+
+    This presentation will demonstrate how asynchronous communication frameworks, such as Boost ASIO, Qt, gRPC, ROS2, TAO, Windows overlapped IO, libevent, curl, and proprietary frameworks, can be used with a single coroutine library to write responsive, distributed applications in a uniform synchronous style.
+
+
+    The presentation will compare examples written with a subset of these frameworks, more in particular, Boost ASIO, Qt and gRPC. For each framework, I will compare an example that does not use coroutines with an example that uses coroutines, and (if supported by the framework) with an example that uses synchronous calls. With some frameworks, it is possible to maintain a synchronous coding style without the use of coroutines, in other frameworks, coroutines are indispensable to obtain this objective.
+
+
+    Cannot choose between using eager and lazy start coroutines or between eager and lazy start input/output operations? No problem. I will show how the same application code can be compiled in four different ways, so that you can compare the behaviour and performance of the four executables before committing to a configuration.
+
+
+    The applications that use coroutines are easier to write and are more readable, maintainable and extensible than applications not using coroutines. The reason is that the C++ compiler does a lot of the hard work that programmers otherwise must do themselves.
+
+
+    The source code of all examples is available on GitHub and runs on Windows 10/11 and on Ubuntu 22.04/24.04 or similar.'
+  thumbnail_url: https://i1.ytimg.com/vi/8Y8NbVYL1ws/hqdefault.jpg
+- video_id: cgGubwpjCOA
+  title: On Reading Source Code - Patrice Roy - Meeting C++ 2026
+  url: https://www.youtube.com/watch?v=cgGubwpjCOA
+  published: 2026-11-30 15:00:25+00:00
+  updated: 2026-12-02 23:50:13+00:00
+  description: 'On Reading Source Code - Patrice Roy - Meeting C++ 2026
+
+
+    Talk details:
+
+    One task all programmers face, no matter what their language of choice is, is reading code. It''s a skill we take for granted after a while, as we gain experience, but it''s also a skill that is difficult to hone and develop.
+
+
+    In this talk, we will try to understand how one can get better at reading source code, gaining an understanding of what that code means, and then leverage that skill for better refactoring and debugging, all of this from the perspective of the C++ language.'
+  thumbnail_url: https://i4.ytimg.com/vi/cgGubwpjCOA/hqdefault.jpg
 - video_id: -fg2P_F3iBo
   title: A Declarative Startup Model for Cortex M Microcontrollers - Alexey Karelin - Meeting C++ 2026
   url: https://www.youtube.com/watch?v=-fg2P_F3iBo

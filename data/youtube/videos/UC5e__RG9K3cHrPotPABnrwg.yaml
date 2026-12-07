@@ -1,5 +1,196 @@
 # Maintained by meta-updater youtube. Manual edits are preserved.
 # Set hidden: true and retain only video_id to suppress an item.
+- video_id: HGzxNacwEZ4
+  title: 'Lightning Talk: `std::execution` With Tail Calls - Jonathan Müller - C++Now 2026'
+  url: https://www.youtube.com/watch?v=HGzxNacwEZ4
+  published: 2026-12-06 16:00:30+00:00
+  updated: 2026-12-06 16:00:33+00:00
+  description: 'https://www.cppnow.org
+
+    ---
+
+
+    Lightning Talk: `std::execution` With Tail Calls - Jonathan Müller - C++Now 2026
+
+    ---
+
+
+    In `std::exeuction` senders send values to a receiver by calling `set_value`/`set_error`/`set_stopped` - they send values by *calling* `set_value`/`set_error`/`set_stopped`.If each step of the computation involves at least one function call, the stack quickly blows up, and loops are pretty much impossible without forcing a trampoline scheduler in there.
+
+
+    What if they used tail calls instead? Then you would not push additional stack frames.
+
+
+    Let''s see how it could look.
+
+    ---
+
+
+    think-cell develops one of the world’s leading PowerPoint applications, with C++ at the core of everything we build, from layout algorithms to deep integration with Microsoft Office. Interested in working on challenging C++ problems with real-world impact? Explore our open roles: https://www.think-cell.com/en/career/tech
+
+    ---
+
+
+    Jonathan Müller
+
+
+    Jonathan is a Software Engineer at LSEG. There he develops low-latency market data feed handlers in C++ for high-frequency trading applications. Previously, he maintained think-cell’s core C++ libraries built around a custom range implementation.
+
+
+    He is also the chair of the std::ranges study group in the C++ standardization committee, a frequent speaker at conferences and universities, and the author of multiple open-source C++ libraries.
+
+    ---
+
+
+    C++Now is an annual onsite international C++ programming and coding conference held in Aspen, Colarado. For all C++ developers, C++ software engineers and those involved with the C++ language, CppNow provides an indepth and technical content provided by the best and brightest C++ experts of the C++ world.
+
+    Annual CppNow Conference - https://www.cppnow.org
+
+    https://www.linkedin.com/company/cppnow
+
+    https://twitter.com/cppnow
+
+    https://www.facebook.com/CppNow
+
+    https://www.reddit.com/r/CppNow
+
+    https://mastodon.social/@cppnow
+
+    Video Sponsors: Bloomberg
+
+    ---
+
+
+    Videos Filmed & Edited By Bash Films: https://bashfilms.com/
+
+    YouTube Channel Managed & Optimized By Digital Medium Ltd: https://events.digital-medium.co.uk
+
+    ---
+
+
+    #boost #cpp #cplusplus #programming #coding #softwareengineering #softwaredeveloper #code #cplusplusprogramming #cplusplustutorial #cplus #softwaredevelopment #coder #talk'
+  thumbnail_url: https://i1.ytimg.com/vi/HGzxNacwEZ4/hqdefault.jpg
+- video_id: sQ3eyn4zYTA
+  title: 'Lightning Talk: I’m Not Unreasonable for Expecting Functions to Return - Robert Leahy - C++Now 2026'
+  url: https://www.youtube.com/watch?v=sQ3eyn4zYTA
+  published: 2026-12-04 16:00:31+00:00
+  updated: 2026-12-05 18:33:50+00:00
+  description: 'https://www.cppnow.org
+
+    ---
+
+
+    Lightning Talk: user_data Is a Return Address Or: - I’m Not Unreasonable for Expecting Functions to Return - Robert Leahy - C++Now 2026
+
+    ---
+
+
+    In synchronous code, a function call either returns or throws. This expectation underpins how we reason about control flow: every call has a corresponding return, and programs remain understandable because of it.
+
+
+    In asynchronous systems, this structure is projected into submission and completion. In io_uring, user_data acts as a return address, and completion queue entries perform the return. However, the mechanisms required to drive completion, such as io_uring_enter or eventfd, can fail in ways that leave it unclear whether a completion will ever be observed. When the system reports that a completion was discarded, there is no meaningful way to recover or reconstruct the missing return.
+
+
+    This talk examines the consequences of that loss. It argues that once the correspondence between calls and returns is broken, the program can no longer be reasoned about in a structured way. In such cases, failure is not something to handle, but something to terminate on. The result is a simple but uncomfortable conclusion: asynchronous systems must preserve exactly-once completion, or give up on correctness entirely.
+
+
+    ---
+
+
+    think-cell develops one of the world’s leading PowerPoint applications, with C++ at the core of everything we build, from layout algorithms to deep integration with Microsoft Office. Interested in working on challenging C++ problems with real-world impact? Explore our open roles: https://www.think-cell.com/en/career/tech
+
+    ---
+
+
+    Robert Leahy
+
+
+    Robert is a graduate of the University of Victoria where he specialized in graphics, gaming, and digital geometry processing. After spending 4.5 years in full stack web development he pivoted to financial infrastructure in late 2016 whereafter he spent nearly nine years at a start up working on next generation financial market data storage and retrieval mechanisms. In 2019 he became involved in the ISO C++ committee with a particular focus on library evolution. Since summer 2025 he has worked as a core developer at Hudson River Trading.
+
+    ---
+
+
+    C++Now is an annual onsite international C++ programming and coding conference held in Aspen, Colarado. For all C++ developers, C++ software engineers and those involved with the C++ language, CppNow provides an indepth and technical content provided by the best and brightest C++ experts of the C++ world.
+
+    Annual CppNow Conference - https://www.cppnow.org
+
+    https://www.linkedin.com/company/cppnow
+
+    https://twitter.com/cppnow
+
+    https://www.facebook.com/CppNow
+
+    https://www.reddit.com/r/CppNow
+
+    https://mastodon.social/@cppnow
+
+    Video Sponsors: Bloomberg
+
+    ---
+
+
+    Videos Filmed & Edited By Bash Films: https://bashfilms.com/
+
+    YouTube Channel Managed & Optimized By Digital Medium Ltd: https://events.digital-medium.co.uk
+
+    ---
+
+
+    #boost #cpp #cplusplus #programming #coding #softwareengineering #softwaredeveloper #code #cplusplusprogramming #cplusplustutorial #cplus #softwaredevelopment #coder #talk'
+  thumbnail_url: https://i4.ytimg.com/vi/sQ3eyn4zYTA/hqdefault.jpg
+- video_id: 9Wp-RRmOz98
+  title: 'Lightning Talk: Building Presentations in slidev - Matt Kulukundis  - C++Now 2026'
+  url: https://www.youtube.com/watch?v=9Wp-RRmOz98
+  published: 2026-12-01 16:07:58+00:00
+  updated: 2026-12-05 20:52:45+00:00
+  description: 'https://www.cppnow.org
+
+    ---
+
+
+    Lightning Talk: Building Presentations in slidev - Matt Kulukundis  - C++Now 2026
+
+    ---
+
+
+    Building presentations in slidev
+
+    ---
+
+
+    think-cell develops one of the world’s leading PowerPoint applications, with C++ at the core of everything we build, from layout algorithms to deep integration with Microsoft Office. Interested in working on challenging C++ problems with real-world impact? Explore our open roles: https://www.think-cell.com/en/career/tech
+
+    ---
+
+
+    C++Now is an annual onsite international C++ programming and coding conference held in Aspen, Colarado. For all C++ developers, C++ software engineers and those involved with the C++ language, CppNow provides an indepth and technical content provided by the best and brightest C++ experts of the C++ world.
+
+    Annual CppNow Conference - https://www.cppnow.org
+
+    https://www.linkedin.com/company/cppnow
+
+    https://twitter.com/cppnow
+
+    https://www.facebook.com/CppNow
+
+    https://www.reddit.com/r/CppNow
+
+    https://mastodon.social/@cppnow
+
+    Video Sponsors: Bloomberg
+
+    ---
+
+
+    Videos Filmed & Edited By Bash Films: https://bashfilms.com/
+
+    YouTube Channel Managed & Optimized By Digital Medium Ltd: https://events.digital-medium.co.uk
+
+    ---
+
+
+    #boost #cpp #cplusplus #programming #coding #softwareengineering #softwaredeveloper #code #cplusplusprogramming #cplusplustutorial #cplus #softwaredevelopment #coder #talk'
+  thumbnail_url: https://i2.ytimg.com/vi/9Wp-RRmOz98/hqdefault.jpg
 - video_id: vNVtvGRx_84
   title: 'Lightning Talk: Run-time Template Parameters - Sort Of - Braden Ganetsky - C++Now 2026'
   url: https://www.youtube.com/watch?v=vNVtvGRx_84

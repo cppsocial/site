@@ -468,6 +468,11 @@ entities:
   aliases: []
   packages:
   - spack:akantu
+- id: akasha
+  name: akasha
+  aliases: []
+  packages:
+  - conan:akasha
 - id: aklomp-base64
   name: aklomp-base64
   aliases:
@@ -2859,6 +2864,7 @@ entities:
   name: bash
   aliases: []
   packages:
+  - bazel:bash
   - spack:bash
 - id: bash-completion
   name: bash-completion
@@ -3062,6 +3068,7 @@ entities:
   name: bc
   aliases: []
   packages:
+  - bazel:bc
   - spack:bc
   - xmake:bc
 - id: bc-crunch
@@ -3542,6 +3549,7 @@ entities:
   name: bitserializer
   aliases: []
   packages:
+  - bazel:bitserializer
   - conan:bitserializer
   - vcpkg:bitserializer
 - id: bitsery
@@ -4107,8 +4115,10 @@ entities:
 - id: boost-decimal
   name: boost-decimal
   aliases:
+  - boost.decimal
   - libboost-decimal
   packages:
+  - bazel:boost.decimal
   - cppget:libboost-decimal
   - vcpkg:boost-decimal
 - id: boost-describe
@@ -4275,8 +4285,10 @@ entities:
   - vcpkg:boost-graph
 - id: boost-graph-parallel
   name: boost-graph-parallel
-  aliases: []
+  aliases:
+  - boost.graph_parallel
   packages:
+  - bazel:boost.graph_parallel
   - vcpkg:boost-graph-parallel
 - id: boost-hash2
   name: boost-hash2
@@ -4525,8 +4537,10 @@ entities:
   - vcpkg:boost-mp11
 - id: boost-mpi
   name: boost-mpi
-  aliases: []
+  aliases:
+  - boost.mpi
   packages:
+  - bazel:boost.mpi
   - vcpkg:boost-mpi
 - id: boost-mpl
   name: boost-mpl
@@ -4763,8 +4777,10 @@ entities:
   - vcpkg:boost-property-map
 - id: boost-property-map-parallel
   name: boost-property-map-parallel
-  aliases: []
+  aliases:
+  - boost.property_map_parallel
   packages:
+  - bazel:boost.property_map_parallel
   - vcpkg:boost-property-map-parallel
 - id: boost-property-tree
   name: boost-property-tree
@@ -6428,6 +6444,11 @@ entities:
   aliases: []
   packages:
   - bazel:cel-c
+- id: cel-conformance
+  name: cel-conformance
+  aliases: []
+  packages:
+  - bazel:cel-conformance
 - id: cel-cpp
   name: cel-cpp
   aliases: []
@@ -6836,9 +6857,11 @@ entities:
   - hunter:chromium_zlib
   - xmake:chromium_zlib
 - id: chronoengine
-  name: chronoengine
-  aliases: []
+  name: chrono
+  aliases:
+  - chronoengine
   packages:
+  - spack:chrono
   - vcpkg:chronoengine
 - id: chrony
   name: chrony
@@ -7883,6 +7906,7 @@ entities:
   name: consteig
   aliases: []
   packages:
+  - conan:consteig
   - vcpkg:consteig
 - id: constexpr
   name: constexpr
@@ -8707,11 +8731,6 @@ entities:
   aliases: []
   packages:
   - cppget:crashpad-tools
-- id: crashrpt
-  name: crashrpt
-  aliases: []
-  packages:
-  - vcpkg:crashrpt
 - id: crashup
   name: crashup
   aliases: []
@@ -13350,6 +13369,11 @@ entities:
   - spack:fltk
   - vcpkg:fltk
   - xmake:fltk
+- id: fluent-qt
+  name: fluent-qt
+  aliases: []
+  packages:
+  - vcpkg:fluent-qt
 - id: fluidlite
   name: fluidlite
   aliases: []
@@ -15738,6 +15762,11 @@ entities:
   aliases: []
   packages:
   - spack:goimports
+- id: golangci-lint
+  name: golangci-lint
+  aliases: []
+  packages:
+  - spack:golangci-lint
 - id: goldy
   name: goldy
   aliases: []
@@ -16870,6 +16899,11 @@ entities:
   - conan:hash-library
   - vcpkg:hash-library
   - xmake:hash-library
+- id: hash63-bzl
+  name: hash63.bzl
+  aliases: []
+  packages:
+  - bazel:hash63.bzl
 - id: hashcat
   name: hashcat
   aliases: []
@@ -19149,6 +19183,11 @@ entities:
   aliases: []
   packages:
   - spack:jdk
+- id: jdk-catalog
+  name: jdk_catalog
+  aliases: []
+  packages:
+  - bazel:jdk_catalog
 - id: jeaiii-itoa
   name: jeaiii-itoa
   aliases: []
@@ -19893,6 +19932,11 @@ entities:
   aliases: []
   packages:
   - spack:kdiff3
+- id: kdreg2
+  name: kdreg2
+  aliases: []
+  packages:
+  - spack:kdreg2
 - id: kdreports
   name: kdreports
   aliases: []
@@ -20387,6 +20431,7 @@ entities:
   aliases:
   - libkmod
   packages:
+  - bazel:kmod
   - conan:kmod
   - spack:kmod
   - xmake:libkmod
@@ -20578,6 +20623,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:kservice
+- id: kstatusnotifieritem
+  name: kstatusnotifieritem
+  aliases: []
+  packages:
+  - vcpkg:kstatusnotifieritem
 - id: ktexttemplate
   name: ktexttemplate
   aliases: []
@@ -24848,6 +24898,10 @@ entities:
   aliases: []
   packages:
   - spack:libslirp
+- id: libslirp-030ed9ce
+  name: libslirp
+  aliases: []
+  packages:
   - vcpkg:libslirp
 - id: libslz
   name: libslz
@@ -26284,6 +26338,11 @@ entities:
   aliases: []
   packages:
   - conan:lightpcapng
+- id: lightrat
+  name: lightrat
+  aliases: []
+  packages:
+  - bazel:lightrat
 - id: lighttpd
   name: lighttpd
   aliases: []
@@ -27614,6 +27673,11 @@ entities:
   packages:
   - vcpkg:marl
   - xmake:marl
+- id: marton78-pffft
+  name: marton78-pffft
+  aliases: []
+  packages:
+  - conan:marton78-pffft
 - id: marzbanpp
   name: marzbanpp
   aliases: []
@@ -27727,6 +27791,7 @@ entities:
   name: matplotplusplus
   aliases: []
   packages:
+  - conan:matplotplusplus
   - vcpkg:matplotplusplus
   - xmake:matplotplusplus
 - id: matrix-switch
@@ -27885,6 +27950,7 @@ entities:
   aliases:
   - libmd4c
   packages:
+  - bazel:md4c
   - conan:md4c
   - cppget:libmd4c
   - vcpkg:md4c
@@ -29983,7 +30049,6 @@ entities:
   name: mysql-connector-c
   aliases: []
   packages:
-  - conan:mysql-connector-c
   - spack:mysql-connector-c
 - id: mysql-connector-cpp
   name: mysql-connector-cpp
@@ -30699,6 +30764,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:networkdirect-sdk
+- id: networkmanager-headers
+  name: networkmanager-headers
+  aliases: []
+  packages:
+  - vcpkg:networkmanager-headers
 - id: neuron
   name: neuron
   aliases: []
@@ -30850,6 +30920,7 @@ entities:
   name: ngtcp2
   aliases: []
   packages:
+  - conan:ngtcp2
   - vcpkg:ngtcp2
   - xmake:ngtcp2
 - id: nicstat
@@ -33251,17 +33322,17 @@ entities:
   aliases: []
   packages:
   - spack:osg-ca-certs
-- id: osg-qt
-  name: osg-qt
-  aliases: []
-  packages:
-  - vcpkg:osg-qt
 - id: osgearth
   name: osgearth
   aliases: []
   packages:
   - conan:osgearth
   - vcpkg:osgearth
+- id: osgqopengl
+  name: osgqopengl
+  aliases: []
+  packages:
+  - vcpkg:osgqopengl
 - id: osip
   name: osip
   aliases: []
@@ -33495,6 +33566,11 @@ entities:
   aliases: []
   packages:
   - spack:packmol
+- id: pacman
+  name: pacman
+  aliases: []
+  packages:
+  - spack:pacman
 - id: pacparser
   name: pacparser
   aliases: []
@@ -33749,6 +33825,11 @@ entities:
   aliases: []
   packages:
   - conan:parg
+- id: parkrevil-rules-yarn
+  name: parkrevil_rules_yarn
+  aliases: []
+  packages:
+  - bazel:parkrevil_rules_yarn
 - id: parlayhash
   name: parlayhash
   aliases: []
@@ -33891,6 +33972,11 @@ entities:
   aliases: []
   packages:
   - spack:pax-utils
+- id: paymos-sdk
+  name: paymos-sdk
+  aliases: []
+  packages:
+  - vcpkg:paymos-sdk
 - id: pbbam
   name: pbbam
   aliases: []
@@ -37200,8 +37286,12 @@ entities:
   aliases: []
   packages:
   - conan:pipewire
-  - vcpkg:pipewire
   - xmake:pipewire
+- id: pipewire-b62d138c
+  name: pipewire
+  aliases: []
+  packages:
+  - vcpkg:pipewire
 - id: pipework
   name: pipework
   aliases: []
@@ -37914,6 +38004,11 @@ entities:
   aliases: []
   packages:
   - conan:poshlib
+- id: positivesum-rules-lean4
+  name: positivesum_rules_lean4
+  aliases: []
+  packages:
+  - bazel:positivesum_rules_lean4
 - id: possvm
   name: possvm
   aliases: []
@@ -38234,6 +38329,11 @@ entities:
   aliases: []
   packages:
   - spack:prng
+- id: prngs-bzl
+  name: prngs.bzl
+  aliases: []
+  packages:
+  - bazel:prngs.bzl
 - id: pro-mdnsd
   name: pro-mdnsd
   aliases: []
@@ -41571,6 +41671,11 @@ entities:
   aliases: []
   packages:
   - spack:py-cwl-utils
+- id: py-cwltest
+  name: py-cwltest
+  aliases: []
+  packages:
+  - spack:py-cwltest
 - id: py-cwltool
   name: py-cwltool
   aliases: []
@@ -42481,6 +42586,11 @@ entities:
   aliases: []
   packages:
   - spack:py-empy
+- id: py-enlighten
+  name: py-enlighten
+  aliases: []
+  packages:
+  - spack:py-enlighten
 - id: py-entrypoints
   name: py-entrypoints
   aliases: []
@@ -44910,6 +45020,11 @@ entities:
   aliases: []
   packages:
   - spack:py-jinja2-time
+- id: py-jinxed
+  name: py-jinxed
+  aliases: []
+  packages:
+  - spack:py-jinxed
 - id: py-jiter
   name: py-jiter
   aliases: []
@@ -48271,6 +48386,11 @@ entities:
   aliases: []
   packages:
   - spack:py-prefect
+- id: py-prefixed
+  name: py-prefixed
+  aliases: []
+  packages:
+  - spack:py-prefixed
 - id: py-preshed
   name: py-preshed
   aliases: []
@@ -48366,6 +48486,11 @@ entities:
   aliases: []
   packages:
   - spack:py-properscoring
+- id: py-proteus
+  name: py-proteus
+  aliases: []
+  packages:
+  - spack:py-proteus
 - id: py-proto-plus
   name: py-proto-plus
   aliases: []
@@ -49546,6 +49671,11 @@ entities:
   aliases: []
   packages:
   - spack:py-pyproject-parser
+- id: py-pypubsub
+  name: py-pypubsub
+  aliases: []
+  packages:
+  - spack:py-pypubsub
 - id: py-pypulse
   name: py-pypulse
   aliases: []
@@ -52960,6 +53090,11 @@ entities:
   aliases: []
   packages:
   - spack:py-tmtools
+- id: py-toil
+  name: py-toil
+  aliases: []
+  packages:
+  - spack:py-toil
 - id: py-tokenize-rt
   name: py-tokenize-rt
   aliases: []
@@ -55561,6 +55696,7 @@ entities:
   packages:
   - conan:quickfix
   - vcpkg:quickfix
+  - xmake:quickfix
 - id: quickjs
   name: quickjs
   aliases: []
@@ -64849,6 +64985,11 @@ entities:
   aliases: []
   packages:
   - bazel:rules_wasm
+- id: rules-wavedrom
+  name: rules_wavedrom
+  aliases: []
+  packages:
+  - bazel:rules_wavedrom
 - id: rules-web-e2e
   name: rules_web_e2e
   aliases: []
@@ -66323,6 +66464,11 @@ entities:
   - spack:simde
   - vcpkg:simde
   - xmake:simde
+- id: simdissdk
+  name: simdissdk
+  aliases: []
+  packages:
+  - vcpkg:simdissdk
 - id: simdjson
   name: simdjson
   aliases: []
@@ -67071,6 +67217,7 @@ entities:
   name: soralog
   aliases: []
   packages:
+  - conan:soralog
   - hunter:soralog
   - vcpkg:soralog
   - xmake:soralog
@@ -67523,11 +67670,6 @@ entities:
   aliases: []
   packages:
   - spack:spla
-- id: splunk-opentelemetry-cpp
-  name: splunk-opentelemetry-cpp
-  aliases: []
-  packages:
-  - conan:splunk-opentelemetry-cpp
 - id: spm
   name: spm
   aliases: []
@@ -70343,6 +70485,11 @@ entities:
   - spack:toml11
   - vcpkg:toml11
   - xmake:toml11
+- id: toml2json
+  name: toml2json
+  aliases: []
+  packages:
+  - bazel:toml2json
 - id: tomlc17
   name: tomlc17
   aliases: []
@@ -72799,11 +72946,11 @@ entities:
   packages:
   - vcpkg:webui
   - xmake:webui
-- id: webview2
-  name: webview2
+- id: webview2-sdk
+  name: webview2-sdk
   aliases: []
   packages:
-  - vcpkg:webview2
+  - vcpkg:webview2-sdk
 - id: weechat
   name: weechat
   aliases: []

@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: conan
 repository: https://github.com/conan-io/conan-center-index
-revision: 10577bd497558766d6e2bc0608f53bb506f1b561
+revision: 3f74eddb9b1b419de3ed8c3db048028553e0d8a0
 packages:
 - id: conan:7bitconf
   registry: conan
@@ -211,11 +211,10 @@ packages:
   - zip
   package_type: application
   versions:
-  - version: '26.03'
+  - version: '26.06'
     artifacts:
-    - url: https://github.com/ip7z/7zip/releases/download/26.03/7z2603-src.tar.xz
-    - url: https://sourceforge.net/projects/sevenzip/files/7-Zip/26.03/7z2603-src.tar.xz
-    - url: https://www.7-zip.org/a/7z2603-src.tar.xz
+    - url: https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz
+    - url: https://sourceforge.net/projects/sevenzip/files/7-Zip/26.06/7z2606-src.tar.xz
   recipe_path: recipes/7zip/config.yml
   native_url: https://conan.io/center/recipes/7zip
 - id: conan:aaf
@@ -1038,6 +1037,41 @@ packages:
       - sha256:c32b2b2e7ed2632fab53aba01f731fce1e7b150fe7d08bccdafc250e5cb836a8
   recipe_path: recipes/aixlog/config.yml
   native_url: https://conan.io/center/recipes/aixlog
+- id: conan:akasha
+  registry: conan
+  name: akasha
+  summary: High-performance hierarchical data store with memory-mapped file persistence
+  licenses:
+  - MIT
+  homepage: https://github.com/yawin123/Akasha
+  repository_url: https://github.com/yawin123/akasha
+  topics:
+  - cpp
+  - data-store
+  - libraries
+  - memory-mapped
+  languages:
+  - C++
+  package_type: static-library
+  dependencies:
+  - boost
+  options:
+  - fPIC
+  default_options:
+    fPIC: 'true'
+  versions:
+  - version: 1.1.0
+    dependencies:
+    - name: boost
+    features:
+    - name: fPIC
+      default: 'true'
+    artifacts:
+    - url: https://github.com/yawin123/Akasha/archive/refs/tags/v1.1.0.tar.gz
+      checksums:
+      - sha256:9ca444b518bd0db83a6d0aabbe1d8e25a33add4fc695c69f4d5537d6b2ed89a4
+  recipe_path: recipes/akasha/config.yml
+  native_url: https://conan.io/center/recipes/akasha
 - id: conan:alac
   registry: conan
   name: alac
@@ -7541,7 +7575,7 @@ packages:
   name: azure-sdk-for-cpp
   summary: Microsoft Azure Storage Client Library for C++
   licenses:
-  - Apache-2.0
+  - MIT
   homepage: https://github.com/Azure/azure-sdk-for-cpp
   repository_url: https://github.com/azure/azure-sdk-for-cpp
   topics:
@@ -9302,7 +9336,7 @@ packages:
     shared: 'false'
     with_tbb: 'false'
   versions:
-  - version: 1.8.5
+  - version: 1.8.8
     dependencies:
     - name: onetbb
     features:
@@ -9313,9 +9347,9 @@ packages:
     - name: with_tbb
       default: 'false'
     artifacts:
-    - url: https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.5.tar.gz
+    - url: https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.8.tar.gz
       checksums:
-      - sha256:220bd81286e2a0585beac66d41ac3f4c2c33ae8a4e339fc88cf22d5e00514fe9
+      - sha256:a5b927e875e16ebe76bacc1961107d2135637aab39ef227006fea27634e94cfe
   recipe_path: recipes/blake3/config.yml
   native_url: https://conan.io/center/recipes/blake3
 - id: conan:blaze
@@ -18205,7 +18239,7 @@ packages:
     with_sodium: 'false'
     with_tls: 'true'
   versions:
-  - version: 3.13.0
+  - version: 3.15.0
     dependencies:
     - name: libsodium
     - name: openssl
@@ -18224,31 +18258,9 @@ packages:
     - name: with_tls
       default: 'true'
     artifacts:
-    - url: https://github.com/nats-io/nats.c/archive/refs/tags/v3.13.0.tar.gz
+    - url: https://github.com/nats-io/nats.c/archive/refs/tags/v3.15.0.tar.gz
       checksums:
-      - sha256:f6ec9ee2ab367594b56dd3265e3561074ade7c3d7410a6f45a77704c5e537024
-  - version: 3.14.0
-    dependencies:
-    - name: libsodium
-    - name: openssl
-    - name: protobuf-c
-    features:
-    - name: enable_streaming
-      default: 'false'
-    - name: fPIC
-      default: 'true'
-    - name: shared
-      default: 'false'
-    - name: with_experimental
-      default: 'false'
-    - name: with_sodium
-      default: 'false'
-    - name: with_tls
-      default: 'true'
-    artifacts:
-    - url: https://github.com/nats-io/nats.c/archive/refs/tags/v3.14.0.tar.gz
-      checksums:
-      - sha256:1f8b450bc295d0c94be201e34713ca0b515aae2c0d1b279273c3e6e0e72fe005
+      - sha256:aed133ecf121b0ec454c9d28d34edab41898f56a67dacce09a1a645e84c0edfe
   recipe_path: recipes/cnats/config.yml
   native_url: https://conan.io/center/recipes/cnats
 - id: conan:cnpy
@@ -19061,6 +19073,31 @@ packages:
       - sha256:303a619c01a9e14a3c82eb9762b8a428ef5311a6d46353872ab9a904358be4a4
   recipe_path: recipes/console_bridge/config.yml
   native_url: https://conan.io/center/recipes/console_bridge
+- id: conan:consteig
+  registry: conan
+  name: consteig
+  summary: Header-only C++17 constexpr library for compile-time eigenvalue and eigenvector computation
+  licenses:
+  - Apache-2.0
+  homepage: https://github.com/MitchellThompkins/consteig
+  repository_url: https://github.com/mitchellthompkins/consteig
+  topics:
+  - compile-time
+  - constexpr
+  - eigenvalues
+  - eigenvectors
+  - freestanding
+  - header-only
+  - linear-algebra
+  package_type: header-library
+  versions:
+  - version: 1.2.0
+    artifacts:
+    - url: https://github.com/MitchellThompkins/consteig/archive/refs/tags/1.2.0.tar.gz
+      checksums:
+      - sha256:724ac0237d025d9f0e6813bae423d9a77ac431a2dea5dfb2f749ed34eb36002b
+  recipe_path: recipes/consteig/config.yml
+  native_url: https://conan.io/center/recipes/consteig
 - id: conan:continuable
   registry: conan
   name: continuable
@@ -22117,7 +22154,7 @@ packages:
     with_compression: 'false'
     with_ssl: 'false'
   versions:
-  - version: 1.3.3
+  - version: 1.3.5
     dependencies:
     - name: asio
     - name: openssl
@@ -22130,9 +22167,9 @@ packages:
     - name: with_ssl
       default: 'false'
     artifacts:
-    - url: https://github.com/CrowCpp/crow/archive/refs/tags/v1.3.3.tar.gz
+    - url: https://github.com/CrowCpp/crow/archive/refs/tags/v1.3.5.tar.gz
       checksums:
-      - sha256:b18621bd69f851f2df288fac715785ff8e4d0d468b99fc930cb2ff45a26c4ca6
+      - sha256:4783bb3522b1de2e6300efd337ac2e234fa8f7fe9853131ee53ee47bf90cf03f
   recipe_path: recipes/crowcpp-crow/config.yml
   native_url: https://conan.io/center/recipes/crowcpp-crow
 - id: conan:crunch
@@ -22735,6 +22772,11 @@ packages:
     - url: https://github.com/eyalroz/cuda-api-wrappers/archive/refs/tags/v0.8.2.tar.gz
       checksums:
       - sha256:14e0558bb6851600bd674b18b7416ca678ae3dc45198875d552fc826fded4c7e
+  - version: 0.9.0
+    artifacts:
+    - url: https://github.com/eyalroz/cuda-api-wrappers/archive/refs/tags/v0.9.0.tar.gz
+      checksums:
+      - sha256:8695618b1af03fa74723d54458de8d4a6a26104c01193d5a3e14bf5014d98ba2
   recipe_path: recipes/cuda-api-wrappers/config.yml
   native_url: https://conan.io/center/recipes/cuda-api-wrappers
 - id: conan:cuda-kat
@@ -38583,7 +38625,7 @@ packages:
     fPIC: 'true'
     shared: 'false'
   versions:
-  - version: 1.7.5
+  - version: 2.3.1
     dependencies:
     - name: boost
     - name: eigen
@@ -38593,48 +38635,9 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/GM2Calc/GM2Calc/archive/v1.7.5.tar.gz
+    - url: https://github.com/GM2Calc/GM2Calc/archive/v2.3.1.tar.gz
       checksums:
-      - sha256:5b44b3d51c763238a1f53845c10559c0a8c9a88e524377d698d2c2306b117a7f
-  - version: 2.0.0
-    dependencies:
-    - name: boost
-    - name: eigen
-    features:
-    - name: fPIC
-      default: 'true'
-    - name: shared
-      default: 'false'
-    artifacts:
-    - url: https://github.com/GM2Calc/GM2Calc/archive/v2.0.0.tar.gz
-      checksums:
-      - sha256:1e5fcdc2fc170d1dade7080504ff622c55bdd4167b5c4d1b09f616b403910de5
-  - version: 2.1.0
-    dependencies:
-    - name: boost
-    - name: eigen
-    features:
-    - name: fPIC
-      default: 'true'
-    - name: shared
-      default: 'false'
-    artifacts:
-    - url: https://github.com/GM2Calc/GM2Calc/archive/v2.1.0.tar.gz
-      checksums:
-      - sha256:33fd0d6da089e25ae0a6ac81b70e9bc9152952e7be4383f4c0baa862af7921bb
-  - version: 2.2.0
-    dependencies:
-    - name: boost
-    - name: eigen
-    features:
-    - name: fPIC
-      default: 'true'
-    - name: shared
-      default: 'false'
-    artifacts:
-    - url: https://github.com/GM2Calc/GM2Calc/archive/v2.2.0.tar.gz
-      checksums:
-      - sha256:02c36a3d1d58d66cd1bce8affcd64152d965596075730d51147dc5ac78323106
+      - sha256:24a4b0801adb20e253115d715e6f2edd33d44538700a533be606c456486ecabb
   recipe_path: recipes/gm2calc/config.yml
   native_url: https://conan.io/center/recipes/gm2calc
 - id: conan:gmp
@@ -40623,6 +40626,7 @@ packages:
   dependencies:
   - at-spi2-core
   - cairo
+  - directx-headers
   - fribidi
   - gdk-pixbuf
   - glib
@@ -40680,9 +40684,38 @@ packages:
     - url: https://download.gnome.org/sources/gtk/3.24/gtk-3.24.51.tar.xz
       checksums:
       - sha256:0013877c6bd23c2dbe42ad7c70a053d0e449be66736574e37867c49c5f905a4f
-  - version: 4.18.6
+  - version: 3.24.52
+    dependencies:
+    - name: at-spi2-core
+    - name: cairo
+    - name: fribidi
+    - name: gdk-pixbuf
+    - name: glib
+    - name: libepoxy
+    - name: meson
+    - name: pango
+    - name: pkgconf
+    - name: wayland
+    - name: wayland-protocols
+    - name: xkbcommon
+    - name: xorg
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: with_wayland
+      default: 'false'
+    - name: with_x11
+      default: 'true'
+    artifacts:
+    - url: https://download.gnome.org/sources/gtk/3.24/gtk-3.24.52.tar.xz
+      checksums:
+      - sha256:80931fa472a77b9a164f6740e3c0b444fac6770054632d35a7ff9d679e5e7b9f
+  - version: 4.25.1
     dependencies:
     - name: cairo
+    - name: directx-headers
     - name: fribidi
     - name: gdk-pixbuf
     - name: glib
@@ -40705,9 +40738,9 @@ packages:
     - name: with_x11
       default: 'true'
     artifacts:
-    - url: https://download.gnome.org/sources/gtk/4.18/gtk-4.18.6.tar.xz
+    - url: https://download.gnome.org/sources/gtk/4.25/gtk-4.25.1.tar.xz
       checksums:
-      - sha256:e1817c650ddc3261f9a8345b3b22a26a5d80af154630dedc03cc7becefffd0fa
+      - sha256:223e0aaa0b483e65660bbddea2b2ffb278868d954b7558cc794cd7a847b3a158
   - version: system
     summary: A free and open-source cross-platform widget toolkit for creating graphical user interfaces
     features:
@@ -42252,7 +42285,7 @@ packages:
     fPIC: 'true'
     shared: 'false'
   versions:
-  - version: 1.16.0
+  - version: 1.16.1
     dependencies:
     - name: zlib
     features:
@@ -42261,9 +42294,9 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/ERGO-Code/HiGHS/releases/download/v1.16.0/source-archive.tar.gz
+    - url: https://github.com/ERGO-Code/HiGHS/releases/download/v1.16.1/source-archive.tar.gz
       checksums:
-      - sha256:05ba0a408e31fe933e4ee4ec9d0e244a0e3c5bd2613e7b138701f62708eceed9
+      - sha256:af0596e5f0839b3bb183fa55c7bf21c7cee5bcc2ae054d17a593c3ee2c838609
   recipe_path: recipes/highs/config.yml
   native_url: https://conan.io/center/recipes/highs
 - id: conan:highway
@@ -44300,7 +44333,7 @@ packages:
       default: 'false'
     - name: with_sdl3_binding
       default: 'false'
-  - version: 1.93.0
+  - version: 1.93.1
     dependencies:
     - name: sdl
     features:
@@ -44314,7 +44347,7 @@ packages:
       default: 'false'
     - name: with_sdl3_binding
       default: 'false'
-  - version: 1.93.0-docking
+  - version: 1.93.1-docking
     dependencies:
     - name: sdl
     features:
@@ -47728,6 +47761,17 @@ packages:
     - url: https://github.com/Thalhammer/jwt-cpp/releases/download/v0.7.2/jwt-cpp-v0.7.2.tar.gz
       checksums:
       - sha256:7c1b4f767bdd14f727f6114d9e35b761f10d00d6a27ef7650ee8c628f08df27c
+  - version: 0.7.3
+    dependencies:
+    - name: openssl
+    - name: picojson
+    features:
+    - name: with_picojson
+      default: 'false'
+    artifacts:
+    - url: https://github.com/Thalhammer/jwt-cpp/releases/download/v0.7.3/jwt-cpp-v0.7.3.tar.gz
+      checksums:
+      - sha256:a1a42bdb432b5a8bb1e3a0bca4c67d3f5c2296effb9cae55df3c248d2674637a
   recipe_path: recipes/jwt-cpp/config.yml
   native_url: https://conan.io/center/recipes/jwt-cpp
 - id: conan:jxrlib
@@ -48987,14 +49031,14 @@ packages:
   - boost
   - zug
   versions:
-  - version: 0.1.1
+  - version: 0.1.3
     dependencies:
     - name: boost
     - name: zug
     artifacts:
-    - url: https://github.com/arximboldi/lager/archive/refs/tags/v0.1.1.tar.gz
+    - url: https://github.com/arximboldi/lager/archive/refs/tags/v0.1.3.tar.gz
       checksums:
-      - sha256:9e4743c3fe2c95c1653c3fd088a2200108f09d758725697831852dc91d15d174
+      - sha256:55d3442d2d4306aad78fa2af5d3db01af65f4fdbfc58c4620fba13dbde82e599
   recipe_path: recipes/lager/config.yml
   native_url: https://conan.io/center/recipes/lager
 - id: conan:laslib
@@ -56539,7 +56583,9 @@ packages:
   - multimedia
   package_type: library
   dependencies:
+  - libspng
   - nasm
+  - zlib
   options:
   - SIMD
   - arithmetic_decoder
@@ -56567,7 +56613,9 @@ packages:
   versions:
   - version: 2.1.5
     dependencies:
+    - name: libspng
     - name: nasm
+    - name: zlib
     features:
     - name: SIMD
       default: 'true'
@@ -56597,7 +56645,9 @@ packages:
       - sha256:bc12bc9dce55300c6bf4342bc233bcc26bd38bf289eedf147360d731c668ddaf
   - version: 3.0.0
     dependencies:
+    - name: libspng
     - name: nasm
+    - name: zlib
     features:
     - name: SIMD
       default: 'true'
@@ -56627,7 +56677,9 @@ packages:
       - sha256:c77c65fcce3d33417b2e90432e7a0eb05f59a7fff884022a9d931775d583bfaa
   - version: 3.0.1
     dependencies:
+    - name: libspng
     - name: nasm
+    - name: zlib
     features:
     - name: SIMD
       default: 'true'
@@ -56657,7 +56709,9 @@ packages:
       - sha256:22429507714ae147b3acacd299e82099fce5d9f456882fc28e252e4579ba2a75
   - version: 3.0.2
     dependencies:
+    - name: libspng
     - name: nasm
+    - name: zlib
     features:
     - name: SIMD
       default: 'true'
@@ -56685,69 +56739,11 @@ packages:
     - url: https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.0.2/libjpeg-turbo-3.0.2.tar.gz
       checksums:
       - sha256:c2ce515a78d91b09023773ef2770d6b0df77d674e144de80d63e0389b3a15ca6
-  - version: 3.1.4.1
-    dependencies:
-    - name: nasm
-    features:
-    - name: SIMD
-      default: 'true'
-    - name: arithmetic_decoder
-      default: 'true'
-    - name: arithmetic_encoder
-      default: 'true'
-    - name: enable12bit
-      default: 'false'
-    - name: fPIC
-      default: 'true'
-    - name: java
-      default: 'false'
-    - name: libjpeg7_compatibility
-      default: 'true'
-    - name: libjpeg8_compatibility
-      default: 'true'
-    - name: mem_src_dst
-      default: 'true'
-    - name: shared
-      default: 'false'
-    - name: turbojpeg
-      default: 'true'
-    artifacts:
-    - url: https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.1.4.1/libjpeg-turbo-3.1.4.1.tar.gz
-      checksums:
-      - sha256:ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022
-  - version: 3.2.0
-    dependencies:
-    - name: nasm
-    features:
-    - name: SIMD
-      default: 'true'
-    - name: arithmetic_decoder
-      default: 'true'
-    - name: arithmetic_encoder
-      default: 'true'
-    - name: enable12bit
-      default: 'false'
-    - name: fPIC
-      default: 'true'
-    - name: java
-      default: 'false'
-    - name: libjpeg7_compatibility
-      default: 'true'
-    - name: libjpeg8_compatibility
-      default: 'true'
-    - name: mem_src_dst
-      default: 'true'
-    - name: shared
-      default: 'false'
-    - name: turbojpeg
-      default: 'true'
-    artifacts:
-    - url: https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.0/libjpeg-turbo-3.2.0.tar.gz
-      checksums:
-      - sha256:6f30092cef9fb839779646608f4ee14ae3cbac989c47fa05e841b0841f09878e
   - version: 3.2.1
     dependencies:
+    - name: libspng
     - name: nasm
+    - name: zlib
     features:
     - name: SIMD
       default: 'true'
@@ -71161,6 +71157,40 @@ packages:
       - sha256:1063a27c789e75afa2ee6f1716cc6a5486631dcfcb7f4d56d6485d2462e566de
   recipe_path: recipes/marisa/config.yml
   native_url: https://conan.io/center/recipes/marisa
+- id: conan:marton78-pffft
+  registry: conan
+  name: marton78-pffft
+  summary: Fork of Julien Pommier's PFFFT, a pretty fast FFT, adding double precision, fast convolution and DSP helpers
+  licenses:
+  - DocumentRef-LICENSE.txt:LicenseRef-marton78-pffft
+  homepage: https://github.com/marton78/pffft
+  repository_url: https://github.com/marton78/pffft
+  topics:
+  - convolution
+  - dsp
+  - fast-convolution
+  - fft
+  - fft-library
+  package_type: library
+  options:
+  - fPIC
+  - shared
+  default_options:
+    fPIC: 'true'
+    shared: 'false'
+  versions:
+  - version: 1.3.2
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    artifacts:
+    - url: https://github.com/marton78/pffft/archive/refs/tags/v1.3.2.tar.gz
+      checksums:
+      - sha256:e7e95e930fcaaeeef3c70d23f4d280fcbdd3767c7a2fdb6a7c8ef27157d13ae9
+  recipe_path: recipes/marton78-pffft/config.yml
+  native_url: https://conan.io/center/recipes/marton78-pffft
 - id: conan:mas-bandwidth-serialize
   registry: conan
   name: mas-bandwidth-serialize
@@ -71479,6 +71509,54 @@ packages:
       - sha256:0a6aa00b18c4512b63a8d27906b079c8c6ed41d4b2844f7a4ae598e18d22d3b3
   recipe_path: recipes/matio/config.yml
   native_url: https://conan.io/center/recipes/matio
+- id: conan:matplotplusplus
+  registry: conan
+  name: matplotplusplus
+  summary: 'Matplot++: A C++ Graphics Library for Data Visualization'
+  licenses:
+  - MIT
+  homepage: https://alandefreitas.github.io/matplotplusplus/
+  repository_url: https://github.com/alandefreitas/matplotplusplus
+  topics:
+  - charts
+  - gnuplot
+  - graphics
+  - plotting
+  - visualization
+  package_type: library
+  dependencies:
+  - cimg
+  - libjpeg
+  - libpng
+  - libtiff
+  - nodesoup
+  - zlib
+  options:
+  - fPIC
+  - shared
+  default_options:
+    fPIC: 'true'
+    shared: 'false'
+  versions:
+  - version: 1.2.2
+    dependencies:
+    - name: cimg
+    - name: libjpeg
+    - name: libpng
+    - name: libtiff
+    - name: nodesoup
+    - name: zlib
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    artifacts:
+    - url: https://github.com/alandefreitas/matplotplusplus/archive/refs/tags/v1.2.2.tar.gz
+      checksums:
+      - sha256:c7434b4fea0d0cc3508fd7104fafbb2fa7c824b1d2ccc51c52eaee26fc55a9a0
+  recipe_path: recipes/matplotplusplus/config.yml
+  native_url: https://conan.io/center/recipes/matplotplusplus
 - id: conan:mattiasgustavsson-libs
   registry: conan
   name: mattiasgustavsson-libs
@@ -74486,7 +74564,7 @@ packages:
     - url: https://github.com/mongodb/mongo-c-driver/releases/download/1.30.11/mongo-c-driver-1.30.11.tar.gz
       checksums:
       - sha256:85765da33342c6ecd018ea9fccc587871c0f7278e4ade4a8a51812867149ee28
-  - version: 2.5.10
+  - version: 2.6.0
     dependencies:
     - name: cyrus-sasl
     - name: icu
@@ -74516,9 +74594,9 @@ packages:
     - name: with_zstd
       default: 'true'
     artifacts:
-    - url: https://github.com/mongodb/mongo-c-driver/releases/download/2.5.10/mongo-c-driver-2.5.10.tar.gz
+    - url: https://github.com/mongodb/mongo-c-driver/releases/download/2.6.0/mongo-c-driver-2.6.0.tar.gz
       checksums:
-      - sha256:4ffc91ffc7f9811446bbfa467ca3f89d4372f72c8a2c6a0830631a6da09d14d6
+      - sha256:033edc3ee4e05206cb8863e6f4bd249b8366d0568b1ddb0712cff6b714a5ae76
   recipe_path: recipes/mongo-c-driver/config.yml
   native_url: https://conan.io/center/recipes/mongo-c-driver
 - id: conan:mongo-cxx-driver
@@ -76686,48 +76764,6 @@ packages:
       - sha256:5913e0a4ca29a097baad1b78a4674963bc7a06e39ff63df3c73fbad6fadb34e1
   recipe_path: recipes/muparserx/config.yml
   native_url: https://conan.io/center/recipes/muparserx
-- id: conan:mysql-connector-c
-  registry: conan
-  name: mysql-connector-c
-  summary: A MySQL client library for C development.
-  licenses:
-  - GPL-2.0
-  homepage: https://dev.mysql.com/downloads/connector/c/
-  topics:
-  - connector
-  - database
-  - mysql
-  - sql
-  deprecated: true
-  dependencies:
-  - openssl
-  - zlib
-  options:
-  - shared
-  - with_ssl
-  - with_zlib
-  default_options:
-    shared: 'false'
-    with_ssl: 'true'
-    with_zlib: 'true'
-  versions:
-  - version: 6.1.11
-    dependencies:
-    - name: openssl
-    - name: zlib
-    features:
-    - name: shared
-      default: 'false'
-    - name: with_ssl
-      default: 'true'
-    - name: with_zlib
-      default: 'true'
-    artifacts:
-    - url: http://dev.mysql.com/get/Downloads/Connector-C/mysql-connector-c-6.1.11-src.tar.gz
-      checksums:
-      - sha256:c8664851487200162b38b6f3c8db69850bd4f0e4c5ff5a6d161dbfb5cb76b6c4
-  recipe_path: recipes/mysql-connector-c/config.yml
-  native_url: https://conan.io/center/recipes/mysql-connector-c
 - id: conan:mysql-connector-cpp
   registry: conan
   name: mysql-connector-cpp
@@ -78249,6 +78285,51 @@ packages:
       - sha256:e49806e1008fe823961616dc61dab7df0f20d3e1f43bc76faecf3e10e541a4b8
   recipe_path: recipes/nghttp3/config.yml
   native_url: https://conan.io/center/recipes/nghttp3
+- id: conan:ngtcp2
+  registry: conan
+  name: ngtcp2
+  summary: ngtcp2 project is an effort to implement IETF QUIC protocol
+  licenses:
+  - MIT
+  homepage: https://github.com/ngtcp2/ngtcp2
+  repository_url: https://github.com/ngtcp2/ngtcp2
+  topics:
+  - network
+  - networking
+  - protocol
+  - quic
+  - rfc9000
+  - udp
+  package_type: library
+  dependencies:
+  - cmake
+  - openssl
+  options:
+  - enable_openssl
+  - fPIC
+  - shared
+  default_options:
+    enable_openssl: 'false'
+    fPIC: 'true'
+    shared: 'false'
+  versions:
+  - version: 1.26.0
+    dependencies:
+    - name: cmake
+    - name: openssl
+    features:
+    - name: enable_openssl
+      default: 'false'
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    artifacts:
+    - url: https://github.com/ngtcp2/ngtcp2/releases/download/v1.26.0/ngtcp2-1.26.0.tar.gz
+      checksums:
+      - sha256:85174d674e7f8fd911a827c6e483fd417b21b1f54d7853dac464cee446c8d35f
+  recipe_path: recipes/ngtcp2/config.yml
+  native_url: https://conan.io/center/recipes/ngtcp2
 - id: conan:nifti_clib
   registry: conan
   name: nifti_clib
@@ -85670,7 +85751,7 @@ packages:
     - url: https://github.com/openssl/openssl/releases/download/OpenSSL_1_1_1w/openssl-1.1.1w.tar.gz
       checksums:
       - sha256:cf3098950cb4d853ad95c0841f1f9c6d3dc102dccfcacd521d93925208b76ac8
-  - version: 3.1.2
+  - version: 3.5.10
     dependencies:
     - name: jom
     - name: msys2
@@ -85809,151 +85890,9 @@ packages:
     - name: tls_security_level
       default: 'null'
     artifacts:
-    - url: https://github.com/openssl/openssl/releases/download/openssl-3.1.2/openssl-3.1.2.tar.gz
+    - url: https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
       checksums:
-      - sha256:a0ce69b8b97ea6a35b96875235aa453b966ba3cba8af2de23657d8b6767d6539
-  - version: 3.4.8
-    dependencies:
-    - name: jom
-    - name: msys2
-    - name: nasm
-    - name: strawberryperl
-    - name: zlib
-    features:
-    - name: '386'
-      default: 'false'
-    - name: capieng_dialog
-      default: 'false'
-    - name: enable_capieng
-      default: 'false'
-    - name: enable_trace
-      default: 'false'
-    - name: enable_weak_ssl_ciphers
-      default: 'false'
-    - name: fPIC
-      default: 'true'
-    - name: fips_module_version
-      default: 'null'
-    - name: no_apps
-      default: 'false'
-    - name: no_aria
-      default: 'false'
-    - name: no_asm
-      default: 'false'
-    - name: no_async
-      default: 'false'
-    - name: no_autoload_config
-      default: 'false'
-    - name: no_bf
-      default: 'false'
-    - name: no_blake2
-      default: 'false'
-    - name: no_camellia
-      default: 'false'
-    - name: no_cast
-      default: 'false'
-    - name: no_chacha
-      default: 'false'
-    - name: no_cms
-      default: 'false'
-    - name: no_comp
-      default: 'false'
-    - name: no_ct
-      default: 'false'
-    - name: no_deprecated
-      default: 'false'
-    - name: no_des
-      default: 'false'
-    - name: no_dgram
-      default: 'false'
-    - name: no_dh
-      default: 'false'
-    - name: no_dsa
-      default: 'false'
-    - name: no_dso
-      default: 'false'
-    - name: no_ec
-      default: 'false'
-    - name: no_ecdh
-      default: 'false'
-    - name: no_ecdsa
-      default: 'false'
-    - name: no_engine
-      default: 'false'
-    - name: no_filenames
-      default: 'false'
-    - name: no_fips
-      default: 'false'
-    - name: no_gost
-      default: 'false'
-    - name: no_idea
-      default: 'false'
-    - name: no_legacy
-      default: 'false'
-    - name: no_md2
-      default: 'true'
-    - name: no_md4
-      default: 'false'
-    - name: no_mdc2
-      default: 'false'
-    - name: no_module
-      default: 'false'
-    - name: no_ocsp
-      default: 'false'
-    - name: no_pinshared
-      default: 'false'
-    - name: no_rc2
-      default: 'false'
-    - name: no_rc4
-      default: 'false'
-    - name: no_rc5
-      default: 'false'
-    - name: no_rfc3779
-      default: 'false'
-    - name: no_rmd160
-      default: 'false'
-    - name: no_seed
-      default: 'false'
-    - name: no_sm2
-      default: 'false'
-    - name: no_sm3
-      default: 'false'
-    - name: no_sm4
-      default: 'false'
-    - name: no_sock
-      default: 'false'
-    - name: no_srp
-      default: 'false'
-    - name: no_srtp
-      default: 'false'
-    - name: no_sse2
-      default: 'false'
-    - name: no_ssl
-      default: 'false'
-    - name: no_ssl3
-      default: 'false'
-    - name: no_stdio
-      default: 'false'
-    - name: no_threads
-      default: 'false'
-    - name: no_tls1
-      default: 'false'
-    - name: no_ts
-      default: 'false'
-    - name: no_whirlpool
-      default: 'false'
-    - name: no_zlib
-      default: 'false'
-    - name: openssldir
-      default: 'null'
-    - name: shared
-      default: 'false'
-    - name: tls_security_level
-      default: 'null'
-    artifacts:
-    - url: https://github.com/openssl/openssl/releases/download/openssl-3.4.8/openssl-3.4.8.tar.gz
-      checksums:
-      - sha256:9de9ce2f29e584044ae07ab93fc601637be01fdc91d109c5a655ec7419e6022b
+      - sha256:809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
   - version: 3.5.9
     dependencies:
     - name: jom
@@ -86238,7 +86177,7 @@ packages:
     - url: https://github.com/openssl/openssl/releases/download/openssl-3.6.5/openssl-3.6.5.tar.gz
       checksums:
       - sha256:a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98
-  - version: 4.0.3
+  - version: 4.0.4
     dependencies:
     - name: jom
     - name: nasm
@@ -86255,10 +86194,10 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/openssl/openssl/releases/download/openssl-4.0.3/openssl-4.0.3.tar.gz
+    - url: https://github.com/openssl/openssl/releases/download/openssl-4.0.4/openssl-4.0.4.tar.gz
       checksums:
-      - sha256:325b5c806167c13b40b1ffeadfe0248197c00eccc4cf123ec1e28d2d2fd216d9
-  - version: 4.1.0
+      - sha256:88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2
+  - version: 4.1.1
     dependencies:
     - name: jom
     - name: nasm
@@ -86275,9 +86214,9 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/openssl/openssl/releases/download/openssl-4.1.0/openssl-4.1.0.tar.gz
+    - url: https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz
       checksums:
-      - sha256:50c17baf54cb008f6ce42d50deb4b28050a1aad711636cabd4b241c7e90cc2fd
+      - sha256:cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62
   recipe_path: recipes/openssl/config.yml
   native_url: https://conan.io/center/recipes/openssl
 - id: conan:opensubdiv
@@ -95493,7 +95432,7 @@ packages:
     - url: https://qt-mirror.dannhauer.de/archive/qt/6.11/6.11.3/single/qt-everywhere-src-6.11.3.tar.xz
     - url: https://qt.mirror.constant.com/archive/qt/6.11/6.11.3/single/qt-everywhere-src-6.11.3.tar.xz
     - url: https://www.nic.funet.fi/pub/mirrors/download.qt-project.org/archive/qt/6.11/6.11.3/single/qt-everywhere-src-6.11.3.tar.xz
-  - version: 6.12.0
+  - version: 6.12.1
     dependencies:
     - name: bison
     - name: brotli
@@ -95668,25 +95607,22 @@ packages:
     - name: with_zstd
       default: 'false'
     artifacts:
-    - url: https://download.qt.io/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://download.qt.io/official_releases/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://ftp.acc.umu.se/mirror/qt.io/qtproject/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://ftp.fau.de/qtproject/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://ftp.icm.edu.pl/packages/qt/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://ftp.jaist.ac.jp/pub/qtproject/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://ftp.nluug.nl/languages/qt/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://ftp.yz.yamagata-u.ac.jp/pub/qtproject/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://mirror.bjtu.edu.cn/qt/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://mirror.netcologne.de/qtproject/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://mirrors.20i.com/pub/qt.io/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://mirrors.cloud.tencent.com/qt/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://mirrors.dotsrc.org/qtproject/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://mirrors.sau.edu.cn/qt/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://mirrors.sjtug.sjtu.edu.cn/qt/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://mirrors.ukfast.co.uk/sites/qt.io/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://qt-mirror.dannhauer.de/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://qt.mirror.constant.com/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
-    - url: https://www.nic.funet.fi/pub/mirrors/download.qt-project.org/archive/qt/6.12/6.12.0/single/qt-everywhere-src-6.12.0.tar.xz
+    - url: https://download.qt.io/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://download.qt.io/official_releases/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://ftp.fau.de/qtproject/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://ftp.jaist.ac.jp/pub/qtproject/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://ftp.nluug.nl/languages/qt/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://ftp.yz.yamagata-u.ac.jp/pub/qtproject/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://mirror.aarnet.edu.au/pub/qtproject/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://mirror.accum.se/mirror/qt.io/qtproject/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://mirror.netcologne.de/qtproject/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://mirrors.20i.com/pub/qt.io/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://mirrors.cloud.tencent.com/qt/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://mirrors.dotsrc.org/qtproject/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://mirrors.sau.edu.cn/qt/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://mirrors.sjtug.sjtu.edu.cn/qt/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://qt.mirror.constant.com/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
+    - url: https://qtproject.mirror.liquidtelecom.com/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz
   - version: 6.8.5
     dependencies:
     - name: bison
@@ -96326,6 +96262,11 @@ packages:
     - url: https://github.com/odygrd/quill/releases/download/v13.1.0/quill-13.1.0.zip
       checksums:
       - sha256:f4dbdc05f4cb65964a46cfd0b0a3f6508cadd9f1022dd50f026bf207d3f5e183
+  - version: 14.0.0
+    artifacts:
+    - url: https://github.com/odygrd/quill/releases/download/v14.0.0/quill-14.0.0.zip
+      checksums:
+      - sha256:29eb5573512f308f46c7df9a5cb09e37bbd66b5b3cbb63b17c7e1b0848a6bc13
   recipe_path: recipes/quill/config.yml
   native_url: https://conan.io/center/recipes/quill
 - id: conan:quirc
@@ -98859,6 +98800,25 @@ packages:
     - url: https://github.com/resiprocate/resiprocate/archive/refs/tags/resiprocate-1.14.0.tar.gz
       checksums:
       - sha256:f132e4d0fcae0c155f91e5dad608a9985e199e4e3c09b6029a70b1b3b6d0b156
+  - version: 1.15.0
+    dependencies:
+    - name: c-ares
+    - name: cmake
+    - name: openssl
+    - name: pkgconf
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: with_cares
+      default: 'true'
+    - name: with_ssl
+      default: 'true'
+    artifacts:
+    - url: https://github.com/resiprocate/resiprocate/archive/refs/tags/resiprocate-1.15.0.tar.gz
+      checksums:
+      - sha256:71e230b3c80d47b7bb2274bc54742a101429e02ba92738dc2fc04294622d3a61
   recipe_path: recipes/resiprocate/config.yml
   native_url: https://conan.io/center/recipes/resiprocate
 - id: conan:resource_pool
@@ -101703,6 +101663,7 @@ packages:
   - dbus
   - egl
   - libalsa
+  - libdecor
   - libiconv
   - libsndio
   - libudev
@@ -101893,6 +101854,7 @@ packages:
     - name: dbus
     - name: egl
     - name: libalsa
+    - name: libdecor
     - name: libiconv
     - name: libsndio
     - name: libudev
@@ -103627,6 +103589,18 @@ packages:
     - url: https://github.com/simdjson/simdjson/archive/v5.1.1.tar.gz
       checksums:
       - sha256:d669fa399613c20bbf7705f057a72984331b223cd5e8d20666ef063dbf97f3e6
+  - version: 5.4.1
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: threads
+      default: 'true'
+    artifacts:
+    - url: https://github.com/simdjson/simdjson/archive/v5.4.1.tar.gz
+      checksums:
+      - sha256:69441a278d01f834d3af21b6298ed7943afebfd04053b3830d584b2c4149f646
   recipe_path: recipes/simdjson/config.yml
   native_url: https://conan.io/center/recipes/simdjson
 - id: conan:simdutf
@@ -103683,6 +103657,18 @@ packages:
     - url: https://github.com/simdutf/simdutf/archive/v9.3.2.tar.gz
       checksums:
       - sha256:d92a0a4ce216dcebf18af20fed7ea7279fa535683f790fdaeed39827a234f567
+  - version: 9.5.1
+    dependencies:
+    - name: cmake
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    artifacts:
+    - url: https://github.com/simdutf/simdutf/archive/v9.5.1.tar.gz
+      checksums:
+      - sha256:c04207d091ad016f2b770f54b27987b9180e4dc303e758b990e7573d28eefa0d
   recipe_path: recipes/simdutf/config.yml
   native_url: https://conan.io/center/recipes/simdutf
 - id: conan:simfil
@@ -105135,6 +105121,45 @@ packages:
       - sha256:5aad34f158d251549e2aadbfbef706629f38652fcd027c12b0a8b2d3c8ff0719
   recipe_path: recipes/soplex/config.yml
   native_url: https://conan.io/center/recipes/soplex
+- id: conan:soralog
+  registry: conan
+  name: soralog
+  summary: Fast and flexible C++ logger with low-overhead logging calls
+  licenses:
+  - Apache-2.0
+  homepage: https://github.com/xDimon/soralog
+  repository_url: https://github.com/xdimon/soralog
+  topics:
+  - log
+  - logger
+  - logging
+  - yaml
+  package_type: library
+  dependencies:
+  - fmt
+  - yaml-cpp
+  options:
+  - fPIC
+  - shared
+  default_options:
+    fPIC: 'true'
+    shared: 'false'
+  versions:
+  - version: 0.5.0
+    dependencies:
+    - name: fmt
+    - name: yaml-cpp
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    artifacts:
+    - url: https://github.com/xDimon/soralog/archive/refs/tags/v0.5.0.tar.gz
+      checksums:
+      - sha256:54651498972eb2fda0b0e23da6a86c3f9d8868ef356e86cffcd2e4f8a204ecd2
+  recipe_path: recipes/soralog/config.yml
+  native_url: https://conan.io/center/recipes/soralog
 - id: conan:soundtouch
   registry: conan
   name: soundtouch
@@ -106140,55 +106165,6 @@ packages:
       - sha256:2693ebc33c3b711a3fde526b46f84def72d10f4ade282e52f53db8952e848ece
   recipe_path: recipes/spix/config.yml
   native_url: https://conan.io/center/recipes/spix
-- id: conan:splunk-opentelemetry-cpp
-  registry: conan
-  name: splunk-opentelemetry-cpp
-  summary: Splunk's distribution of OpenTelemetry C++
-  licenses:
-  - Apache-2.0
-  homepage: https://github.com/signalfx/splunk-otel-cpp
-  repository_url: https://github.com/signalfx/splunk-otel-cpp
-  topics:
-  - observability
-  - opentelemetry
-  - tracing
-  package_type: library
-  deprecated: true
-  dependencies:
-  - grpc
-  - libcurl
-  - nlohmann_json
-  - opentelemetry-cpp
-  - thrift
-  options:
-  - build_jaeger_exporter
-  - fPIC
-  - shared
-  default_options:
-    build_jaeger_exporter: 'true'
-    fPIC: 'true'
-    shared: 'false'
-  versions:
-  - version: 0.4.0
-    dependencies:
-    - name: grpc
-    - name: libcurl
-    - name: nlohmann_json
-    - name: opentelemetry-cpp
-    - name: thrift
-    features:
-    - name: build_jaeger_exporter
-      default: 'true'
-    - name: fPIC
-      default: 'true'
-    - name: shared
-      default: 'false'
-    artifacts:
-    - url: https://github.com/signalfx/splunk-otel-cpp/archive/refs/tags/v0.4.0.tar.gz
-      checksums:
-      - sha256:e44f3167cecfea6d1fb0fa3060cc479a0873ab6d481b9b9f57629cbc7d17bfd4
-  recipe_path: recipes/splunk-opentelemetry-cpp/config.yml
-  native_url: https://conan.io/center/recipes/splunk-opentelemetry-cpp
 - id: conan:spscqueue
   registry: conan
   name: spscqueue
@@ -110308,21 +110284,21 @@ packages:
   - tasking
   package_type: header-library
   versions:
-  - version: 3.10.0
+  - version: 3.11.0
     artifacts:
-    - url: https://github.com/taskflow/taskflow/archive/v3.10.0.tar.gz
+    - url: https://github.com/taskflow/taskflow/archive/v3.11.0.tar.gz
       checksums:
-      - sha256:fe86765da417f6ceaa2d232ffac70c9afaeb3dc0816337d39a7c93e39c2dee0b
+      - sha256:5e45a7ee032cae136843c76824519acbc0306f02d682f7e69fb1d53f69173dcb
   - version: 3.3.0
     artifacts:
     - url: https://github.com/taskflow/taskflow/archive/v3.3.0.tar.gz
       checksums:
       - sha256:66b891f706ba99a5ca5ed239d520ad6943ebe94728d1c89e07a939615a6488ef
-  - version: 4.0.0
+  - version: 4.1.0
     artifacts:
-    - url: https://github.com/taskflow/taskflow/archive/v4.0.0.tar.gz
+    - url: https://github.com/taskflow/taskflow/archive/v4.1.0.tar.gz
       checksums:
-      - sha256:a9d27ad29caffc95e394976c6a362debb94194f9b3fbb7f25e34aaf54272f497
+      - sha256:2107f90e315e48a676922010b036357ff2b0c6b9160ce17fa9396e5860b1d715
   recipe_path: recipes/taskflow/config.yml
   native_url: https://conan.io/center/recipes/taskflow
 - id: conan:taywee-args
@@ -113753,7 +113729,7 @@ packages:
     timer_fallback: 'false'
     verbose: 'false'
   versions:
-  - version: 0.14.1
+  - version: 0.15.0
     dependencies:
     - name: libunwind
     features:
@@ -113820,9 +113796,9 @@ packages:
     - name: verbose
       default: 'false'
     artifacts:
-    - url: https://github.com/wolfpld/tracy/archive/refs/tags/v0.14.1.tar.gz
+    - url: https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.0.tar.gz
       checksums:
-      - sha256:bf4af567e9c7524d07f3caa745fad02fb33bd5694f11910750382d1efbb251c1
+      - sha256:3d57da54aa67d7875da1e8fecd0bd5957675cef73c27dd52bffb6ab8d290a5e6
   recipe_path: recipes/tracy/config.yml
   native_url: https://conan.io/center/recipes/tracy
 - id: conan:transwarp
@@ -114402,7 +114378,7 @@ packages:
     fPIC: 'true'
     shared: 'false'
   versions:
-  - version: '4.28'
+  - version: '4.29'
     dependencies:
     - name: cmake
     features:
@@ -114411,9 +114387,9 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/rabauke/trng4/archive/refs/tags/v4.28.tar.gz
+    - url: https://github.com/rabauke/trng4/archive/refs/tags/v4.29.tar.gz
       checksums:
-      - sha256:50432094f8a4b079bcf1c4a9075691c34f4ed5be54835d7ea1a38ccb00ebc89e
+      - sha256:ded3d63df471214592fde6df65d864b87b544d7bf169d603fd58b0965ca519c3
   recipe_path: recipes/trng/config.yml
   native_url: https://conan.io/center/recipes/trng
 - id: conan:troldal-zippy
@@ -115781,6 +115757,11 @@ packages:
     - url: https://github.com/martinus/unordered_dense/archive/v5.2.0.tar.gz
       checksums:
       - sha256:541a96c4227b32c0001d90e4c2b3373fe1e7004fd59a64f2667d6e490cdcdb88
+  - version: 5.4.0
+    artifacts:
+    - url: https://github.com/martinus/unordered_dense/archive/v5.4.0.tar.gz
+      checksums:
+      - sha256:76748ef4b3386fa6df5afc3433984bcc37582de7bced8ffbf5f6de04252efb98
   recipe_path: recipes/unordered_dense/config.yml
   native_url: https://conan.io/center/recipes/unordered_dense
 - id: conan:unqlite
@@ -117204,6 +117185,11 @@ packages:
     - url: https://github.com/mattkretz/vir-simd/archive/refs/tags/v0.3.1.tar.gz
       checksums:
       - sha256:552b80773a72db2ec2c82fd8fa70211c0fe8a7a3aa9dd7003541d99ff886a360
+  - version: 0.4.4
+    artifacts:
+    - url: https://github.com/mattkretz/vir-simd/archive/refs/tags/v0.4.4.tar.gz
+      checksums:
+      - sha256:0d2953e1219798967b156aa392de6430099d85887770e5c81aefe8fb63e9464c
   recipe_path: recipes/vir-simd/config.yml
   native_url: https://conan.io/center/recipes/vir-simd
 - id: conan:visit_struct
@@ -123632,6 +123618,11 @@ packages:
     - url: https://github.com/arximboldi/zug/archive/refs/tags/v0.1.1.tar.gz
       checksums:
       - sha256:1b9c8f962e40baa6f0c6af35f957444850063d550078a3ebd0227727b8ef193c
+  - version: 0.1.2
+    artifacts:
+    - url: https://github.com/arximboldi/zug/archive/refs/tags/v0.1.2.tar.gz
+      checksums:
+      - sha256:75ff666a4ce1615b3ca26abbb17b10f5cb5cf5f86c9c293ec430c34750d3ea27
   - version: cci.20220125
     artifacts:
     - url: https://github.com/arximboldi/zug/archive/deb266f4c7c35d325de7eb3d033f06e0809495f2.tar.gz

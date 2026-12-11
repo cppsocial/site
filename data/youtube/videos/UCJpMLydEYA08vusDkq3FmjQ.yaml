@@ -1,0 +1,381 @@
+# Maintained by meta-updater youtube. Manual edits are preserved.
+# Set hidden: true and retain only video_id to suppress an item.
+- video_id: y3N25cHE8fc
+  title: Coroutines (wonder)land - Damir Ljubic - Meeting C++ 2026
+  url: https://www.youtube.com/watch?v=y3N25cHE8fc
+  published: 2026-12-06 10:00:25+00:00
+  updated: 2026-12-06 10:00:25+00:00
+  description: "Coroutines (wonder)land - Damir Ljubic \nMeeting C++ 2026: https://meetingcpp.com/2026\nSlides: https://slides.meetingcpp.com\nSurvey: https://survey.meetingcpp.com\n\nI’ll give a practical example of using coroutines in socket-based communication.\n\nThe precondition: I've developed the fully functional library for the purpose of my book: \"Infotainment Development on Android\".\n\nWe will redesign the receiver component, common for both endpoints – for handling the data exchange.\n\nWe will start with naïve approach – trying directly to replace existing code with coroutine and explain why this is\n\nan antipattern. Then we will redesign the receiver to be coroutines “friendly” and how we can reimplement\n\nthe Server and Client components – to handle multiple connections within a single thread, instead of having one receiver\n\nthread per connection.\n\nThen, we will also try to employ a new asynchronous mechanism introduced with C++26: Sender/Receiver library and executors,\
+    \ to see how we can leverage this to reimplement the receiver part and compare it with previous solutions.\n\nWe will also explore how we can employ custom allocators to override the coroutine default allocation strategy – allocation on the heap.\n\nI’ll describe the implementation, starting with the fixed-size stack allocator – as internal memory storage on the stack, and how to build the pool of fixed-size allocators of different sizes on top of it. We will wrap this implementation into\n\nstd::pmr::memory_resource interface to have polymorphic, type-erased allocator that can be used in most generic way - along with std::pmr containers. We will use it to override the coroutine default allocation strategy, allocating memory primarily on the stack, with fallback strategy – allocating on the heap, only when the capacity of the internal stack storage is exhausted."
+  thumbnail_url: https://i2.ytimg.com/vi/y3N25cHE8fc/hqdefault.jpg
+- video_id: _qGOijkWh8o
+  title: Zero Cost Scripting Languages For Game Engines With C++26 reflection - Koen Samyn - Meeting C++26
+  url: https://www.youtube.com/watch?v=_qGOijkWh8o
+  published: 2026-12-04 14:00:02+00:00
+  updated: 2026-12-06 02:29:20+00:00
+  description: 'Meeting C++ 2026: Cost Scripting Languages For Game Engines With C++26 reflection - Koen Samyn
+
+    Slides: https://slides.meetingcpp.com
+
+    Survey: https://survey.meetingcpp.com
+
+
+    Scripting in a C++ game engine should not cost you the engine''s native performance. This talk shows how C++26 static reflection and std::meta::substitute in particular can lift a scripting language''s bytecode into C++ template structures that the compiler optimizes away entirely, collapsing the interpreter dispatch loop into the same machine code you''d write by hand.
+
+    Scripting languages like AngelScript and Lua are invaluable in C++ engines: they give designers a fast iteration loop without rebuilding the engine. But they come with a paradox. The engine you chose for raw performance now spends cycles on every frame interpreting a slower language, juggling a software stack and checking types at runtime.
+
+    We will walk through the technique step by step, starting from a plain bytecode interpreter and ending at a fully reflected program where a scripted sum compiles to mov eax, 45; ret. Along the way you''ll learn the core C++26 reflection primitives, how to assemble byte code into structural templates like block and loop, and how these techniques generalize to embedding any stack or register based scripting language in your engine with zero runtime overhead.'
+  thumbnail_url: https://i4.ytimg.com/vi/_qGOijkWh8o/hqdefault.jpg
+- video_id: 8Y8NbVYL1ws
+  title: Distributed programming with coroutines and asynchronous communication framework - J. Vanslembrouk
+  url: https://www.youtube.com/watch?v=8Y8NbVYL1ws
+  published: 2026-12-02 15:00:04+00:00
+  updated: 2026-12-02 15:00:04+00:00
+  description: 'Meeting C++ 2026: Programming with coroutines and asynchronous communication framework - Johan Vanslembrouk
+
+    Slides: https://slides.meetingcpp.com
+
+    Survey: https://survey.meetingcpp.com
+
+
+    This presentation will demonstrate how asynchronous communication frameworks, such as Boost ASIO, Qt, gRPC, ROS2, TAO, Windows overlapped IO, libevent, curl, and proprietary frameworks, can be used with a single coroutine library to write responsive, distributed applications in a uniform synchronous style.
+
+
+    The presentation will compare examples written with a subset of these frameworks, more in particular, Boost ASIO, Qt and gRPC. For each framework, I will compare an example that does not use coroutines with an example that uses coroutines, and (if supported by the framework) with an example that uses synchronous calls. With some frameworks, it is possible to maintain a synchronous coding style without the use of coroutines, in other frameworks, coroutines are indispensable to obtain this objective.
+
+
+    Cannot choose between using eager and lazy start coroutines or between eager and lazy start input/output operations? No problem. I will show how the same application code can be compiled in four different ways, so that you can compare the behaviour and performance of the four executables before committing to a configuration.
+
+
+    The applications that use coroutines are easier to write and are more readable, maintainable and extensible than applications not using coroutines. The reason is that the C++ compiler does a lot of the hard work that programmers otherwise must do themselves.
+
+
+    The source code of all examples is available on GitHub and runs on Windows 10/11 and on Ubuntu 22.04/24.04 or similar.'
+  thumbnail_url: https://i1.ytimg.com/vi/8Y8NbVYL1ws/hqdefault.jpg
+- video_id: cgGubwpjCOA
+  title: On Reading Source Code - Patrice Roy - Meeting C++ 2026
+  url: https://www.youtube.com/watch?v=cgGubwpjCOA
+  published: 2026-11-30 15:00:25+00:00
+  updated: 2026-12-02 23:50:13+00:00
+  description: 'On Reading Source Code - Patrice Roy - Meeting C++ 2026
+
+
+    Talk details:
+
+    One task all programmers face, no matter what their language of choice is, is reading code. It''s a skill we take for granted after a while, as we gain experience, but it''s also a skill that is difficult to hone and develop.
+
+
+    In this talk, we will try to understand how one can get better at reading source code, gaining an understanding of what that code means, and then leverage that skill for better refactoring and debugging, all of this from the perspective of the C++ language.'
+  thumbnail_url: https://i4.ytimg.com/vi/cgGubwpjCOA/hqdefault.jpg
+- video_id: -fg2P_F3iBo
+  title: A Declarative Startup Model for Cortex M Microcontrollers - Alexey Karelin - Meeting C++ 2026
+  url: https://www.youtube.com/watch?v=-fg2P_F3iBo
+  published: 2026-11-28 14:00:05+00:00
+  updated: 2026-11-28 14:00:05+00:00
+  description: "A Declarative Startup Model for Cortex M Microcontrollers - Alexey Karelin - Meeting C++ 2026 \n\nTalk details:\nC++ is increasingly used in embedded systems, yet its role is typically limited to application code or peripheral access layers. The microcontroller startup routine, by contrast, remains dominated by handwritten assembly and macro-heavy C, often treated as an opaque and fragile black box.\n\nThis talk explores how modern C++20 can bring up Cortex-M microcontrollers from the very first instruction - replacing that fragile black box with declarative, compile-time validated constructs. Vector tables, memory sections, and early system hooks are modeled as typed, concept-constrained components where the silent failure modes of traditional startup become unreachable by construction. The result is startup code that is transparent, portable across vendors, and equal or better in size and performance to hand-written assembly - demonstrated live on two real platforms."
+  thumbnail_url: https://i2.ytimg.com/vi/-fg2P_F3iBo/hqdefault.jpg
+- video_id: j9Gx6rmbLo0
+  title: std::complex Ate My Performances! Making Faster Hyper complex Maths - Joel Falcou - Meeting C++26
+  url: https://www.youtube.com/watch?v=j9Gx6rmbLo0
+  published: 2026-11-26 17:00:35+00:00
+  updated: 2026-11-28 23:54:22+00:00
+  description: "Meeting C++ 2026: std::complex Ate My Performances! Making Faster Hyper complex Maths - Joel Falcou - Meeting C++26\nDetails: \nWe all love the elegance of pure mathematics. Writing complex equations exactly as they appear in textbooks is the dream. But let's be honest: when you hit compile, std::complex often turns that dream into an Array-of-Structures (AoS) performance nightmare. You expect compiler optimisations to save you, but auto-vectorizers take one look at that interleaved data layout, panic, and drown your instruction cache in cross-lane shuffles and horizontal adds. And what happens when you need to go beyond complex numbers? If you need quaternions for 3D rotations, or octonions just to prove you can, the standard library leaves you completely on your own.\n\nWe are going to talk about KYOSU, a C++ library providing a unified, SIMD-aware implementation of complex numbers, quaternions, octonions, and general R-Cayley-Dickson algebras. Built on top of EVE, our\
+    \ SIMD wrapper, and KUMI, our tuple replacement, KYOSU delivers over 150 complex domain functions with absolutely zero abstraction penalty.\n\nIn this talk, we are going from mathematical textbooks straight down to the bare metal. We will cover:\n\n    Why the historical ABI baggage of std::complex makes compiler optimisations fail miserably, and why you are leaving massive performance on the table. \n    How KYOSU uses EVE and KUMI to enforce strict Structure-of-Arrays (SoA) layouts, flattening the Cayley-Dickson construction to keep your SIMD registers fully fed. \n    Real-world benchmarks and assembly inspection. We will look at the instruction traces and prove that doing exotic math doesn't have to cost you your CPU cycles.\n\nWhether you need to aggressively optimize complex math for signal processing, or you just want to see how to make octonions execute faster than the time you can spell Cayley-Dickson, this talk will give you food for thoughts."
+  thumbnail_url: https://i3.ytimg.com/vi/j9Gx6rmbLo0/hqdefault.jpg
+- video_id: so4fAIuDKrA
+  title: 'C++ Trends: adoption to C++ standards - planning and doing it'
+  url: https://www.youtube.com/shorts/so4fAIuDKrA
+  published: 2026-11-24 15:00:23+00:00
+  updated: 2026-11-27 22:26:35+00:00
+  description: Discussing a specific graph in the trends, the question offers for each C++ standard a planning to upgrade and a have upgraded option. The Graph shows the trend from 2020 to 2026.
+  thumbnail_url: https://i4.ytimg.com/vi/so4fAIuDKrA/hqdefault.jpg
+- video_id: zyShNvYcDxM
+  title: 'C++ Trends: C++ standard usage since 2020'
+  url: https://www.youtube.com/shorts/zyShNvYcDxM
+  published: 2026-11-23 15:00:31+00:00
+  updated: 2026-11-26 22:08:55+00:00
+  description: In this I discuss two similar trend graphs about C++ standard usage, the first is multiple choice, the second one single choice, e.g. most used C++ standard. The survey started in 2020, and has since than captured data on these questions every year!
+  thumbnail_url: https://i3.ytimg.com/vi/zyShNvYcDxM/hqdefault.jpg
+- video_id: oXhI7XhRhPI
+  title: 'Kate Gregory: Don''t memorize operator precedence - just use brackets #interview #coding #programming'
+  url: https://www.youtube.com/shorts/oXhI7XhRhPI
+  published: 2026-11-22 10:00:09+00:00
+  updated: 2026-11-22 20:38:46+00:00
+  description: From the interview with Kate Gregory
+  thumbnail_url: https://i4.ytimg.com/vi/oXhI7XhRhPI/hqdefault.jpg
+- video_id: DEpGxC3zE2A
+  title: 'Kate Gregory: I can tell a coder''s mood by their code #interview #coding'
+  url: https://www.youtube.com/shorts/DEpGxC3zE2A
+  published: 2026-11-21 11:15:23+00:00
+  updated: 2026-11-22 10:42:04+00:00
+  description: From the interview with Kate Gregory
+  thumbnail_url: https://i1.ytimg.com/vi/DEpGxC3zE2A/hqdefault.jpg
+- video_id: -RQ-wWodzSA
+  title: Interview with Kate Gregory about her Meeting C++ 2026 keynote brains and belonging
+  url: https://www.youtube.com/watch?v=-RQ-wWodzSA
+  published: 2026-11-19 15:00:07+00:00
+  updated: 2026-11-22 23:55:57+00:00
+  description: Interview with Kate Gregory about her Meeting C++ 2026 keynote brains and belonging
+  thumbnail_url: https://i2.ytimg.com/vi/-RQ-wWodzSA/hqdefault.jpg
+- video_id: CVUntt4dxe0
+  title: AI usage in the C++ committee?
+  url: https://www.youtube.com/shorts/CVUntt4dxe0
+  published: 2026-11-14 15:00:27+00:00
+  updated: 2026-11-14 15:55:04+00:00
+  description: 'Thoughts on the AI usage in the C++ committee
+
+    Wording must be human generated   why accountability matters'
+  thumbnail_url: https://i4.ytimg.com/vi/CVUntt4dxe0/hqdefault.jpg
+- video_id: 0diuad-AJV4
+  title: What C++29 profiles are and how they work
+  url: https://www.youtube.com/shorts/0diuad-AJV4
+  published: 2026-11-11 13:30:33+00:00
+  updated: 2026-11-14 21:47:20+00:00
+  description: Guy Davidson is speaking about profiles in C++29 in his interview with Meeting C++.
+  thumbnail_url: https://i1.ytimg.com/vi/0diuad-AJV4/hqdefault.jpg
+- video_id: 7kTs7IpFouM
+  title: Contracts in C++26 - Why the DIS ballot failed
+  url: https://www.youtube.com/shorts/7kTs7IpFouM
+  published: 2026-11-08 19:30:32+00:00
+  updated: 2026-11-09 10:28:02+00:00
+  description: 'Guy Davidson speaking about why contracts in C++26 made the DIS ballot fail.
+
+    From the recent interview with Guy Davidson.'
+  thumbnail_url: https://i4.ytimg.com/vi/7kTs7IpFouM/hqdefault.jpg
+- video_id: wdVNXRk1cEc
+  title: Interview with Guy Davidson on C++26 and profiles for Meeting C++ 2026
+  url: https://www.youtube.com/watch?v=wdVNXRk1cEc
+  published: 2026-11-05 16:00:08+00:00
+  updated: 2026-11-06 15:37:45+00:00
+  description: Guy Davidson talks about the current situation with C++26 and the committee, which C++26 features he plans to speak about and how profiles is actually a nice language feature. And what might happen in the next C++ committee meeting in Brazil.
+  thumbnail_url: https://i4.ytimg.com/vi/wdVNXRk1cEc/hqdefault.jpg
+- video_id: bDuSOIQYctM
+  title: An introduction into external polymorphism in C++ and Rust - Andreas Pfaffenbichler
+  url: https://www.youtube.com/watch?v=bDuSOIQYctM
+  published: 2026-10-20 13:00:16+00:00
+  updated: 2026-10-23 23:06:21+00:00
+  description: 'A short preview about the talk Static and Dynamic External Polymorphism in C++23 and Beyond by Andreas Pfaffenbichler
+
+    https://meetingcpp.com/mcpp/schedule/talkview.php?th=41af88008e8c88c65976ce34d068d090af751256'
+  thumbnail_url: https://i3.ytimg.com/vi/bDuSOIQYctM/hqdefault.jpg
+- video_id: x-JT1N_SJO4
+  title: 'Interview with Andreas Pfaffenbichler: external polymorphism in C++23'
+  url: https://www.youtube.com/watch?v=x-JT1N_SJO4
+  published: 2026-10-17 13:00:07+00:00
+  updated: 2026-10-17 13:00:07+00:00
+  description: "Speaking with Andreas Pfaffenbichler about this talk Static and Dynamic External Polymorphism in C++23 and Beyond \nhttps://meetingcpp.com/mcpp/schedule/talkview.php?th=41af88008e8c88c65976ce34d068d090af751256"
+  thumbnail_url: https://i1.ytimg.com/vi/x-JT1N_SJO4/hqdefault.jpg
+- video_id: LTz1K1jN-sw
+  title: 'Targeting C++ standard versions as library author #interview #podcast'
+  url: https://www.youtube.com/shorts/LTz1K1jN-sw
+  published: 2026-10-13 09:00:18+00:00
+  updated: 2026-10-13 11:20:22+00:00
+  description: 'From the recent Interview with Mateusz Pusz about this keynote at Meeting C++ 2026:
+
+    https://meetingcpp.com/2026'
+  thumbnail_url: https://i1.ytimg.com/vi/LTz1K1jN-sw/hqdefault.jpg
+- video_id: _HohP5X6_SM
+  title: 'Interview with Mateusz Pusz about his Meeting C++ 2026 keynote: Why Great C++ Libraries Fail'
+  url: https://www.youtube.com/watch?v=_HohP5X6_SM
+  published: 2026-10-11 08:00:21+00:00
+  updated: 2026-10-11 10:18:59+00:00
+  description: 'Interview with Mateusz Pusz about his Meeting C++ 2026 keynote: Why Great C++ Libraries Fail (And How to Fix That)
+
+    https://meetingcpp.com/mcpp/schedule/talkview.php?th=7478d33323476961fe3019d9911c924b5dfba771'
+  thumbnail_url: https://i4.ytimg.com/vi/_HohP5X6_SM/hqdefault.jpg
+- video_id: sHEAAhhvmKM
+  title: Interview with Jan Wilczek about applying type erasure
+  url: https://www.youtube.com/watch?v=sHEAAhhvmKM
+  published: 2026-10-09 19:00:32+00:00
+  updated: 2026-10-10 15:27:29+00:00
+  description: "Jan Wilczek on his talk at Meeting C++ 2026: https://meetingcpp.com/mcpp/schedule/talkview.php?th=74e2c39d32e7bfefbbced3746cf8963f22f84cf6\n\nTalk Description:\nApplication developers sometimes hit a limitation of a 3rd-party library or framework. The Type Erasure design pattern can help us overcome such limitations without the need to change the 3rd-party API.\n\nType Erasure is a relatively complex design pattern that allows us to treat a set of unrelated classes as if they shared a common base class, while preserving value semantics. The downside is increased code bloat and code complexity as the pattern requires a significant amount of additional code.\n\nThere have been quite a few talks explaining HOW to implement Type Erasure, while the topic of WHEN has been rarely discussed. Should we always use type erasure instead of virtual polymorphism? And if not, then what are the criteria?\n\nThis talk will show a concrete example from the audio programming industry of how\
+    \ Type Erasure allowed adding new functionalities to the parameter class system of the JUCE C++ framework without changing its API. As such, the talk will be useful for application and library developers who use 3rd party libraries but need an extra degree of flexibility.\n\nYou will come out of the talk understanding\n\n    what Type Erasure is,\n    when to use it, and\n    how to implement it.\n\nYou don't need to understand Type Erasure, audio development, or JUCE to attend the talk; the necessary minimum will be explained during the talk."
+  thumbnail_url: https://i4.ytimg.com/vi/sHEAAhhvmKM/hqdefault.jpg
+- video_id: M8Eb5NIpgxQ
+  title: 'Interview with Boguslaw Cyganek: Everthing about Tensors'
+  url: https://www.youtube.com/watch?v=M8Eb5NIpgxQ
+  published: 2026-10-07 19:00:40+00:00
+  updated: 2026-10-08 11:26:15+00:00
+  description: 'Meeting C++ 2026: https://meetingcpp.com/2026
+
+    Link to the talk: https://meetingcpp.com/mcpp/schedule/talkview.php?th=15a6baa3ceecb935eea691530fe62b6652c0e408
+
+    Interview with Boguslaw Cyganek: Everthing about Tensors
+
+
+    Talk description:
+
+    In the context of AI, we increasingly hear the term "tensor." Yet many developers still perceive tensors as mysterious mathematical objects hidden behind Python APIs and GPU frameworks.
+
+    This talk demystifies tensors from a practical C++ programmer’s perspective. We''ll explore what tensors really are and, with simple math and graphics, introduce basic concepts like indexing, order, rank, decomposition, and matricization. We''ll show how to represent tensors using multidimensional data structures and how they can be efficiently represented in modern C++. We''ll examine the Boost, Eigen, Blaze, xtensor, and Kokkos libraries, with a particular focus on `std::mdspan`, as well as the upcoming `std::mdarray` and `std::linalg`, and in the context of efficient tensor processing on CPUs and GPUs.
+
+    Everyone is welcome!'
+  thumbnail_url: https://i2.ytimg.com/vi/M8Eb5NIpgxQ/hqdefault.jpg
+- video_id: wqWqQUqMwwg
+  title: 'Interview with Antoine Morrier: Thread safety through constexpr in C++?'
+  url: https://www.youtube.com/watch?v=wqWqQUqMwwg
+  published: 2026-10-05 14:30:36+00:00
+  updated: 2026-10-09 09:30:38+00:00
+  description: 'Meeting C++ 2026: https://meetingcpp.com/2026
+
+    Link to Talk Thread-safety compile-time guaranteed in C++: https://meetingcpp.com/mcpp/schedule/talkview.php?th=bbb99154527c748cc4f3ca28582503d64e217695
+
+    Antoine Morrier gave an interview about his talk about thread safety through constexpr in C++.'
+  thumbnail_url: https://i4.ytimg.com/vi/wqWqQUqMwwg/hqdefault.jpg
+- video_id: xJGmqam49qQ
+  title: 'Meeting C++ 2026: Interview with Frances Buontempo about her talk and books'
+  url: https://www.youtube.com/watch?v=xJGmqam49qQ
+  published: 2026-10-03 11:00:38+00:00
+  updated: 2026-10-04 18:33:21+00:00
+  description: 'Meeting C++ 2026: https://meetingcpp.com/2026
+
+    Link to her talk: https://meetingcpp.com/mcpp/schedule/talkview.php?th=6b98abe54440f98cd2987c54c69cf314a670df76
+
+    Interview with Frances Buontempo about her talk and books.'
+  thumbnail_url: https://i1.ytimg.com/vi/xJGmqam49qQ/hqdefault.jpg
+- video_id: 7UmeLp_s4Xs
+  title: Is C++ safety a skill issue or a language problem
+  url: https://www.youtube.com/shorts/7UmeLp_s4Xs
+  published: 2026-10-02 18:00:19+00:00
+  updated: 2026-10-02 18:00:19+00:00
+  description: 'Is C++ safety a skill issue or a language problem
+
+    From the interview with Frances Buontempo'
+  thumbnail_url: https://i4.ytimg.com/vi/7UmeLp_s4Xs/hqdefault.jpg
+- video_id: w0dTMFV68_0
+  title: Removing negative numbers from containers, a fun topic to talk about!
+  url: https://www.youtube.com/shorts/w0dTMFV68_0
+  published: 2026-09-29 16:30:18+00:00
+  updated: 2026-10-03 03:00:57+00:00
+  description: 'Frances Buontempo speaking about her talk don''t be negative at Meeting C++ 2026, removing negative numbers from containers/views is a fun exercise to think about!
+
+    Talk link: https://meetingcpp.com/mcpp/schedule/talkview.php?th=6b98abe54440f98cd2987c54c69cf314a670df76
+
+    Meeting C++ 2026: https://meetingcpp.com/2026'
+  thumbnail_url: https://i4.ytimg.com/vi/w0dTMFV68_0/hqdefault.jpg
+- video_id: IH2YvUjhTW4
+  title: Realtime 3D world generation - Emanuel Kospach
+  url: https://www.youtube.com/watch?v=IH2YvUjhTW4
+  published: 2026-08-13 08:30:05+00:00
+  updated: 2026-09-11 04:32:07+00:00
+  description: 'Realtime 3D world generation - Emanuel Kospach
+
+    From the Meeting C++ Student showcase'
+  thumbnail_url: https://i2.ytimg.com/vi/IH2YvUjhTW4/hqdefault.jpg
+- video_id: H0YQq1ckfyc
+  title: Vienna Traffic Simulator - Denys Gusti
+  url: https://www.youtube.com/watch?v=H0YQq1ckfyc
+  published: 2026-08-11 08:00:18+00:00
+  updated: 2026-09-07 19:10:13+00:00
+  description: 'Vienna Traffic Simulator - Denys Gusti
+
+    From the Meeting C++ Student Showcase'
+  thumbnail_url: https://i1.ytimg.com/vi/H0YQq1ckfyc/hqdefault.jpg
+- video_id: rKRZdOI7UcE
+  title: Making a Game engine with Godot features using standard C++ - Raphaël Talaïa
+  url: https://www.youtube.com/watch?v=rKRZdOI7UcE
+  published: 2026-08-09 08:00:03+00:00
+  updated: 2026-09-07 18:48:44+00:00
+  description: 'Making a Game engine with Godot features using standard C++ - Raphaël Talaïa
+
+    From the Meeting C++ Student Showcase'
+  thumbnail_url: https://i3.ytimg.com/vi/rKRZdOI7UcE/hqdefault.jpg
+- video_id: vx19RBPdnt8
+  title: Neural Rendering for Subsurface Scattering - Cyrill Miksch
+  url: https://www.youtube.com/watch?v=vx19RBPdnt8
+  published: 2026-08-07 11:00:22+00:00
+  updated: 2026-09-08 11:32:43+00:00
+  description: 'Neural Rendering for Subsurface Scattering - Cyrill Miksch
+
+    From the Meeting C++ Student Showcase'
+  thumbnail_url: https://i3.ytimg.com/vi/vx19RBPdnt8/hqdefault.jpg
+- video_id: AnCRb9bwA_Y
+  title: Slang shader reflection and engine integration in C++
+  url: https://www.youtube.com/shorts/AnCRb9bwA_Y
+  published: 2026-08-05 09:00:02+00:00
+  updated: 2026-09-08 06:17:01+00:00
+  description: "Slang shader reflection and engine integration in C++ \nFrom the Meeting C++ Student Showcase\nLink to the full video: https://youtu.be/cihHmIHulfw"
+  thumbnail_url: https://i2.ytimg.com/vi/AnCRb9bwA_Y/hqdefault.jpg
+- video_id: cihHmIHulfw
+  title: Modular Slang Shader Factory in C++ - Oleksandr Volinskyi
+  url: https://www.youtube.com/watch?v=cihHmIHulfw
+  published: 2026-08-03 09:00:13+00:00
+  updated: 2026-09-02 18:13:16+00:00
+  description: 'Students showing their C++ Projects
+
+    Modular Slang Shader Factory in C++ - Oleksandr Volinskyi'
+  thumbnail_url: https://i4.ytimg.com/vi/cihHmIHulfw/hqdefault.jpg
+- video_id: 7qciQBQweoY
+  title: 'Vienna Game Geometry Library: a collision detection library for games - Fabian Haßlacher'
+  url: https://www.youtube.com/watch?v=7qciQBQweoY
+  published: 2026-08-01 08:00:02+00:00
+  updated: 2026-09-07 12:20:57+00:00
+  description: 'Vienna Game Geometry Library: a collision detection library for games - Fabian Haßlacher
+
+    From the Meeting C++ Student Showcase.'
+  thumbnail_url: https://i4.ytimg.com/vi/7qciQBQweoY/hqdefault.jpg
+- video_id: QJB_5fOXFvQ
+  title: Meeting C++ Student Showcase presentations
+  url: https://www.youtube.com/watch?v=QJB_5fOXFvQ
+  published: 2026-07-30 08:00:14+00:00
+  updated: 2026-09-08 04:00:58+00:00
+  description: The students presentations from the Meeting C++ Student showcase
+  thumbnail_url: https://i2.ytimg.com/vi/QJB_5fOXFvQ/hqdefault.jpg
+- video_id: wPzjg99yjnU
+  title: Teaching C++ in the age of AI and large language models
+  url: https://www.youtube.com/shorts/wPzjg99yjnU
+  published: 2026-07-28 08:00:34+00:00
+  updated: 2026-09-07 02:40:45+00:00
+  description: Professor Helmut Hlavacs about teaching C++ in the age of AI and large language models
+  thumbnail_url: https://i4.ytimg.com/vi/wPzjg99yjnU/hqdefault.jpg
+- video_id: ffEw36TeBVI
+  title: Teaching C++ at the University of Vienna - Professor Helmut Hlavacs
+  url: https://www.youtube.com/watch?v=ffEw36TeBVI
+  published: 2026-07-26 08:00:05+00:00
+  updated: 2026-09-07 15:40:34+00:00
+  description: Professor Helmut Hlavacs talks about teaching C++ at the University of Vienna
+  thumbnail_url: https://i3.ytimg.com/vi/ffEw36TeBVI/hqdefault.jpg
+- video_id: 3NCCoWqYRX0
+  title: Meeting C++ Student Showcase - full recording
+  url: https://www.youtube.com/watch?v=3NCCoWqYRX0
+  published: 2026-07-24 11:30:26+00:00
+  updated: 2026-09-09 03:23:22+00:00
+  description: 'Meeting C++ Student Showcase - full recording
+
+    Meeting C++ 2026: https://meetingcpp.com/2026
+
+
+    This is a new format, where students show their projects they''ve worked for their thesis on. Its supported through various C++ professors and Meeting C++!'
+  thumbnail_url: https://i4.ytimg.com/vi/3NCCoWqYRX0/hqdefault.jpg
+- video_id: ZMh3o2_aIDM
+  title: How much are C++ Professors talking to each other?
+  url: https://www.youtube.com/shorts/ZMh3o2_aIDM
+  published: 2026-07-22 08:00:39+00:00
+  updated: 2026-08-20 05:58:05+00:00
+  description: 'Professor Helmut Hlavacs answers how much are C++ Professors talking to each other?
+
+    From the recent Meeting C++ Student Showcase.'
+  thumbnail_url: https://i3.ytimg.com/vi/ZMh3o2_aIDM/hqdefault.jpg
+- video_id: HkAPsgT4GQE
+  title: Professor Helmut Hlavacs advice on what topic to choose for your C++ thesis
+  url: https://www.youtube.com/shorts/HkAPsgT4GQE
+  published: 2026-07-20 08:00:35+00:00
+  updated: 2026-09-08 21:20:02+00:00
+  description: 'Professors Helmut Hlavacs advice on what topic to choose for your thesis
+
+    From the recent Meeting C++ student showcase'
+  thumbnail_url: https://i1.ytimg.com/vi/HkAPsgT4GQE/hqdefault.jpg
+- video_id: ykO65JkDuB4
+  title: C++ User Group Organizer Panel
+  url: https://www.youtube.com/watch?v=ykO65JkDuB4
+  published: 2026-07-18 16:30:01+00:00
+  updated: 2026-09-09 02:34:05+00:00
+  description: "C++ User Group Organizer Panel\nFeaturing\n - Dušan Jovanović\n - Robert Schimkowitsch\n - Ivan Čukić\n - Harald Achitz\n - Jens Weller\n\nMeeting C++ 2026:\nhttps://meetingcpp.com/2026"
+  thumbnail_url: https://i2.ytimg.com/vi/ykO65JkDuB4/hqdefault.jpg
+- video_id: YMPINyYAD40
+  title: What is a local C++ User Group?
+  url: https://www.youtube.com/shorts/YMPINyYAD40
+  published: 2026-07-14 17:24:43+00:00
+  updated: 2026-08-15 19:56:14+00:00
+  description: What is a local C++ User Group?
+  thumbnail_url: https://i2.ytimg.com/vi/YMPINyYAD40/hqdefault.jpg

@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: meson
 repository: https://github.com/mesonbuild/wrapdb
-revision: 63da02617d1323a8839a5f76b970981e4f670409
+revision: d1139d7667ab645aa892aa0745c7a3be64272940
 packages:
 - id: meson:abseil-cpp
   registry: meson
@@ -20484,6 +20484,28 @@ packages:
     artifacts:
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/openssl_3.0.8-1/openssl.wrap
+  - version: 3.5.10
+    packaging_revision: '1'
+    capabilities:
+    - libcrypto
+    - libssl
+    - openssl
+    artifacts:
+    - url: https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+      checksums:
+      - sha256:809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
+      filename: openssl-3.5.10.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/openssl_3.5.10-1/openssl.wrap
+  - version: 3.5.9
+    packaging_revision: '3'
+    capabilities:
+    - libcrypto
+    - libssl
+    - openssl
+    artifacts:
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/openssl_3.5.9-3/openssl.wrap
   - version: 3.5.9
     packaging_revision: '2'
     capabilities:
@@ -20491,10 +20513,6 @@ packages:
     - libssl
     - openssl
     artifacts:
-    - url: https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz
-      checksums:
-      - sha256:603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
-      filename: openssl-3.5.9.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/openssl_3.5.9-2/openssl.wrap
   - version: 3.5.9
@@ -20504,10 +20522,6 @@ packages:
     - libssl
     - openssl
     artifacts:
-    - url: https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz
-      checksums:
-      - sha256:603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
-      filename: openssl-3.5.9.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/openssl_3.5.9-1/openssl.wrap
   recipe_path: subprojects/openssl.wrap

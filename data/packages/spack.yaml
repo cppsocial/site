@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: spack
 repository: https://github.com/spack/spack-packages
-revision: 01f6e94ccf739e1cf0e6666dacd2eb4323d9e740
+revision: 66c47fe9a5ea238751b7da28a87bec96309b6a7e
 packages:
 - id: spack:3dtk
   registry: spack
@@ -1435,6 +1435,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:0ab3df19513a2c71aa7901f7f522a5baf72ce69e6e0e34879979f157210734f6
+  - version: 3.10.0
+    artifacts:
+    - checksums:
+      - sha256:28a740de59bdb52000a281aa89dc9d44a24a1f144cdfe4bc24b7d0582b40e90e
   - version: 3.9.0
     artifacts:
     - checksums:
@@ -3027,6 +3031,7 @@ packages:
   - libpressio
   - libsodium
   - libzmq
+  - mochi-margo
   - mpi
   - nlohmann-json
   - pugixml
@@ -3099,6 +3104,9 @@ packages:
   - name: libzmq
     constraint: libzmq
     condition: +dataman
+  - name: mochi-margo
+    constraint: mochi-margo
+    condition: +mercury
   - name: mpi
     constraint: mpi
     condition: +mpi
@@ -3170,6 +3178,7 @@ packages:
   - kokkos
   - libcatalyst
   - libpressio
+  - mercury
   - mgard
   - mgard-mdr
   - mpi
@@ -3180,6 +3189,7 @@ packages:
   - ssc
   - sst
   - sycl
+  - sysvshmem
   - sz
   - sz3
   - xrootd
@@ -3197,6 +3207,7 @@ packages:
     hdf5: 'false'
     kokkos: 'false'
     libpressio: 'false'
+    mercury: 'false'
     mgard-mdr: 'false'
     mpi: 'true'
     pic: 'true'
@@ -3206,6 +3217,7 @@ packages:
     ssc: 'true'
     sst: 'true'
     sycl: 'false'
+    sysvshmem: 'false'
     sz: 'true'
     sz3: 'true'
     xrootd: 'true'
@@ -3258,6 +3270,10 @@ packages:
     description: Enable LibPressio for compression
     default: 'false'
     condition: '@2.8:'
+  - name: mercury
+    description: Enable the Mercury RPC data plane for the SST engine
+    default: 'false'
+    condition: '@2.13: +sst'
   - name: mgard
     description: Enable MGARD compression
     condition: '@2.8:'
@@ -3291,6 +3307,10 @@ packages:
     description: Enable SYCL support
     default: 'false'
     condition: '@2.10:'
+  - name: sysvshmem
+    description: Enable the SysV shared memory transport
+    default: 'false'
+    condition: '@2.13:'
   - name: sz
     description: Enable SZ2 compression
     default: 'true'
@@ -3326,14 +3346,13 @@ packages:
     - checksums:
       - sha256:c59aeb75f3ea9949c4ae2d597115536ee593dedb50592784917ba8d29c8a3b34
   - version: 2.12.1
-    preferred: true
     artifacts:
     - checksums:
       - sha256:71edd8f721448311852122fca8d83ae497b43846e5bfcdfd275dc06bb7f3d0c5
-  - version: 2.13.0-rc1
+  - version: 2.13.0
     artifacts:
     - checksums:
-      - sha256:975cf73b4b7adc13f9e862410e7cf75eba2720a97603a8147f1059b4615c1e8d
+      - sha256:fd228dcab305ae2ec40787a2196da799b608a579b4d9cc623e35b7fdf81c9336
   - version: 2.9.2
     artifacts:
     - checksums:
@@ -5145,7 +5164,7 @@ packages:
   registry: spack
   name: amd-aocl
   summary: AMD Optimizing CPU Libraries (AOCL) - AOCL is a set of numerical libraries tuned specifically for AMD EPYC processor family. They have a simple interface to...
-  description: '<p>AMD Optimizing CPU Libraries (AOCL) - AOCL is a set of numerical libraries tuned specifically for AMD EPYC processor family. They have a simple interface to take advantage of the latest hardware innovations. The tuned implementations of industry standard math libraries enable fast development of scientific and high performance computing projects</p><p>LICENSING INFORMATION: By downloading, installing and using this software, you agree to the terms and conditions of the AMD AOCL license agreement. You may obtain a copy of this license agreement from https://www.amd.com/en/developer/aocl/aocl-eula.html https://www.amd.com/en/developer/aocl/eula/aocl-4-1-eula.html</p>'
+  description: '<p>AMD Optimizing CPU Libraries (AOCL) - AOCL is a set of numerical libraries tuned specifically for AMD EPYC processor family. They have a simple interface to take advantage of the latest hardware innovations. The tuned implementations of industry standard math libraries enable fast development of scientific and high performance computing projects.</p><p>Preferred FFT for this bundle is aocl-fftw (fftw-api). aocl-fftz is not included: aocl-fftz+wrappers also provides fftw-api, which would clash with aocl-fftw; install aocl-fftz separately. aocl-fftz~wrappers (native API only) may be installed alongside the bundle.</p>'
   description_format: html
   homepage: https://www.amd.com/en/developer/aocl.html
   maintainers:
@@ -5154,6 +5173,7 @@ packages:
   - blas
   - c
   - cxx
+  - fftw-api
   - fortran
   - lapack
   - scalapack
@@ -5166,6 +5186,8 @@ packages:
   - name: cxx
     constraint: cxx
     kind: build
+  - name: fftw-api
+    constraint: fftw-api
   - name: fortran
     constraint: fortran
     kind: build
@@ -5175,12 +5197,18 @@ packages:
     constraint: scalapack
   options:
   - openmp
+  - python
   default_options:
     openmp: 'false'
+    python: 'false'
   features:
   - name: openmp
     description: Enable OpenMP support.
     default: 'false'
+  - name: python
+    description: Enable Python support for AOCL-DA.
+    default: 'false'
+    condition: '@5:'
   versions:
   - version: '2.2'
   - version: '3.0'
@@ -5193,6 +5221,7 @@ packages:
   - version: '5.1'
   - version: '5.2'
   - version: '5.3'
+  - version: 6.0.0
   recipe_path: repos/spack_repo/builtin/packages/amd_aocl/package.py
 - id: spack:amdblis
   registry: spack
@@ -7941,6 +7970,7 @@ packages:
   - c
   - cxx
   - fortran
+  - perl
   dependency_details:
   - name: c
     constraint: c
@@ -7950,6 +7980,9 @@ packages:
     kind: build
   - name: fortran
     constraint: fortran
+    kind: build
+  - name: perl
+    constraint: perl
     kind: build
   options:
   - aocl_gemm
@@ -8030,6 +8063,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:0d456548174a5a71df1225b5648d802d53d0351187ae2f829ecf5122f3aeab9e
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:d557b648dcd0623e18e8266e9ae1b06b7af542aad5d5238a36d841295a144b3a
   recipe_path: repos/spack_repo/builtin/packages/aocl_blas/package.py
 - id: spack:aocl-compression
   registry: spack
@@ -8057,7 +8094,7 @@ packages:
   - name: cmake
     constraint: 'cmake@3.26:'
     kind: build
-    condition: build_system=cmake @5.1:5.2
+    condition: 'build_system=cmake @5.1:'
   - name: cxx
     constraint: cxx
     kind: build
@@ -8144,6 +8181,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:fdc58c1f42933290b8c127102c28d8a8f93102eab251046d8ed01a69a0abdbcb
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:1a0057f06f00a178f7e58ea1eb9f2bd114f0b7c0a91f08ee1927e046fba35800
   recipe_path: repos/spack_repo/builtin/packages/aocl_compression/package.py
 - id: spack:aocl-crypto
   registry: spack
@@ -8219,6 +8260,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:8f7fa806879aac399c73e044048fc507c06fd099642cd7fece9e6ba9945d968e
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:569903ce99566ce3e1eb47f35d6aee9cdcae1f480544f8de0f634b5a8d1025da
   recipe_path: repos/spack_repo/builtin/packages/aocl_crypto/package.py
 - id: spack:aocl-da
   registry: spack
@@ -8233,6 +8278,8 @@ packages:
   dependencies:
   - aocl-blas threads=none
   - aocl-blas threads=openmp
+  - aocl-dlp threads=none
+  - aocl-dlp threads=openmp
   - aocl-lapack threads=none
   - aocl-lapack threads=openmp
   - aocl-sparse
@@ -8248,6 +8295,12 @@ packages:
   - name: aocl-blas threads=openmp
     constraint: aocl-blas threads=openmp
     condition: +openmp
+  - name: aocl-dlp threads=none
+    constraint: aocl-dlp threads=none
+    condition: '@6: ~openmp'
+  - name: aocl-dlp threads=openmp
+    constraint: aocl-dlp threads=openmp
+    condition: '@6: +openmp'
   - name: aocl-lapack threads=none
     constraint: aocl-lapack threads=none
     condition: ~openmp
@@ -8331,6 +8384,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:d74a51017f2a22238f972e1b4432e63a8a09488ee95228a817e44437437ae049
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:b8f823768ee4a0caaa89b6c50aaef2078b4854357d71293912d9c723349af18c
   recipe_path: repos/spack_repo/builtin/packages/aocl_da/package.py
 - id: spack:aocl-dlp
   registry: spack
@@ -8368,28 +8425,28 @@ packages:
   - tests
   - threads
   default_options:
-    benchmarks: 'true'
+    benchmarks: 'false'
     ctest: 'false'
-    examples: 'true'
+    examples: 'false'
     shared: 'true'
-    tests: 'true'
+    tests: 'false'
     threads: none
   features:
   - name: benchmarks
     description: Build benchmarks
-    default: 'true'
+    default: 'false'
   - name: ctest
     description: Enable ctest
     default: 'false'
   - name: examples
     description: Build examples
-    default: 'true'
+    default: 'false'
   - name: shared
     description: Build shared libraries
     default: 'true'
   - name: tests
     description: Enable tests
-    default: 'true'
+    default: 'false'
   - name: threads
     description: Select threading backend for AOCL-DLP
     values:
@@ -8406,6 +8463,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:103607ba75a84f623d8ad1a2164ea100a0ce925f75c9dfdb65933cf3982ecb29
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:41abeb63eb182b1b2a17274f4b10a30d7752dad039439d2aa43f90fda7b3a0b4
   recipe_path: repos/spack_repo/builtin/packages/aocl_dlp/package.py
 - id: spack:aocl-fftw
   registry: spack
@@ -8549,7 +8610,90 @@ packages:
     artifacts:
     - checksums:
       - sha256:175a426dbbe9ba332416adeead59af364177016c7c3057c597a26c0159c83c43
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:b3d154f79c7937792a2dc1c2fd0180641ba6531c0c10591dc7fc6dfc7e2f3c4c
   recipe_path: repos/spack_repo/builtin/packages/aocl_fftw/package.py
+- id: spack:aocl-fftz
+  registry: spack
+  name: aocl-fftz
+  summary: AOCL-FFTZ is a high performance Fast Fourier Transform (FFT) library developed by AMD supporting advanced optimizations for AMD Zen-based CPUs. +wrappers...
+  description: <p>AOCL-FFTZ is a high performance Fast Fourier Transform (FFT) library developed by AMD supporting advanced optimizations for AMD Zen-based CPUs.</p><p>+wrappers builds FFTW 3.x ABI libraries (libfftw3*) and provides fftw-api; a DAG can have only one fftw-api provider, so it cannot be combined with aocl-fftw / fftw / amdfftw as the fftw-api provider. Prefer aocl-fftw for the amd-aocl bundle and most HPC apps. ~wrappers builds the native FFTZ API only and may be installed beside aocl-fftw.</p>
+  description_format: html
+  licenses:
+  - BSD-3-Clause
+  homepage: https://www.amd.com/en/developer/aocl/fftz.html
+  repository_url: https://github.com/amd/aocl-fftz
+  maintainers:
+  - amd-toolchain-support
+  dependencies:
+  - c
+  - cmake
+  - cxx
+  dependency_details:
+  - name: c
+    constraint: c
+    kind: build
+  - name: cmake
+    constraint: 'cmake@3.26:'
+    kind: build
+  - name: cxx
+    constraint: cxx
+    kind: build
+  options:
+  - accuracy_with_dft
+  - aocl_enable_log
+  - aocl_test_coverage
+  - enable_fma
+  - enable_strict_warnings
+  - openmp
+  - shared
+  - wrappers
+  default_options:
+    accuracy_with_dft: 'false'
+    aocl_enable_log: 'false'
+    aocl_test_coverage: 'OFF'
+    enable_fma: 'true'
+    enable_strict_warnings: 'false'
+    openmp: 'true'
+    shared: 'true'
+    wrappers: 'true'
+  features:
+  - name: accuracy_with_dft
+    description: Accuracy mode with DFT
+    default: 'false'
+  - name: aocl_enable_log
+    description: Enable AOCL logging
+    default: 'false'
+  - name: aocl_test_coverage
+    description: AOCL test coverage level
+    values:
+    - EXHAUSTIVE
+    - 'OFF'
+    - STANDARD
+    default: 'OFF'
+  - name: enable_fma
+    description: Enable FMA instructions
+    default: 'true'
+  - name: enable_strict_warnings
+    description: Treat warnings as errors
+    default: 'false'
+  - name: openmp
+    description: Build OpenMP multithreaded FFTW API (libfftw3*_omp)
+    default: 'true'
+  - name: shared
+    description: Build shared libraries
+    default: 'true'
+  - name: wrappers
+    description: Build/install FFTW 3.x wrapper libraries and CMake/pkg-config shims
+    default: 'true'
+  versions:
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:09861bf1973b6b0c477d37e47775745a09a3bd4a4e016109add11a0646ec2914
+  recipe_path: repos/spack_repo/builtin/packages/aocl_fftz/package.py
 - id: spack:aocl-lapack
   registry: spack
   name: aocl-lapack
@@ -8670,6 +8814,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:ecb74c879b4d6bb33e159300304a9b48206d2c2b546dceb7d097b339eb127b9c
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:06af568011d8fe6bc84728cd0ba4f35ed8a2ac506adaec0820fd6dfbab931f50
   recipe_path: repos/spack_repo/builtin/packages/aocl_lapack/package.py
 - id: spack:aocl-libm
   registry: spack
@@ -8697,7 +8845,11 @@ packages:
   - name: cmake
     constraint: cmake@3.26:3.30.6
     kind: build
-    condition: build_system=cmake
+    condition: '@:5 build_system=cmake'
+  - name: cmake
+    constraint: 'cmake@3.26:'
+    kind: build
+    condition: '@6: build_system=cmake'
   - name: cxx
     constraint: cxx
     kind: build
@@ -8710,6 +8862,7 @@ packages:
   - name: scons
     constraint: scons@3.1.2:4.8.1
     kind: build
+    condition: build_system=scons
   options:
   - verbose
   default_options:
@@ -8761,6 +8914,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:bbd97cbb3745afbeb203f6cdddadb410ea32f2fbcac807bcd0c27e6b7d1133e4
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:a2697941e6bd264f666eb0e7e81180f37aa348bdf16818a1d6411153acc5e009
   recipe_path: repos/spack_repo/builtin/packages/aocl_libm/package.py
 - id: spack:aocl-libmem
   registry: spack
@@ -8855,7 +9012,88 @@ packages:
     artifacts:
     - checksums:
       - sha256:15ca49e5874d84a039f680dfc0cef849c983cbc982c321161ce8b2c4fd359be6
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:1ade1a44e8ac8ae57aa67db46929e65e65cc51500c4c81880506dee432f70ccf
   recipe_path: repos/spack_repo/builtin/packages/aocl_libmem/package.py
+- id: spack:aocl-openrng
+  registry: spack
+  name: aocl-openrng
+  summary: AOCL-OpenRNG is AMD's fork of the OpenRNG random number generator library. It provides pseudo-random and quasi-random generators and statistical...
+  description: <p>AOCL-OpenRNG is AMD's fork of the OpenRNG random number generator library. It provides pseudo-random and quasi-random generators and statistical distributions through an API compatible with the random number generation component of Intel's Vector Statistics Library (VSL).</p><p>The default build is the AOCL-optimized library and links AOCL-LibM on x86_64. ~aocl builds Arm's generic OpenRNG instead. This release always installs both the shared and static libraries.</p>
+  description_format: html
+  licenses:
+  - MIT OR Apache-2.0 WITH LLVM-exception
+  homepage: https://github.com/amd/openrng
+  repository_url: https://github.com/amd/openrng
+  maintainers:
+  - amd-toolchain-support
+  dependencies:
+  - aocl-libm
+  - aocl-utils
+  - c
+  - cmake
+  - cxx
+  - doxygen
+  - python
+  dependency_details:
+  - name: aocl-libm
+    constraint: 'aocl-libm@6:'
+    condition: +aocl
+  - name: aocl-utils
+    constraint: 'aocl-utils@6:'
+    condition: +aocl
+  - name: c
+    constraint: c
+    kind: build
+  - name: cmake
+    constraint: 'cmake@3.26:'
+    kind: build
+  - name: cxx
+    constraint: cxx
+    kind: build
+  - name: doxygen
+    constraint: doxygen
+    kind: build
+    condition: +docs
+  - name: python
+    constraint: 'python@3:'
+    kind: build
+  options:
+  - aocl
+  - benchmarks
+  - docs
+  - examples
+  - ilp64
+  default_options:
+    aocl: 'true'
+    benchmarks: 'false'
+    docs: 'false'
+    examples: 'false'
+    ilp64: 'false'
+  features:
+  - name: aocl
+    description: Build the AOCL-optimized library
+    default: 'true'
+  - name: benchmarks
+    description: Build benchmarks
+    default: 'false'
+  - name: docs
+    description: Build documentation
+    default: 'false'
+  - name: examples
+    description: Build and install examples
+    default: 'false'
+  - name: ilp64
+    description: Use the ILP64 integer interface
+    default: 'false'
+  versions:
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:314862e51f13c69b2349e2987c3ba3c7f95cda06ba624c3bba45d6e9ef1bb6f6
+  recipe_path: repos/spack_repo/builtin/packages/aocl_openrng/package.py
 - id: spack:aocl-scalapack
   registry: spack
   name: aocl-scalapack
@@ -8949,6 +9187,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:2bd0ef1d8bbd9990a8bc7b33ad7c32db788f39b9730b110d15737837111eacff
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:7e30555b9049cb41a4db00764ec9afb127ba2ce2e81c1967514e7a4cf1f3b0fa
   recipe_path: repos/spack_repo/builtin/packages/aocl_scalapack/package.py
 - id: spack:aocl-sparse
   registry: spack
@@ -9089,6 +9331,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:54121bef989f14f5ffb95470bbd697c7f71c836f2f92be3983ce6e6ecda5b26f
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:e658cfe81d6e3c6f225b74d8dd507c790697e7a3c9639666fa4adff6dbe351ce
   recipe_path: repos/spack_repo/builtin/packages/aocl_sparse/package.py
 - id: spack:aocl-utils
   registry: spack
@@ -9174,6 +9420,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:0e29afbbda3b81528380d2dbf7dae1ed6825d8c69e0abfcce53cc6cf90430e69
+  - version: 6.0.0
+    artifacts:
+    - checksums:
+      - sha256:633046f982d0ad89ff6650b61dfb054faddca6ba423091d1830741c076f81708
   recipe_path: repos/spack_repo/builtin/packages/aocl_utils/package.py
 - id: spack:aoflagger
   registry: spack
@@ -10691,9 +10941,11 @@ packages:
   - boost
   - bzip2
   - cuda
+  - eigen
   - glib
   - hdf5
   - hip
+  - hipcub
   - hwloc
   - hypre
   - intel-tbb
@@ -10708,6 +10960,7 @@ packages:
   - papi
   - parmetis
   - petsc
+  - rocprim
   - scotch
   - trilinos
   - udunits
@@ -10724,16 +10977,28 @@ packages:
     constraint: bzip2
     condition: +bzip2
   - name: cuda
-    constraint: cuda
+    constraint: 'cuda@12:'
     condition: +cuda
+  - name: cuda
+    constraint: 'cuda@12.4:'
+    condition: '@4.2: +cuda'
+  - name: cuda
+    constraint: cuda@12.4:12
+    condition: +cuda_clang
+  - name: eigen
+    constraint: eigen
+    condition: +alien
   - name: glib
     constraint: glib
   - name: hdf5
     constraint: 'hdf5@1.10:'
     condition: +hdf5
   - name: hip
-    constraint: hip
+    constraint: 'hip@6.3:'
     condition: +rocm
+  - name: hipcub
+    constraint: hipcub
+    condition: '@4.2.5: +rocm'
   - name: hwloc
     constraint: hwloc
     condition: +hwloc
@@ -10753,8 +11018,8 @@ packages:
     constraint: libxml2
     condition: +alien
   - name: llvm
-    constraint: llvm+clang+cuda
-    condition: +cuda +cuda_clang
+    constraint: 'llvm@19: +clang'
+    condition: +cuda_clang
   - name: lz4
     constraint: lz4
     condition: +lz4
@@ -10765,7 +11030,7 @@ packages:
     constraint: mkl
     condition: +mkl
   - name: mpi
-    constraint: mpi
+    constraint: 'mpi@3.1:'
     condition: +mpi
   - name: otf2
     constraint: otf2
@@ -10779,6 +11044,9 @@ packages:
   - name: 'petsc '
     constraint: petsc +mpi
     condition: +petsc
+  - name: rocprim
+    constraint: rocprim
+    condition: +rocm
   - name: 'scotch '
     constraint: scotch +mpi -metis +int64
     condition: +scotch
@@ -10866,6 +11134,7 @@ packages:
   - name: build_tests
     description: Compile tests
     default: 'false'
+    condition: +arcane
   - name: bzip2
     description: Add support for bzip2 compression
     default: 'false'
@@ -10873,6 +11142,7 @@ packages:
   - name: cuda_clang
     description: Use clang (instead of nvcc) to compile CUDA code
     default: 'false'
+    condition: +cuda
   - name: dotnet_wrapper
     description: .Net wrappers
     default: 'false'
@@ -10880,6 +11150,7 @@ packages:
   - name: hdf5
     description: HDF5 IO
     default: 'false'
+    condition: +arcane
   - name: hwloc
     description: hwloc support
     default: 'false'
@@ -10902,6 +11173,7 @@ packages:
   - name: mkl
     description: Use Intel MKL
     default: 'false'
+    condition: +alien
   - name: mpi
     description: Use MPI
     default: 'false'
@@ -10920,6 +11192,7 @@ packages:
   - name: petsc
     description: PETSc linear solver (for Aleph)
     default: 'false'
+    condition: +arcane
   - name: scotch
     description: Use (PT-)Scotch partitioner
     default: 'false'
@@ -10930,6 +11203,7 @@ packages:
   - name: trilinos
     description: Trilinos linear solver (for Aleph)
     default: 'false'
+    condition: +arcane
   - name: udunits
     description: Udunits
     default: 'false'
@@ -10947,6 +11221,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:094fbddacbda9d44a2344b472ec28574918f824d14d68fd573608b99650359db
+  - version: 4.2.5.0
+    artifacts:
+    - checksums:
+      - sha256:ad8bd48c6178460a0dfdf8a3bc9acdd7001411ecd42e8ba31368932bd5fc35e9
   recipe_path: repos/spack_repo/builtin/packages/arcane_framework/package.py
 - id: spack:archer
   registry: spack
@@ -13924,6 +14202,10 @@ packages:
     constraint: 'cmake@3.8.0:'
     kind: build
     condition: '@3.2.0:'
+  - name: cmake
+    constraint: 'cmake@3.10.0:'
+    kind: build
+    condition: '@3.6.5:'
   - name: cxx
     constraint: cxx
     kind: build
@@ -13960,6 +14242,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:15b22bc6cbc038ccd8cef3804efec02f35c6f2538b75c93bc7f76e4de98aba92
+  - version: 3.6.29
+    artifacts:
+    - checksums:
+      - sha256:7330b1277aaf46cafe0df7d3bf06c2a5a93adcae9db4dc3f97c9c0c9751930ae
   recipe_path: repos/spack_repo/builtin/packages/astyle/package.py
 - id: spack:at-spi2-atk
   registry: spack
@@ -16362,7 +16648,7 @@ packages:
     constraint: hdf5
     condition: +hdf5
   - name: lua
-    constraint: lua
+    constraint: lua@:5.4
     condition: +lua
   - name: mpi
     constraint: mpi
@@ -16681,7 +16967,7 @@ packages:
     condition: thrust_submodel=rocm
   - name: thrust
     constraint: thrust
-    condition: +thrust
+    condition: thrust_submodel=cuda
   options:
   - cuda_extra_flags
   - cuda_memory_mode
@@ -17323,7 +17609,10 @@ packages:
   - zstd
   dependency_details:
   - name: boost
-    constraint: 'boost@1.81: +program_options +random +chrono +json'
+    constraint: 'boost@1.81: +random +chrono +json'
+  - name: boost
+    constraint: boost+program_options
+    condition: '@4.3'
   - name: c
     constraint: c
     kind: build
@@ -17390,6 +17679,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:02ea2f882ed55cd5cc1d4b15ceb56861c729f20f6302fbd3e65c8c61b848e3c6
+  - version: '4.4'
+    artifacts:
+    - checksums:
+      - sha256:2bbea0e0f11c308cd209fdb140c3b4fdaa3d7369f2b167c77d6e0fd177b64f10
   recipe_path: repos/spack_repo/builtin/packages/bali_phy/package.py
 - id: spack:bam-readcount
   registry: spack
@@ -27808,6 +28101,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:6951d084679314f0466bbf2c3df7afde6e75b1539fdfda5aaf6bd72a5459a98f
+  - version: 2.16.0
+    artifacts:
+    - checksums:
+      - sha256:961298174c3cd56afaca9f7b59bf7fd1ac8416988f8c681981265aa357940f60
   - version: 2.9.0
     artifacts:
     - checksums:
@@ -32528,6 +32825,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:e48cf616bf662afede88951306c5806c97b1d1acb2be2cce91ddccc9ef076c4f
+  - version: 0.7.1
+    artifacts:
+    - checksums:
+      - sha256:e7e3506ef024a764b3622b729c2744f84511d401c8aba582987b9a250d064224
   - version: develop
   recipe_path: repos/spack_repo/builtin/packages/celeritas/package.py
 - id: spack:cellpose
@@ -36405,9 +36706,26 @@ packages:
   maintainers:
   - umar456
   dependencies:
+  - c
+  - cmake
+  - cxx
   - opencl
   - pocl
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
+  - name: cmake
+    constraint: 'cmake@3.10:'
+    kind: build
+    condition: '@1.7:'
+  - name: cmake
+    constraint: cmake@:3
+    kind: build
+    condition: '@:1.6'
+  - name: cxx
+    constraint: cxx
+    kind: build
   - name: opencl
     constraint: opencl
   - name: pocl
@@ -36472,6 +36790,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:0e3a017c3aa352e0bf94ea65cfc9609beb2c22204d31c2ef43d0478178cfee00
+  - version: 1.7.0
+    artifacts:
+    - checksums:
+      - sha256:dab3654ef524e30bf574b71ef9a1a60bb40c8f777d7cbd85766d5002fc576940
   - version: master
   recipe_path: repos/spack_repo/builtin/packages/clblast/package.py
 - id: spack:cleaveland4
@@ -45344,6 +45666,7 @@ packages:
   dependencies:
   - c
   - cxx
+  - findutils
   - pkgconfig
   - zlib-api
   dependency_details:
@@ -45352,6 +45675,9 @@ packages:
     kind: build
   - name: cxx
     constraint: cxx
+    kind: build
+  - name: findutils
+    constraint: findutils
     kind: build
   - name: pkgconfig
     constraint: pkgconfig
@@ -54384,6 +54710,13 @@ packages:
   homepage: https://www.microsoft.com/net/
   maintainers:
   - grospelliergilles
+  dependencies:
+  - icu4c
+  dependency_details:
+  - name: icu4c
+    constraint: icu4c
+    kind: run
+    condition: platform=linux
   options:
   - telemetry
   default_options:
@@ -64340,8 +64673,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.51.0:'
     kind: build
@@ -69838,6 +70175,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:863ef51fb03c27faa60e0382a2ad0077a468ff7a89bb2d1aab3cf20eab64eeeb
+  - version: 1.6.0
+    artifacts:
+    - checksums:
+      - sha256:9aae228a61e7001420cd7694bd4aea9707e836997881b63ac65e0e1820e0dd30
   recipe_path: repos/spack_repo/builtin/packages/fhhos4/package.py
 - id: spack:fiat
   registry: spack
@@ -72539,12 +72880,21 @@ packages:
   homepage: https://www.mpi-magdeburg.mpg.de/projects/flexiblas
   dependencies:
   - c
+  - cmake
   - cxx
   - fortran
   dependency_details:
   - name: c
     constraint: c
     kind: build
+  - name: cmake
+    constraint: 'cmake@3.10:'
+    kind: build
+    condition: '@3.4.5:'
+  - name: cmake
+    constraint: cmake@:3
+    kind: build
+    condition: '@:3.3.0'
   - name: cxx
     constraint: cxx
     kind: build
@@ -72580,6 +72930,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:be4bc95461ab4970aba39a0a2bbd0d03bcf802180f63be8eefc189eb2380227c
+  - version: 3.5.0
+    artifacts:
+    - checksums:
+      - sha256:4f135fd3d4d844f221624b13734acd0d221a4347a19fa78604a6cbcaa3f477ea
   recipe_path: repos/spack_repo/builtin/packages/flexiblas/package.py
 - id: spack:flibcpp
   registry: spack
@@ -76107,6 +76461,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:2c81b448efe9f6a93f4c3cfd7131a42249cd611121857f2bae15b8e2d69ff9a7
+  - version: 0.14.0
+    artifacts:
+    - checksums:
+      - sha256:80d4caa2438ab68794685ad18e46605beef0d44beb4c7c3f34de7c14a4fde40e
   - version: 0.3.0
     artifacts:
     - checksums:
@@ -79105,6 +79463,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:b60cfd63176f5d16107e2a25b35b235155032d1735d749670ca50fede12624cf
+  - version: '9.0'
+    artifacts:
+    - checksums:
+      - sha256:413fbfee2a5bfbe3ca70e5947bdb3c8dc95dc8e90eb6636be96588363820c31f
   recipe_path: repos/spack_repo/builtin/packages/g4emlow/package.py
 - id: spack:g4ensdfstate
   registry: spack
@@ -79403,6 +79765,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:a40d7e3ebc64d35555c4a49d0ff1e0945cd605d84354d053121293914caea13a
+  - version: 6.1.4
+    artifacts:
+    - checksums:
+      - sha256:deb1f8603134f0bd00ecfa267f439bc44dd68d39682b0edb1c860ccb55feb187
   recipe_path: repos/spack_repo/builtin/packages/g4radioactivedecay/package.py
 - id: spack:g4realsurface
   registry: spack
@@ -79718,8 +80084,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.51.0:'
     kind: build
@@ -81753,6 +82123,9 @@ packages:
   - name: expat
     constraint: 'expat@1.95:'
     condition: +expat
+  - name: expat
+    constraint: expat@:2.8
+    condition: '@:3.13.3+expat'
   - name: exprtk
     constraint: exprtk
     condition: +exprtk
@@ -81783,6 +82156,9 @@ packages:
   - name: hdf
     constraint: hdf
     condition: +hdf4
+  - name: hdf
+    constraint: hdf@:4.3
+    condition: '@:3.13.3+hdf4'
   - name: hdf5
     constraint: 'hdf5@1.10:'
     condition: '@3.9:+hdf5'
@@ -82614,6 +82990,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:a3348c2102dd91962290007d7c293b467bb1b0cd89f086f24bb97b9b653a9804
+  - version: 3.13.4
+    artifacts:
+    - checksums:
+      - sha256:25a42ef83b89f24686aea4f6ef83c245c507100a3733543512dad468209d819b
   - version: 3.2.0
     artifacts:
     - checksums:
@@ -83713,6 +84093,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:718752c1829cbfcf174f0e539d60ee3f76843b894444e61d2228d66a6887ef6e
+  - version: 11.5.0
+    artifacts:
+    - checksums:
+      - sha256:4f2551bca6d6d6a22c4b1855e2dc79d3e33a488bc5085f74fffeb35e997b95a9
   recipe_path: repos/spack_repo/builtin/packages/geant4/package.py
 - id: spack:geant4-data
   registry: spack
@@ -84661,6 +85045,7 @@ packages:
   dependencies:
   - c
   - cxx
+  - findutils
   - texinfo
   dependency_details:
   - name: c
@@ -84668,6 +85053,9 @@ packages:
     kind: build
   - name: cxx
     constraint: cxx
+    kind: build
+  - name: findutils
+    constraint: findutils
     kind: build
   - name: texinfo
     constraint: texinfo
@@ -86436,9 +86824,11 @@ packages:
   - c
   - cxx
   - git
+  - hip
   - hipblas
   - llvm-openmp
   - nccl
+  - pkgconfig
   - rccl
   - rocblas
   dependency_details:
@@ -86454,15 +86844,22 @@ packages:
   - name: git
     constraint: git
     kind: build
+  - name: hip
+    constraint: 'hip@6.1:'
+    condition: +rocm
   - name: hipblas
     constraint: hipblas
     condition: +rocm
   - name: llvm-openmp
     constraint: llvm-openmp
-    condition: platform=darwin %apple-clang
+    condition: +openmp platform=darwin %apple-clang
   - name: nccl
     constraint: nccl
     condition: +cuda
+  - name: pkgconfig
+    constraint: pkgconfig
+    kind: build
+    condition: +blas
   - name: rccl
     constraint: rccl
     condition: +rocm
@@ -86484,7 +86881,7 @@ packages:
     cpu: 'true'
     cuda: 'false'
     metal: 'true'
-    openmp: 'true'
+    openmp: 'false'
     rccl: 'false'
     rocm: 'false'
     rpc: 'false'
@@ -86506,6 +86903,11 @@ packages:
   - name: openmp
     description: build OpenMP backend
     default: 'true'
+    condition: platform=linux
+  - name: openmp
+    description: build OpenMP backend
+    default: 'false'
+    condition: platform=darwin
   - name: rccl
     description: Use ROCm Collective Comm. Library
     default: 'false'
@@ -88974,13 +89376,21 @@ packages:
   maintainers:
   - gaber
   dependencies:
+  - diffutils
   - exuberant-ctags
+  - findutils
   - gmake
   - ncurses
   dependency_details:
+  - name: diffutils
+    constraint: diffutils
+    kind: build
   - name: exuberant-ctags
     constraint: exuberant-ctags
     kind: build,run
+  - name: findutils
+    constraint: findutils
+    kind: build
   - name: gmake
     constraint: gmake
     kind: build
@@ -91841,6 +92251,9 @@ packages:
   - name: libksba
     constraint: 'libksba@1.6.3:'
     condition: '@2.4:'
+  - name: libksba
+    constraint: 'libksba@1.8:'
+    condition: '@2.5.25:'
   - name: npth
     constraint: 'npth@1.2:'
   - name: pinentry
@@ -91861,6 +92274,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039
+  - version: 2.5.25
+    artifacts:
+    - checksums:
+      - sha256:cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091
   recipe_path: repos/spack_repo/builtin/packages/gnupg/package.py
 - id: spack:gnuplot
   registry: spack
@@ -92347,6 +92764,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:fd63e883ba2f2bfca93c1646b31ebef63e2b1e4d2b317c9789d976a68d81f36f
+  - version: 1.26.11
+    artifacts:
+    - checksums:
+      - sha256:d44101b0ff27ed2a4c75ad46c17b9c74359209e2eb2ca7c9df6cb4fdb68e1969
   - version: 1.27.3
     artifacts:
     - checksums:
@@ -92717,6 +93138,7 @@ packages:
     kind: build
   versions:
   - version: 2.15.0
+  - version: 2.16.0
   recipe_path: repos/spack_repo/builtin/packages/golangci_lint/package.py
 - id: spack:goma
   registry: spack
@@ -93486,6 +93908,7 @@ packages:
   - c
   - cmake
   - cxx
+  - findutils
   - unwind
   dependency_details:
   - name: c
@@ -93498,6 +93921,10 @@ packages:
   - name: cxx
     constraint: cxx
     kind: build
+  - name: findutils
+    constraint: findutils
+    kind: build
+    condition: build_system=autotools
   - name: unwind
     constraint: unwind
     condition: +libunwind
@@ -98799,6 +99226,7 @@ packages:
   dependencies:
   - bdw-gc
   - c
+  - diffutils
   - gettext
   - gmp
   - gperf
@@ -98820,6 +99248,9 @@ packages:
     condition: threads=dgux386
   - name: c
     constraint: c
+    kind: build
+  - name: diffutils
+    constraint: diffutils
     kind: build
   - name: gettext
     constraint: gettext
@@ -113752,6 +114183,7 @@ packages:
     constraint: jpeg
   - name: libpng
     constraint: 'libpng@1:'
+    condition: +png
   - name: librsvg
     constraint: 'librsvg@2.9:'
     condition: +rsvg
@@ -113767,22 +114199,27 @@ packages:
     condition: +zlib
   options:
   - ghostscript
+  - png
   - rsvg
   - zlib
   default_options:
     ghostscript: 'false'
+    png: 'true'
     rsvg: 'false'
-    zlib: 'false'
+    zlib: 'true'
   features:
   - name: ghostscript
     description: Compile with Ghostscript support
     default: 'false'
+  - name: png
+    description: Enable PNG support
+    default: 'true'
   - name: rsvg
     description: Enable RSVG support
     default: 'false'
   - name: zlib
     description: Enable zlib support
-    default: 'false'
+    default: 'true'
   versions:
   - version: 7.1.1-11
     artifacts:
@@ -119534,6 +119971,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:871f556af403a7c2ce6a0f02f15cf85a572763e093d26658ebac55c4ab472fc8
+  - version: 5.0.2
+    artifacts:
+    - checksums:
+      - sha256:80143e23fc6feca01d4cce440fd8f6aa865a03333ed36baf9e0ce30a8f9e3aea
   recipe_path: repos/spack_repo/builtin/packages/jags/package.py
 - id: spack:jali
   registry: spack
@@ -122498,6 +122939,107 @@ packages:
     - checksums:
       - sha256:030752bab3b0e33cd3f23f6d8feddd74194e5513532ffbf23519e84db2a86d34
   recipe_path: repos/spack_repo/builtin/packages/kallisto/package.py
+- id: spack:kaminpar
+  registry: spack
+  name: kaminpar
+  summary: KaMinPar is a shared-memory parallel graph partitioner, and dKaMinPar its distributed-memory counterpart, for partitioning large graphs into k balanced...
+  description: KaMinPar is a shared-memory parallel graph partitioner, and dKaMinPar its distributed-memory counterpart, for partitioning large graphs into k balanced blocks with small edge cut.
+  description_format: html
+  licenses:
+  - MIT
+  homepage: https://github.com/KaHIP/KaMinPar
+  repository_url: https://github.com/kahip/kaminpar
+  maintainers:
+  - MatthewBonanni
+  dependencies:
+  - c
+  - cmake
+  - cxx
+  - googletest
+  - kagen
+  - mpi
+  - numactl
+  - sparsehash
+  - tbb
+  dependency_details:
+  - name: c
+    constraint: c
+    kind: build
+  - name: cmake
+    constraint: 'cmake@3.21:'
+    kind: build
+  - name: cxx
+    constraint: cxx
+    kind: build
+  - name: googletest
+    constraint: googletest
+    kind: test
+  - name: kagen
+    constraint: kagen
+    condition: +distributed+io
+  - name: kagen
+    constraint: kagen
+    condition: +distributed+apps
+  - name: mpi
+    constraint: mpi
+    condition: +distributed
+  - name: numactl
+    constraint: numactl
+    condition: platform=linux
+  - name: sparsehash
+    constraint: sparsehash
+    condition: +sparsehash
+  - name: tbb
+    constraint: tbb
+  options:
+  - 64bit_edge_ids
+  - 64bit_node_ids
+  - apps
+  - distributed
+  - io
+  - pic
+  - sparsehash
+  default_options:
+    64bit_edge_ids: 'false'
+    64bit_node_ids: 'false'
+    apps: 'false'
+    distributed: 'false'
+    io: 'false'
+    pic: 'true'
+    sparsehash: 'true'
+  features:
+  - name: 64bit_edge_ids
+    description: Use 64-bit edge IDs
+    default: 'false'
+  - name: 64bit_node_ids
+    description: Use 64-bit node IDs
+    default: 'false'
+  - name: apps
+    description: Build the command line partitioners
+    default: 'false'
+  - name: distributed
+    description: Build dKaMinPar, the MPI partitioner
+    default: 'false'
+  - name: io
+    description: Build the graph IO libraries
+    default: 'false'
+  - name: pic
+    description: Build position-independent code
+    default: 'true'
+  - name: sparsehash
+    description: Use Google Sparsehash hash tables
+    default: 'true'
+    condition: '@:3.7.3'
+  versions:
+  - version: 3.7.3
+    artifacts:
+    - checksums:
+      - sha256:52f131d96dddc121f9015070bf044de20349fb0b18ebbb92e67af38b49032d8c
+  - version: 3.7.4
+    artifacts:
+    - checksums:
+      - sha256:b664f71880a0ab4cd9f466fef9bd55250d2e22fb3976ce3145bd85623d3ecff7
+  recipe_path: repos/spack_repo/builtin/packages/kaminpar/package.py
 - id: spack:karma
   registry: spack
   name: karma
@@ -124195,6 +124737,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:f1875cacec93d4d4cbd6f391a38994abb67ccffea5ecee2b4be7a8191941ef88
+  - version: 5.3.1
+    artifacts:
+    - checksums:
+      - sha256:7b0f5499a9543ceb2d3741f5c7f07e02821bf1954499ded4d4223054953f8998
   - version: develop
   recipe_path: repos/spack_repo/builtin/packages/kokkos/package.py
 - id: spack:kokkos-comm
@@ -124642,6 +125188,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:0d320eace1fc314291c74b3d4d87f9be9ca81584b187f5c50cbb24cdef81787e
+  - version: 5.3.1
+    artifacts:
+    - checksums:
+      - sha256:1ded8ec8b51b66e594db35daa8ea7ddb6619a9ba5abe7c224c81958350232ee1
   - version: develop
   recipe_path: repos/spack_repo/builtin/packages/kokkos_kernels/package.py
 - id: spack:kokkos-nvcc-wrapper
@@ -124796,6 +125346,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:46cb5c7d2a30cf3100e46eb0d75c2d66a1189066371643bdbe5ee7c832cb6875
+  - version: 1.1.2
+    artifacts:
+    - checksums:
+      - sha256:6ee67b1f13fac9b6942dba2c3935148a04ba49280f9458ea381213bb2bcc6545
   - version: master
   recipe_path: repos/spack_repo/builtin/packages/koliop/package.py
 - id: spack:kraken
@@ -126679,19 +127233,13 @@ packages:
   - ecp-proxy-app
   - proxy-app
   dependencies:
-  - adiak
   - caliper
   - cxx
   - hypre
   - mfem cxxstd=20
   - mfem
-  - mpi
   - raja
-  - umpire
   dependency_details:
-  - name: adiak
-    constraint: adiak~shared
-    condition: +caliper
   - name: caliper
     constraint: caliper
     condition: +caliper
@@ -126699,18 +127247,7 @@ packages:
     constraint: cxx
     kind: build
   - name: hypre
-    constraint: hypre+mpi
-  - name: hypre
     constraint: hypre+mixedint~fortran
-  - name: hypre
-    constraint: hypre+caliper
-    condition: +caliper
-  - name: hypre
-    constraint: hypre~cuda
-    condition: ~cuda
-  - name: hypre
-    constraint: hypre~rocm
-    condition: ~rocm
   - name: hypre
     constraint: hypre+gpu-aware-mpi
     condition: +gpu-aware-mpi
@@ -126723,6 +127260,9 @@ packages:
   - name: mfem
     constraint: mfem+raja
     condition: +raja
+  - name: mfem
+    constraint: mfem~raja
+    condition: ~raja
   - name: mfem
     constraint: mfem@develop
     condition: '@develop'
@@ -126754,24 +127294,10 @@ packages:
     condition: ~rocm
   - name: mfem cxxstd=20
     constraint: mfem cxxstd=20
-    condition: '@develop'
-  - name: mfem cxxstd=20
-    constraint: mfem cxxstd=20
-    condition: '@3.2'
-  - name: mpi
-    constraint: mpi
-  - name: raja
-    constraint: 'raja@2026.07.1: ~examples~exercises cxxstd=20'
-    condition: '@develop'
-  - name: raja
-    constraint: raja@2026.07.1 ~examples~exercises cxxstd=20
-    condition: '@3.2'
-  - name: umpire
-    constraint: 'umpire@2026.07.2:'
-    condition: '@develop'
-  - name: umpire
-    constraint: umpire@2026.07.2
-    condition: '@3.2'
+    condition: '@3.2:'
+  - name: 'raja '
+    constraint: raja ~examples~exercises
+    condition: +raja
   options:
   - caliper
   - gpu-aware-mpi
@@ -135494,30 +136020,14 @@ packages:
     constraint: 'libgpg-error@1.56:'
     condition: '@1.12:'
   versions:
-  - version: 1.10.3
-    artifacts:
-    - checksums:
-      - sha256:8b0870897ac5ac67ded568dcfadf45969cfa8a6beb0fd60af2a9eadc2a3272aa
   - version: 1.10.4
     artifacts:
     - checksums:
       - sha256:d6d2f835a79711ceba54b53d1081d388d24fb0341d79a268a6557e12908a90a0
-  - version: 1.11.1
-    artifacts:
-    - checksums:
-      - sha256:24e91c9123a46c54e8371f3a3a2502f1198f2893fbfbf59af95bc1c21499b00e
-  - version: 1.11.2
-    artifacts:
-    - checksums:
-      - sha256:6ba59dd192270e8c1d22ddb41a07d95dcdbc1f0fb02d03c4b54b235814330aac
   - version: 1.11.3
     artifacts:
     - checksums:
       - sha256:2c6d562e894b2b06eefbc427d12d51ee9d3e50e90012ad6596b4cb3e421a95f2
-  - version: 1.12.0
-    artifacts:
-    - checksums:
-      - sha256:0311454e678189bad62a7e9402a9dd793025efff6e7449898616e2fc75e0f4f5
   - version: 1.12.2
     artifacts:
     - checksums:
@@ -135530,6 +136040,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e
+  - version: 1.12.5
+    artifacts:
+    - checksums:
+      - sha256:e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd
   recipe_path: repos/spack_repo/builtin/packages/libgcrypt/package.py
 - id: spack:libgd
   registry: spack
@@ -138527,14 +139041,10 @@ packages:
   - name: libgpg-error
     constraint: 'libgpg-error@1.8:'
   versions:
-  - version: 1.9.0
+  - version: 1.9.2
     artifacts:
     - checksums:
-      - sha256:b070f3da9113df3804379f55e10cd00f0bc4993d5392157fecb5fd174a5d58ce
-  - version: 1.9.1
-    artifacts:
-    - checksums:
-      - sha256:9afdd398b4a076735e1e7fd29c7f6e7670b6c382aee2d3a55aa937b283f43e5b
+      - sha256:c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122
   recipe_path: repos/spack_repo/builtin/packages/libksba/package.py
 - id: spack:liblas
   registry: spack
@@ -138861,6 +139371,10 @@ packages:
   - name: lua-lang
     constraint: lua-lang
     kind: link
+  - name: lua-lang
+    constraint: lua-lang@:5.4
+    kind: link
+    condition: '@:1.51'
   versions:
   - version: 1.36.0-0
     artifacts:
@@ -144806,6 +145320,10 @@ packages:
     constraint: 'boost@1.70.0: cxxstd=17 +program_options'
   - name: cmake
     constraint: 'cmake@3.12:'
+  - name: cmake
+    constraint: 'cmake@4.3:'
+    kind: build
+    condition: '^lua@5.5:'
   - name: cxx
     constraint: cxx
     kind: build
@@ -145215,12 +145733,16 @@ packages:
   dependencies:
   - c
   - libusb
+  - pkgconfig
   dependency_details:
   - name: c
     constraint: c
     kind: build
   - name: libusb
     constraint: libusb
+  - name: pkgconfig
+    constraint: pkgconfig
+    kind: build
   versions:
   - version: 0.5.4
     artifacts:
@@ -145841,6 +146363,7 @@ packages:
   repository_url: https://github.com/stefanosanvitogroup/libsmeagol
   maintainers:
   - RMeli
+  - mkrack
   dependencies:
   - blas
   - fortran
@@ -146740,7 +147263,9 @@ packages:
   dependencies:
   - c
   - doxygen
+  - findutils
   - libdatrie
+  - pkgconfig
   dependency_details:
   - name: c
     constraint: c
@@ -146748,8 +147273,14 @@ packages:
   - name: doxygen
     constraint: 'doxygen@1.8.8:'
     kind: build
+  - name: findutils
+    constraint: findutils
+    kind: build
   - name: libdatrie
     constraint: libdatrie
+  - name: pkgconfig
+    constraint: pkgconfig
+    kind: build
   versions:
   - version: 0.1.27
     artifacts:
@@ -148295,6 +148826,8 @@ packages:
   dependencies:
   - c
   - cxx
+  - diffutils
+  - perl
   - yasm
   dependency_details:
   - name: c
@@ -148303,8 +148836,15 @@ packages:
   - name: cxx
     constraint: cxx
     kind: build
+  - name: diffutils
+    constraint: diffutils
+    kind: build
+  - name: perl
+    constraint: perl
+    kind: build
   - name: yasm
     constraint: yasm
+    kind: build
   options:
   - pic
   default_options:
@@ -149279,6 +149819,14 @@ packages:
     artifacts:
     - checksums:
       - sha256:c517ce61820ea8114664a4280b6a6bc74a4f22f1fd1ea4ddecd6df0caeeae4f4
+  - version: 7.2.0
+    artifacts:
+    - checksums:
+      - sha256:d7e6b3919e382d8ad723204dff9154f9e469515e1dd8c5214918c4a8c7c7fce7
+  - version: 7.2.1
+    artifacts:
+    - checksums:
+      - sha256:f863ac11bdaa71146266129cd6e133b92b4a675ccba57661dd7f66073997b402
   recipe_path: repos/spack_repo/builtin/packages/libxc/package.py
 - id: spack:libxcb
   registry: spack
@@ -149743,8 +150291,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.35.0:'
     kind: build
@@ -154417,6 +154969,7 @@ packages:
   - c
   - capstone
   - elfutils
+  - findutils
   - flex
   - gmake
   - java
@@ -154463,6 +155016,9 @@ packages:
   - name: 'elfutils '
     constraint: elfutils +debuginfod
     condition: +debuginfod
+  - name: findutils
+    constraint: findutils
+    kind: build
   - name: flex
     constraint: flex
     kind: build
@@ -154863,10 +155419,12 @@ packages:
   homepage: https://github.com/ggml-org/llama.cpp
   repository_url: https://github.com/ggml-org/llama.cpp
   maintainers:
+  - alecbcs
   - rbberger
   dependencies:
   - curl
   - ggml
+  - hip
   - numactl
   - openssl
   - pkgconfig
@@ -154877,6 +155435,9 @@ packages:
   - name: ggml
     constraint: ggml
     condition: +system_ggml
+  - name: hip
+    constraint: 'hip@6.3:'
+    condition: '@1.1:1,master +rocm'
   - name: numactl
     constraint: numactl
     kind: run
@@ -154898,6 +155459,7 @@ packages:
   - name: curl
     description: use curl for model download
     default: 'true'
+    condition: '@7000:7999'
   - name: numactl
     description: use numactl core binding option
     default: 'true'
@@ -154906,9 +155468,22 @@ packages:
     default: 'false'
   versions:
   - version: 0.3.0
-    preferred: true
+  - version: 1.0.0
+    artifacts:
+    - checksums:
+      - sha256:3f5f750e36326aea4d65c7623e7d597a33e395d65f4d76e5e0532171f252532b
+  - version: 1.1.0
+    artifacts:
+    - checksums:
+      - sha256:370603b8d973f4c02cd68ff2b815859c0f71878a57075cf2758015ceb7fc7990
+  - version: 1.1.1
+    artifacts:
+    - checksums:
+      - sha256:fc070bab744397dba8bff7caf1b14346ff6305418da6a456ac5b74e293e4ed7b
   - version: '7086'
+    lifecycle: deprecated
   - version: '7158'
+    lifecycle: deprecated
   - version: master
   recipe_path: repos/spack_repo/builtin/packages/llama_cpp/package.py
 - id: spack:llhttp
@@ -156961,6 +157536,11 @@ packages:
   name: lua-bitlib
   summary: Lua-jit-like bitwise operations for lua
   homepage: https://luaforge.net/projects/bitlib
+  dependencies:
+  - lua-lang
+  dependency_details:
+  - name: lua-lang
+    constraint: lua-lang@:5.1
   versions:
   - version: 23-2
     artifacts:
@@ -157268,7 +157848,7 @@ packages:
     constraint: cxx
     kind: build
   - name: lua
-    constraint: lua
+    constraint: lua@:5.4
     kind: link,run
   versions:
   - version: 3.0.2
@@ -159296,6 +159876,208 @@ packages:
     - checksums:
       - sha256:87be5b0fad92d7d7b359f233877830e8a353a80277c3c88aa89f359899fa8bfb
   recipe_path: repos/spack_repo/builtin/packages/maker/package.py
+- id: spack:mallard
+  registry: spack
+  name: mallard
+  summary: Mallard is a high-order finite volume solver for compressible, reacting flows on unstructured 2D and 3D meshes, running on CPUs and GPUs through Kokkos.
+  licenses:
+  - Apache-2.0
+  homepage: https://matthewbonanni.github.io/mallard/
+  repository_url: https://github.com/matthewbonanni/mallard
+  maintainers:
+  - MatthewBonanni
+  dependencies:
+  - c
+  - cgns
+  - cmake
+  - coolprop
+  - cuda
+  - cxx
+  - googletest
+  - hdf5
+  - kaminpar
+  - kokkos
+  - mpi
+  - nccl
+  - py-numpy
+  - python
+  - yaml-cpp
+  - zlib-api
+  dependency_details:
+  - name: c
+    constraint: c
+    kind: build
+  - name: cgns
+    constraint: cgns+hdf5
+    condition: +cgns
+  - name: cgns
+    constraint: cgns~mpi
+    condition: +cgns~mpi
+  - name: cmake
+    constraint: 'cmake@4.2:'
+    kind: build
+  - name: coolprop
+    constraint: coolprop@8:+shared
+    condition: +coolprop
+  - name: cuda
+    constraint: 'cuda@13.4:'
+    condition: +cuda
+  - name: cxx
+    constraint: cxx
+    kind: build
+  - name: googletest
+    constraint: 'googletest@1.18:'
+    kind: test
+  - name: hdf5
+    constraint: hdf5~mpi
+    condition: +hdf5~mpi
+  - name: hdf5
+    constraint: hdf5+mpi
+    condition: +hdf5+mpi
+  - name: kaminpar
+    constraint: 'kaminpar@3.7.3: +distributed+64bit_node_ids+64bit_edge_ids+pic'
+    condition: +kaminpar
+  - name: kokkos
+    constraint: 'kokkos@5: cxxstd=20'
+  - name: kokkos
+    constraint: kokkos+openmp
+    condition: +openmp
+  - name: kokkos
+    constraint: kokkos+threads
+    condition: +threads
+  - name: kokkos
+    constraint: kokkos+serial
+    condition: +serial
+  - name: kokkos
+    constraint: kokkos+sycl
+    condition: +sycl
+  - name: kokkos
+    constraint: kokkos+cuda+wrapper
+    condition: +cuda
+  - name: kokkos
+    constraint: kokkos+rocm
+    condition: +rocm
+  - name: mpi
+    constraint: mpi
+    condition: +mpi
+  - name: nccl
+    constraint: nccl
+    condition: +nccl
+  - name: py-numpy
+    constraint: py-numpy
+    kind: run
+    condition: +python
+  - name: python
+    constraint: 'python@3.10:'
+    kind: build,run
+    condition: +python
+  - name: yaml-cpp
+    constraint: 'yaml-cpp@0.8:'
+  - name: zlib-api
+    constraint: zlib-api
+    condition: +zlib
+  options:
+  - cgns
+  - coolprop
+  - dims
+  - gpu_aware_mpi
+  - hdf5
+  - kaminpar
+  - mpi
+  - nccl
+  - openmp
+  - precision
+  - python
+  - serial
+  - sycl
+  - threads
+  - zlib
+  default_options:
+    cgns: 'true'
+    coolprop: 'false'
+    dims: 2,3
+    gpu_aware_mpi: 'false'
+    hdf5: 'true'
+    kaminpar: 'false'
+    mpi: 'true'
+    nccl: 'false'
+    openmp: 'false'
+    precision: double
+    python: 'true'
+    serial: 'false'
+    sycl: 'false'
+    threads: 'true'
+    zlib: 'true'
+  features:
+  - name: cgns
+    description: Read CGNS mesh files
+    default: 'true'
+  - name: coolprop
+    description: Liquid properties from CoolProp
+    default: 'false'
+  - name: dims
+    description: Spatial dimensions to build
+    values:
+    - '2'
+    - '3'
+    default: 2,3
+  - name: gpu_aware_mpi
+    description: Pass device buffers to MPI directly (CUDA- or ROCm-aware MPI)
+    default: 'false'
+    condition: +mpi
+  - name: hdf5
+    description: HDF5 mesh and output files
+    default: 'true'
+  - name: kaminpar
+    description: Graph partitioning with dKaMinPar
+    default: 'false'
+    condition: +mpi
+  - name: mpi
+    description: Distributed memory parallelism with MPI
+    default: 'true'
+  - name: nccl
+    description: Halo exchanges with NCCL
+    default: 'false'
+    condition: +mpi+cuda
+  - name: openmp
+    description: Kokkos OpenMP host backend
+    default: 'true'
+  - name: openmp
+    description: Kokkos OpenMP host backend
+    default: 'false'
+    condition: platform=darwin
+  - name: precision
+    description: Floating-point precision
+    values:
+    - double
+    - single
+    default: double
+  - name: python
+    description: Python package
+    default: 'true'
+  - name: serial
+    description: Kokkos serial backend on the host
+    default: 'false'
+  - name: sycl
+    description: Kokkos SYCL backend (Intel GPUs)
+    default: 'false'
+  - name: threads
+    description: Kokkos C++ threads host backend
+    default: 'false'
+  - name: threads
+    description: Kokkos C++ threads host backend
+    default: 'true'
+    condition: platform=darwin
+  - name: zlib
+    description: zlib-compressed output
+    default: 'true'
+  versions:
+  - version: 0.10.0
+  - version: 0.11.0
+  - version: 0.9.0
+  - version: 0.9.1
+  - version: main
+  recipe_path: repos/spack_repo/builtin/packages/mallard/package.py
 - id: spack:mallocmc
   registry: spack
   name: mallocmc
@@ -159826,8 +160608,8 @@ packages:
   - name: gftl-shared
     constraint: gftl-shared@1.3.1:1.6.0
     condition: '@:2.39'
-  - name: hdf5
-    constraint: hdf5
+  - name: 'hdf5 '
+    constraint: hdf5 +fortran +hl +mpi
   - name: llvm-openmp
     constraint: llvm-openmp
     kind: build,run
@@ -160423,10 +161205,18 @@ packages:
     - checksums:
       - sha256:d6d1e21c04735f830528f1c4a0a196399a2aacbc82ea3a616d48eab7f7ef67cd
   - version: 2.74.1
-    preferred: true
     artifacts:
     - checksums:
       - sha256:c7a221b1b049079804956292626e902d1d26a2affa577a523cb2d32d7636db10
+  - version: 2.74.2
+    artifacts:
+    - checksums:
+      - sha256:d751be54bb535374ffdbb33e3b79a876bb4aef1e9409ab006a00a106528a2660
+  - version: 2.75.0
+    preferred: true
+    artifacts:
+    - checksums:
+      - sha256:bf96673fe14a8b23d2e036d41b4b52fa22059876b2671c27301fe4169983d530
   - version: develop
   - version: main
   recipe_path: repos/spack_repo/builtin/packages/mapl/package.py
@@ -163120,11 +163910,16 @@ packages:
   - mathomp4
   - pchakraborty
   dependencies:
+  - git
   - py-colorama
   - py-hatchling
   - py-pyyaml
   - python
   dependency_details:
+  - name: git
+    constraint: 'git@2.36:'
+    kind: run
+    condition: '@2.7:'
   - name: py-colorama
     constraint: 'py-colorama@0.4.6:'
     kind: build,run
@@ -163186,6 +163981,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:506da99e4f25c088cb3411bb0b5ea650952e6cdcdd421edb6c1d128b6e8ae9f6
+  - version: 2.7.0
+    artifacts:
+    - checksums:
+      - sha256:02762c6f1fe59d83d996c69ec14a8ead02f32101d138224a960487230576032a
   recipe_path: repos/spack_repo/builtin/packages/mepo/package.py
 - id: spack:meraculous
   registry: spack
@@ -165278,6 +166077,7 @@ packages:
   - radiuss
   dependencies:
   - blas
+  - c
   - caliper
   - conduit
   - cuda
@@ -165319,6 +166119,10 @@ packages:
   - name: blas
     constraint: blas
     condition: +lapack
+  - name: c
+    constraint: c
+    kind: build
+    condition: build_system=cmake
   - name: caliper
     constraint: caliper
     condition: +caliper
@@ -165366,6 +166170,7 @@ packages:
   - name: gmake
     constraint: gmake
     kind: build
+    condition: build_system=generic
   - name: gnutls
     constraint: gnutls
     condition: +gnutls
@@ -165531,7 +166336,7 @@ packages:
   - name: which
     constraint: which
     kind: build
-    condition: +mpi+rocm
+    condition: +mpi+rocm build_system=generic
   - name: zlib-api
     constraint: zlib-api
     condition: +zlib
@@ -165637,6 +166442,7 @@ packages:
   - name: debug
     description: Build debug instead of optimized version
     default: 'false'
+    condition: build_system=generic
   - name: enzyme
     description: Enable Enzyme support
     default: 'false'
@@ -167099,7 +167905,7 @@ packages:
   description: MiMiC is a high-performance framework for multiscale molecular dynamics simulations. MCL, or MiMiC Communication Library, enables communication between external programs coupled through the MiMiC framework. See https://mimic-project.org/ for further information.
   description_format: html
   licenses:
-  - GPL-3.0
+  - LGPL-3.0-or-later
   homepage: https://gitlab.com/mimic-project/mcl
   repository_url: https://gitlab.com/mimic-project/mcl
   maintainers:
@@ -167127,31 +167933,22 @@ packages:
     condition: +fortran
   - name: mpi
     constraint: 'mpi@2.1:'
-    kind: build
   - name: python
     constraint: 'python@3.6:'
     kind: build
   options:
-  - build_type
   - coverage
   - fortran
   - mpi_f08
   - shared
   - tests
   default_options:
-    build_type: Release
     coverage: 'false'
     fortran: 'true'
     mpi_f08: 'true'
     shared: 'true'
     tests: 'false'
   features:
-  - name: build_type
-    description: CMake build type
-    values:
-    - Debug
-    - Release
-    default: Release
   - name: coverage
     description: Enable code coverage report
     default: 'false'
@@ -167161,6 +167958,7 @@ packages:
   - name: mpi_f08
     description: Enable MPI F08 Fortran module
     default: 'true'
+    condition: +fortran
   - name: shared
     description: Build using shared libraries
     default: 'true'
@@ -167172,6 +167970,7 @@ packages:
     artifacts:
     - checksums:
       - sha256:3e740582836fe90e04a693cfc5a219826bcac03217f70ea5570bad6aeafda685
+  - version: master
   recipe_path: repos/spack_repo/builtin/packages/mimic_mcl/package.py
 - id: spack:minc-toolkit
   registry: spack
@@ -171273,10 +172072,12 @@ packages:
   - c
   - cmake
   - cxx
+  - findutils
   - fortran
   - iconv
   - perl
   - python
+  - which
   dependency_details:
   - name: c
     constraint: c
@@ -171286,6 +172087,9 @@ packages:
     kind: build
   - name: cxx
     constraint: cxx
+    kind: build
+  - name: findutils
+    constraint: findutils
     kind: build
   - name: fortran
     constraint: fortran
@@ -171297,6 +172101,9 @@ packages:
     kind: build
   - name: python
     constraint: python
+    kind: build
+  - name: which
+    constraint: which
     kind: build
   options:
   - patch-folder-path
@@ -177044,6 +177851,7 @@ packages:
   - cmake
   - curl
   - cxx
+  - diffutils
   - doxygen
   - gmake
   - libedit
@@ -177054,6 +177862,7 @@ packages:
   - ncurses
   - openssl
   - patchelf
+  - perl
   - pkgconfig
   - rpcsvc-proto
   - zlib-api
@@ -177089,6 +177898,10 @@ packages:
   - name: cxx
     constraint: cxx
     kind: build
+  - name: diffutils
+    constraint: diffutils
+    kind: build
+    condition: platform=linux %gcc
   - name: doxygen
     constraint: doxygen
     kind: build
@@ -177115,6 +177928,9 @@ packages:
     constraint: 'openssl@3:'
   - name: patchelf
     constraint: patchelf
+    kind: build
+  - name: perl
+    constraint: perl
     kind: build
   - name: pkgconfig
     constraint: pkgconfig
@@ -181189,6 +182005,7 @@ packages:
   - c
   - cmake
   - cxx
+  - gmsh
   - gsl
   - nlopt
   - scotch
@@ -181202,9 +182019,14 @@ packages:
   - name: cxx
     constraint: cxx
     kind: build
+  - name: gmsh
+    constraint: 'gmsh@4.9:'
+    condition: '@7:'
   - name: gsl
     constraint: gsl
-    condition: +gsl
+  - name: gsl
+    constraint: gsl+external-cblas
+    condition: '@7'
   - name: nlopt
     constraint: nlopt
     condition: nlopt=external
@@ -181223,8 +182045,9 @@ packages:
     scotch: external
   features:
   - name: gsl
-    description: Enable GNU scientific library
+    description: 'Deprecated: Compilation fails when GSL is disabled'
     default: 'true'
+    condition: '@:5'
   - name: nlopt
     description: Enable NlOpt, using either the vendored or an external package
     values:
@@ -181232,6 +182055,7 @@ packages:
     - internal
     - none
     default: external
+    condition: '@:5'
   - name: openmp
     description: Enable OpenMP
     default: 'true'
@@ -181251,6 +182075,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:b6bc63db2f1090b0a78117d43bc3be823960b46f04b4b8978a81b7dd1c06dccc
+  - version: 7.0.1
+    artifacts:
+    - checksums:
+      - sha256:af52494ea343df596f99303a8ebf1f2aef8acf63c00b2c7c90afccdcb7e80807
   recipe_path: repos/spack_repo/builtin/packages/neper/package.py
 - id: spack:nest
   registry: spack
@@ -183134,6 +183962,7 @@ packages:
   homepage: http://linux-nfs.org/
   dependencies:
   - c
+  - findutils
   - gettext
   - keyutils
   - libdmx
@@ -183147,6 +183976,9 @@ packages:
   dependency_details:
   - name: c
     constraint: c
+    kind: build
+  - name: findutils
+    constraint: findutils
     kind: build
   - name: gettext
     constraint: gettext
@@ -195108,6 +195940,7 @@ packages:
   - legacylaunchers
   - lustre
   - memchecker
+  - ob1
   - openshmem
   - orterunprefix
   - pmi
@@ -195137,6 +195970,7 @@ packages:
     legacylaunchers: 'false'
     lustre: 'false'
     memchecker: 'false'
+    ob1: 'true'
     openshmem: 'false'
     orterunprefix: 'false'
     pmi: 'false'
@@ -195204,6 +196038,10 @@ packages:
   - name: memchecker
     description: Memchecker support for debugging [degrades performance]
     default: 'false'
+  - name: ob1
+    description: Build the ob1 PML (BTL-based point-to-point). Disable for a UCX/accelerator-only build; note this removes the CPU/BTL fallback PML.
+    default: 'true'
+    condition: '@5:'
   - name: openshmem
     description: Enable building OpenSHMEM
     default: 'false'
@@ -223572,6 +224410,14 @@ packages:
     artifacts:
     - checksums:
       - sha256:2ee63572a0ba01ebb977781db3ece8df61c66b750b9ee9ced3effdbca34da861
+  - version: 1.19.4
+    artifacts:
+    - checksums:
+      - sha256:37beafe0c0b91e413ab3c1669c149b23f85341938210e69ce840a1a4d8cf15ba
+  - version: 1.21.4
+    artifacts:
+    - checksums:
+      - sha256:7df50894d4f9cc5a0a7b0739fc9c4d9e23f22cb2443df880599a045f8f984391
   recipe_path: repos/spack_repo/builtin/packages/pipx/package.py
 - id: spack:piranha
   registry: spack
@@ -224172,6 +225018,7 @@ packages:
   dependencies:
   - blas
   - c
+  - cmake
   - fortran
   - lapack
   - lua
@@ -224182,6 +225029,10 @@ packages:
   - name: c
     constraint: c
     kind: build
+  - name: cmake
+    constraint: 'cmake@4.3:'
+    kind: build
+    condition: 'build_system=cmake +lua ^lua@5.5:'
   - name: fortran
     constraint: fortran
     kind: build
@@ -224473,6 +225324,9 @@ packages:
   - name: lua
     constraint: lua
     condition: +lua
+  - name: lua
+    constraint: lua@:5.3
+    condition: '@5.14: +lua'
   - name: pango
     constraint: pango
     condition: +pango
@@ -227199,6 +228053,7 @@ packages:
   dependencies:
   - c
   - cxx
+  - findutils
   - gdal
   - geos
   - json-c
@@ -227216,6 +228071,10 @@ packages:
   - name: cxx
     constraint: cxx
     kind: build
+  - name: findutils
+    constraint: findutils
+    kind: build
+    condition: '@3.1:'
   - name: gdal
     constraint: gdal
   - name: geos
@@ -251062,6 +251921,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:035c1e85572b141bf1c3a3eff0e33a8eb74917522f2559075ff8d2fea780a1ae
+  - version: 2026.11.20
+    artifacts:
+    - checksums:
+      - sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e
   recipe_path: repos/spack_repo/builtin/packages/py_certifi/package.py
 - id: spack:py-certipy
   registry: spack
@@ -275751,6 +276614,7 @@ packages:
   - py-pygments
   - py-setuptools
   - py-tomli
+  - py-typing-extensions
   - python
   dependency_details:
   - name: py-colorlog
@@ -275791,6 +276655,10 @@ packages:
     constraint: 'py-tomli@1.1:'
     kind: build,run
     condition: '@7.2: ^python@:3.10'
+  - name: py-typing-extensions
+    constraint: py-typing-extensions
+    kind: build,run
+    condition: '@8.7: ^python@:3.10'
   - name: python
     constraint: 'python@3.10:'
     kind: build,run
@@ -275848,6 +276716,18 @@ packages:
     artifacts:
     - checksums:
       - sha256:b2e7042abca9321cadbab8a06eb34d19f801b831557b28cdc30a029313de8b9e
+  - version: '8.7'
+    artifacts:
+    - checksums:
+      - sha256:cfb9b2c373cc5be4b1cbe53250a5e4446fe6d4723c6900d3f41aa83540c8ddc8
+  - version: '8.8'
+    artifacts:
+    - checksums:
+      - sha256:0320230a432c033c1a41f34ba943082f450008c789bee05d414e532f380fd788
+  - version: '8.9'
+    artifacts:
+    - checksums:
+      - sha256:1f9edab3a07ba73ba31dde0c27f816cadb32fa5e7b7bde86ae72f7afdb8eaf00
   recipe_path: repos/spack_repo/builtin/packages/py_gcovr/package.py
 - id: spack:py-gcs-oauth2-boto-plugin
   registry: spack
@@ -292505,6 +293385,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:e4f96dea00aea944636d77fb8d624a73bcfda541c4f068089724199d1d0e5f32
+  - version: 0.65.0
+    artifacts:
+    - checksums:
+      - sha256:2e5857a74a8f898614b0748b638a8f9e6efb7469fa6c12760ba1f987ed7c7547
   recipe_path: repos/spack_repo/builtin/packages/py_jsonschema_rs/package.py
 - id: spack:py-jsonschema-specifications
   registry: spack
@@ -294358,19 +295242,16 @@ packages:
     description: Backend library. Set KERAS_BACKEND with first value.
     values:
     - jax
+    - numpy
     - tensorflow
     - torch
     default: tensorflow
     condition: '@3:'
   versions:
-  - version: 3.12.4
+  - version: 3.16.0
     artifacts:
     - checksums:
-      - sha256:4b192bc123854d5b70ccd07c79a77119fe20deb79ddd02c4c73f821bd838b1b3
-  - version: 3.15.1
-    artifacts:
-    - checksums:
-      - sha256:92ae7c1dd7f61041953dc2d42253181ee099086f0b58ae36fcf98147a6f08a29
+      - sha256:508d8d8ac8a98f5929b7dcca6612337605e04a81e51ded3418ae19e463ab02c0
   recipe_path: repos/spack_repo/builtin/packages/py_keras/package.py
 - id: spack:py-keras-applications
   registry: spack
@@ -314421,6 +315302,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:9a94cf751c9ad8ebaa835bcd3d40dacf8534ad086b88c38029b65123c7999d2a
+  - version: 2.5.5
+    artifacts:
+    - checksums:
+      - sha256:5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf
   - version: main
   recipe_path: repos/spack_repo/builtin/packages/py_numpy/package.py
 - id: spack:py-numpy-groupies
@@ -337623,6 +338508,7 @@ packages:
   - py-joblib
   - py-llvmlite
   - py-numba
+  - py-numpy
   - py-scikit-learn
   - py-scipy
   - py-setuptools
@@ -337631,11 +338517,23 @@ packages:
     constraint: 'py-joblib@0.11:'
     kind: build,run
   - name: py-llvmlite
+    constraint: 'py-llvmlite@0.38:'
+    kind: build,run
+    condition: '@0.6:'
+  - name: py-llvmlite
     constraint: 'py-llvmlite@0.30:'
     kind: build,run
   - name: py-numba
+    constraint: 'py-numba@0.55:'
+    kind: build,run
+    condition: '@0.6:'
+  - name: py-numba
     constraint: 'py-numba@0.51.2:'
     kind: build,run
+  - name: py-numpy
+    constraint: py-numpy@:1
+    kind: build,run
+    condition: '@:0.5.12'
   - name: py-scikit-learn
     constraint: 'py-scikit-learn@0.18:'
     kind: build,run
@@ -337643,13 +338541,25 @@ packages:
     constraint: 'py-scipy@1.0:'
     kind: build,run
   - name: py-setuptools
+    constraint: 'py-setuptools@77:'
+    kind: build
+    condition: '@0.6:'
+  - name: py-setuptools
     constraint: py-setuptools
     kind: build
+  - name: py-setuptools
+    constraint: py-setuptools@:81
+    kind: build,run
+    condition: '@:0.5.7'
   versions:
   - version: 0.5.7
     artifacts:
     - checksums:
       - sha256:ecb395255fa36a748b5870b4ba0300ea0f7da8b1964864b8edd62577a84dfd7d
+  - version: 0.7.0
+    artifacts:
+    - checksums:
+      - sha256:54f097a003bfdb917225e1bcf55c4027e283a37a2b5e3cae4b4aaf21197f6d1c
   recipe_path: repos/spack_repo/builtin/packages/py_pynndescent/package.py
 - id: spack:py-pynpm
   registry: spack
@@ -354685,6 +355595,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:f32d178b50e826e00f6c6c1be3f56333068acb9b67fe167143527fa9b81e890d
+  - version: 0.17.6
+    artifacts:
+    - checksums:
+      - sha256:2b04276561331300325040bdca21460770029ec574d4c479099e39e8ad1ed43c
   - version: 0.3.0
     artifacts:
     - checksums:
@@ -358712,6 +359626,7 @@ packages:
   - py-toml
   - py-tomli
   - py-typing-extensions
+  - python
   - rust
   dependency_details:
   - name: py-semantic-version
@@ -358722,9 +359637,17 @@ packages:
     constraint: 'py-semantic-version@2.6.0:'
     kind: build,run
   - name: py-setuptools
+    constraint: 'py-setuptools@83:'
+    kind: build,run
+    condition: '@1.14:'
+  - name: py-setuptools
     constraint: 'py-setuptools@62.4:'
     kind: build,run
     condition: '@1.4.0:'
+  - name: py-setuptools
+    constraint: py-setuptools@:81
+    kind: build,run
+    condition: '@1.5:1.7'
   - name: py-setuptools
     constraint: 'py-setuptools@46.1:'
     kind: build,run
@@ -358755,6 +359678,10 @@ packages:
     constraint: 'py-typing-extensions@3.7.4.3:'
     kind: build,run
     condition: '@1.2.0:1.7.0'
+  - name: python
+    constraint: 'python@3.10:'
+    kind: build,run
+    condition: '@1.14:'
   - name: rust
     constraint: rust
     kind: run
@@ -358775,6 +359702,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:f2afcf4baeee689910ce49cfa8aad4e08cce72f417449bcc32891b8664fdc726
+  - version: 1.14.0
+    artifacts:
+    - checksums:
+      - sha256:506bcfa4431dfdc864b669e254c5573e309adce30802b2c41a736804d0450135
   - version: 1.2.0
     artifacts:
     - checksums:
@@ -369237,6 +370168,7 @@ packages:
     artifacts:
     - checksums:
       - sha256:9e46fa040ad7f960555679515b189ba2b342fd4c96517c952eee490b0eb52a91
+  - version: 2.22.0-rocm-enhanced
   recipe_path: repos/spack_repo/builtin/packages/py_tensorflow/package.py
 - id: spack:py-tensorflow-datasets
   registry: spack
@@ -375390,6 +376322,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:f44c2c8febc10a3ef0a6afddf694ded0d7a6ce07f5a8f586ba6989cfba9cfc40
+  - version: 1.3.0
+    artifacts:
+    - checksums:
+      - sha256:3d623e17951f882b279317e4b55b81b04f30b1e0a291edb1f253273e694c2179
   recipe_path: repos/spack_repo/builtin/packages/py_ty/package.py
 - id: spack:py-typed-ast
   registry: spack
@@ -376680,33 +377616,70 @@ packages:
   - py-scipy
   - py-setuptools
   - py-tqdm
+  - python
   dependency_details:
+  - name: py-numba
+    constraint: 'py-numba@0.60:'
+    kind: build,run
+    condition: '@0.6:'
   - name: py-numba
     constraint: 'py-numba@0.49:'
     kind: build,run
   - name: py-numpy
+    constraint: 'py-numpy@2:'
+    kind: build,run
+    condition: '@0.6:'
+  - name: py-numpy
     constraint: 'py-numpy@1.17:'
     kind: build,run
+  - name: py-pynndescent
+    constraint: 'py-pynndescent@0.7:'
+    kind: build,run
+    condition: '@0.6:'
   - name: py-pynndescent
     constraint: 'py-pynndescent@0.5:'
     kind: build,run
   - name: py-scikit-learn
+    constraint: 'py-scikit-learn@1.6:'
+    kind: build,run
+    condition: '@0.6:'
+  - name: py-scikit-learn
     constraint: 'py-scikit-learn@0.22:'
     kind: build,run
+  - name: py-scipy
+    constraint: 'py-scipy@1.13:'
+    kind: build,run
+    condition: '@0.6:'
   - name: py-scipy
     constraint: 'py-scipy@1.0:'
     kind: build,run
   - name: py-setuptools
+    constraint: 'py-setuptools@61:'
+    kind: build
+    condition: '@0.6:'
+  - name: py-setuptools
     constraint: py-setuptools
     kind: build
+  - name: py-setuptools
+    constraint: py-setuptools@:81
+    kind: build,run
+    condition: '@:0.5.4'
   - name: py-tqdm
     constraint: py-tqdm
     kind: build,run
+  - name: python
+    constraint: 'python@3.10:'
+    kind: build,run
+    condition: '@0.6:'
   versions:
   - version: 0.5.3
     artifacts:
     - checksums:
       - sha256:dbd57cb181c2b66d238acb5635697526bf24c798082daed0cf9b87f6a3a6c0c7
+  - version: 0.6.0
+    artifacts:
+    - checksums:
+      - sha256:2f56945fdf8470efc12dc79c91d8a091a33d1e03ea3251d76e019da8e3617c38
   recipe_path: repos/spack_repo/builtin/packages/py_umap_learn/package.py
 - id: spack:py-umi-tools
   registry: spack
@@ -377213,7 +378186,7 @@ packages:
   - name: py-typing-extensions
     constraint: 'py-typing-extensions@4.1:'
     kind: build,run
-    condition: '@5.1: ^python@:3.10'
+    condition: '@5.1:5.7.5 ^python@:3.10'
   - name: py-xxhash
     constraint: py-xxhash
     kind: build,run
@@ -377401,6 +378374,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:52fc757de1278959b1ff48a9ec4640f57c937cd1870a2f4fe047eacd9e8d5535
+  - version: 5.7.8
+    artifacts:
+    - checksums:
+      - sha256:773572233b7bc58b62e90678d28fc4a42ddca4675146afec0c7a182e0107d168
   recipe_path: repos/spack_repo/builtin/packages/py_uproot/package.py
 - id: spack:py-uproot3
   registry: spack
@@ -385801,10 +386778,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:de1a241a519e0a3374fea98988d0b52c886743f9d953f23be8269cc7b59c5fab
-  - version: 3.13.17
+  - version: 3.13.18
     artifacts:
     - checksums:
-      - sha256:9cb057caa588f122577a5054a22531cd9c23ab6706f1a19bc95a55380a895177
+      - sha256:99dbc847fb6a3fb26358370fb4c591215864116ebb584f2b89ab0b74c51dfa2a
   - version: 3.14.10
     artifacts:
     - checksums:
@@ -438399,8 +439376,11 @@ packages:
     constraint: cxx
     kind: build
   - name: jags
-    constraint: jags@4.0.0:4.999.999
-    kind: link
+    constraint: 'jags@4:'
+    condition: '@4:'
+  - name: jags
+    constraint: 'jags@5:'
+    condition: '@5:'
   - name: r
     constraint: 'r@2.14.0:'
     kind: build,run
@@ -438428,6 +439408,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:369d393e519ae26219ff44e6a8f07d9310a9bb06fa0ec9dcce33ce7c4bc7e7e7
+  - version: 4-18
+    artifacts:
+    - checksums:
+      - sha256:0809cfc23a3b539d8719de345812bb82f288e18617530b7012ec0c151477fdae
   - version: 4-6
     artifacts:
     - checksums:
@@ -438436,6 +439420,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:1529827ab11493fb5f05552e239d700ae2f818995d86d3c9e4c92523f594b59f
+  - version: 5-5
+    artifacts:
+    - checksums:
+      - sha256:b9428948ab9a57924ed0602ca3828c89dda4c5032c402d9a881bdb97ba3b1de5
   recipe_path: repos/spack_repo/builtin/packages/r_rjags/package.py
 - id: spack:r-rjava
   registry: spack
@@ -462666,12 +463654,16 @@ packages:
   topics:
   - proxy-app
   dependencies:
+  - caliper
   - cxx
   - hypre
   - mfem cxxstd=20
   - mfem
   - raja
   dependency_details:
+  - name: caliper
+    constraint: caliper
+    condition: +caliper
   - name: cxx
     constraint: cxx
     kind: build
@@ -462689,6 +463681,9 @@ packages:
   - name: mfem
     constraint: mfem+raja
     condition: +raja
+  - name: mfem
+    constraint: mfem~raja
+    condition: ~raja
   - name: mfem
     constraint: mfem@develop
     condition: '@develop'
@@ -475144,6 +476139,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:1209a5be43d4aecfc2761f821f311cd54c9def45286edca3f4f0cc19dd8ba2ee
+  - version: 4.5.1
+    artifacts:
+    - checksums:
+      - sha256:235a280aec8cef03a1fa71ffe3318a8db6544d923c915e339784f3a8edaa4e33
   - version: 4.6.0
     artifacts:
     - checksums:
@@ -475368,10 +476367,11 @@ packages:
   repository_url: https://github.com/hpc-maths/samurai
   maintainers:
   - gouarin
-  - sbstndb
   dependencies:
   - boost
+  - c
   - cli11
+  - cxx
   - fmt
   - highfive
   - petsc
@@ -475381,8 +476381,14 @@ packages:
   - name: 'boost '
     constraint: boost +serialization +mpi
     condition: +mpi
+  - name: c
+    constraint: c
+    kind: build
   - name: cli11
     constraint: cli11
+  - name: cxx
+    constraint: cxx
+    kind: build
   - name: fmt
     constraint: fmt
   - name: highfive
@@ -475507,7 +476513,27 @@ packages:
     artifacts:
     - checksums:
       - sha256:d19942a1abccc713e25203d989579f3a211f99b1f2b229ed9c30fc498bddc58e
-  - version: master
+  - version: 0.32.0
+    artifacts:
+    - checksums:
+      - sha256:076f7a6c6277abe6799e0356cab5ac1c8da70638843b9bee237b47565bc3732a
+  - version: 0.33.0
+    artifacts:
+    - checksums:
+      - sha256:0f2531deec80cfc412f0a6d67957bdc4781f27ef5b74825515381127911adf88
+  - version: 0.34.0
+    artifacts:
+    - checksums:
+      - sha256:7c8dd11fbe4b385fb1c57a09a97894a5c1c16fb6a6769d51c35a630b680c3326
+  - version: 0.35.0
+    artifacts:
+    - checksums:
+      - sha256:8be9b0581961439b7d1ec5aeff30618203c81284ee8bc532b7a07b0b736b2d0c
+  - version: 0.36.0
+    artifacts:
+    - checksums:
+      - sha256:7115f7b7f7d3bbbcb4d2ee07b1f122a9a0be49a2992457696632b0b63e92d838
+  - version: main
   recipe_path: repos/spack_repo/builtin/packages/samurai/package.py
 - id: spack:sandbox
   registry: spack
@@ -475771,11 +476797,15 @@ packages:
   - ashermancinelli
   dependencies:
   - c
+  - findutils
   - sbcl-bootstrap
   - zstd
   dependency_details:
   - name: c
     constraint: c
+    kind: build
+  - name: findutils
+    constraint: findutils
     kind: build
   - name: sbcl-bootstrap
     constraint: sbcl-bootstrap
@@ -483924,6 +484954,7 @@ packages:
   - automake
   - conmon
   - cryptsetup
+  - findutils
   - git
   - go
   - libfuse
@@ -483950,6 +484981,9 @@ packages:
     constraint: cryptsetup
     kind: build,run
     condition: '@3.4:'
+  - name: findutils
+    constraint: findutils
+    kind: build
   - name: git
     constraint: git
     condition: '@develop'
@@ -491105,6 +492139,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e
+  - version: 3.55.0
+    artifacts:
+    - checksums:
+      - sha256:1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8
   recipe_path: repos/spack_repo/builtin/packages/sqlite/package.py
 - id: spack:sqlite-jdbc
   registry: spack
@@ -491200,6 +492238,7 @@ packages:
   - lz4
   - lzo libs=static
   - lzo
+  - which
   - xz libs=static
   - xz
   - zlib-api
@@ -491221,6 +492260,10 @@ packages:
   - name: lzo libs=static
     constraint: lzo libs=static
     condition: +lzo +static
+  - name: which
+    constraint: which
+    kind: build
+    condition: '@4.5.1:'
   - name: xz
     constraint: xz
     condition: +xz
@@ -493457,6 +494500,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:f1887ffa88a7ba437d2932501794047e28d03387996f7d1c364631c053cffc44
+  - version: 1.28.0
+    artifacts:
+    - checksums:
+      - sha256:e9446b85b4cccba158637bbd2b1106d80a85b129f5f3b86605993963174271be
   recipe_path: repos/spack_repo/builtin/packages/starship/package.py
 - id: spack:startup-notification
   registry: spack
@@ -495237,6 +496284,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:cd143fe8fdb1cd506c438eef1c772a2e87e1519e6b0be3fcd54a8c59e9022390
+  - version: 1.15.0
+    artifacts:
+    - checksums:
+      - sha256:7ebc2e781aeb8dabe8fe2b9f2bdfca589ae32e8870fde829393f2194271ccd3d
   - version: 1.8.13
     artifacts:
     - checksums:
@@ -498841,12 +499892,16 @@ packages:
   dependencies:
   - c
   - python
+  - which
   dependency_details:
   - name: c
     constraint: c
     kind: build
   - name: python
     constraint: 'python@3:'
+  - name: which
+    constraint: which
+    kind: build
   versions:
   - version: 2.1.9
     artifacts:
@@ -502492,15 +503547,6 @@ packages:
   - version: snapshot-for-mfemmgis-1.0.1
   - version: snapshot-for-mfemmgis-1.0.4
   recipe_path: repos/spack_repo/builtin/packages/tfel/package.py
-- id: spack:the-platinum-searcher
-  registry: spack
-  name: the-platinum-searcher
-  summary: Fast parallel recursive grep alternative
-  homepage: https://github.com/monochromegane/the_platinum_searcher
-  repository_url: https://github.com/monochromegane/the_platinum_searcher
-  versions:
-  - version: head
-  recipe_path: repos/spack_repo/builtin/packages/the_platinum_searcher/package.py
 - id: spack:the-silver-searcher
   registry: spack
   name: the-silver-searcher
@@ -503074,8 +504120,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.39.0:'
     kind: build
@@ -505450,6 +506500,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:af95dab1bbb9b05a597e73d529a7269e13f1869e9ca9bd4779906c5cd96e282b
+  - version: 4.4.0
+    artifacts:
+    - checksums:
+      - sha256:815bfe6792aa11a13a133b86e7f0f45edc5d71eb78f5fb6686c49c7f792b9049
   recipe_path: repos/spack_repo/builtin/packages/toml11/package.py
 - id: spack:tomlplusplus
   registry: spack
@@ -505474,6 +506528,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:8517f65938a4faae9ccf8ebb36631a38c1cadfb5efa85d9a72e15b9e97d25155
+  - version: 3.5.1
+    artifacts:
+    - checksums:
+      - sha256:4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b
   recipe_path: repos/spack_repo/builtin/packages/tomlplusplus/package.py
 - id: spack:topaz
   registry: spack
@@ -505488,13 +506546,17 @@ packages:
   - py-setuptools
   dependency_details:
   - name: py-setuptools
-    constraint: py-setuptools
+    constraint: 'py-setuptools@61:'
     kind: build
   versions:
   - version: 0.3.18
     artifacts:
     - checksums:
       - sha256:a68a426bea0c0999a714f868694d7a5f07cfb0456098e99ac3e7b33865abcd7b
+  - version: 0.3.21
+    artifacts:
+    - checksums:
+      - sha256:3a67a28f4d84f690e2555452bb8f57c88b1c8a0dd11688c1d3fc9307ff782122
   recipe_path: repos/spack_repo/builtin/packages/topaz/package.py
 - id: spack:topcom
   registry: spack
@@ -506987,6 +508049,7 @@ packages:
   - suite-sparse
   - superlu-dist
   - swig
+  - yaml-cpp
   - zlib-api
   dependency_details:
   - name: adios2
@@ -507140,6 +508203,9 @@ packages:
   - name: swig
     constraint: swig
     condition: '@:14 +python'
+  - name: yaml-cpp
+    constraint: yaml-cpp
+    condition: +krino
   - name: zlib-api
     constraint: zlib-api
     condition: +zoltan
@@ -507170,6 +508236,7 @@ packages:
   - ifpack2
   - intrepid2
   - kokkos
+  - krino
   - mesquite
   - minitensor
   - mpi
@@ -507235,6 +508302,7 @@ packages:
     ifpack2: 'true'
     intrepid2: 'false'
     kokkos: 'true'
+    krino: 'false'
     mesquite: 'false'
     minitensor: 'false'
     mpi: 'true'
@@ -507362,6 +508430,10 @@ packages:
   - name: kokkos
     description: Compile with Kokkos
     default: 'true'
+  - name: krino
+    description: Compile with Krino
+    default: 'false'
+    condition: '@15.1:'
   - name: mesquite
     description: Enable Mesquite (deprecated)
     default: 'false'
@@ -509086,10 +510158,18 @@ packages:
   homepage: https://www.turbovnc.org/
   repository_url: https://github.com/turbovnc/turbovnc
   dependencies:
+  - c
+  - cxx
   - java
   - libjpeg-turbo
   - openssl
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
+  - name: cxx
+    constraint: cxx
+    kind: build
   - name: java
     constraint: java@17
   - name: libjpeg-turbo
@@ -511685,10 +512765,14 @@ packages:
   homepage: https://www.unixodbc.org/
   dependencies:
   - c
+  - findutils
   - iconv
   dependency_details:
   - name: c
     constraint: c
+    kind: build
+  - name: findutils
+    constraint: findutils
     kind: build
   - name: iconv
     constraint: iconv
@@ -515299,6 +516383,9 @@ packages:
   - name: bazel
     constraint: bazel
     kind: build
+  - name: bazel
+    constraint: bazel@:7
+    condition: '@:0.0.4080'
   - name: bison
     constraint: bison
     kind: build
@@ -515396,6 +516483,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:7cb087fdf7b92c8a4eaa1c55a4d055d7e9143ff12c2ec7fb05d3554506d39e21
+  - version: 0.0.4306
+    artifacts:
+    - checksums:
+      - sha256:107fc6f976b59c17f420143c8d3966ca69ec3089222e20746620f3725f129fc2
   - version: master
   recipe_path: repos/spack_repo/builtin/packages/verible/package.py
 - id: spack:verilator
@@ -516307,6 +517398,10 @@ packages:
     artifacts:
     - checksums:
       - sha256:321d6b7832b9c6def7fb7f533d28266a4a4f80e46506cedeea177e26096b2957
+  - version: 9.2.1514
+    artifacts:
+    - checksums:
+      - sha256:64e9ac6cd9e3901dd52580ea813cb6e3ff4ae4ecb8eec02a291425777fac0a6b
   - version: master
   recipe_path: repos/spack_repo/builtin/packages/vim/package.py
 - id: spack:vir-simd
@@ -517948,6 +519043,74 @@ packages:
     - checksums:
       - sha256:6993781b6a00936fc5f76dc0db4c410acb46b6d6e9836ddbe2e3c525c6dd1fd2
   recipe_path: repos/spack_repo/builtin/packages/vtable_dumper/package.py
+- id: spack:vte
+  registry: spack
+  name: vte
+  summary: Virtual Terminal Emulator widget for GTK.
+  licenses:
+  - LGPL-3.0-or-later
+  homepage: https://gitlab.gnome.org/GNOME/vte
+  dependencies:
+  - c
+  - cxx
+  - fribidi
+  - glib
+  - gnutls
+  - gtkplus
+  - icu4c
+  - pango
+  - pcre2
+  - pkgconfig
+  - zlib-api
+  dependency_details:
+  - name: c
+    constraint: c
+    kind: build
+  - name: cxx
+    constraint: cxx
+    kind: build
+  - name: fribidi
+    constraint: fribidi
+  - name: glib
+    constraint: 'glib@2.72:'
+  - name: gnutls
+    constraint: gnutls
+    condition: +gnutls
+  - name: gtkplus
+    constraint: gtkplus@3.24:3
+  - name: icu4c
+    constraint: icu4c
+  - name: pango
+    constraint: pango
+  - name: pcre2
+    constraint: pcre2
+  - name: pkgconfig
+    constraint: pkgconfig
+    kind: build
+  - name: zlib-api
+    constraint: zlib-api
+  options:
+  - gnutls
+  default_options:
+    gnutls: 'true'
+  features:
+  - name: gnutls
+    description: Enable scrollback encryption via GnuTLS
+    default: 'true'
+  versions:
+  - version: 0.74.0
+    artifacts:
+    - checksums:
+      - sha256:9ae08f777952ba793221152d360550451580f42d3b570e3341ebb6841984c76b
+  - version: 0.74.1
+    artifacts:
+    - checksums:
+      - sha256:2328c3f1c998350a18e0e513348e9fc581d57ea4e7b89aedf11e0e3c65042b4f
+  - version: 0.74.2
+    artifacts:
+    - checksums:
+      - sha256:a535fb2a98fea8a2449cd1a02cccf5190131dddff52e715afdace3feb536eae7
+  recipe_path: repos/spack_repo/builtin/packages/vte/package.py
 - id: spack:vtk
   registry: spack
   name: vtk
@@ -524424,8 +525587,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.35.0:'
     kind: build
@@ -524460,8 +525627,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.51.0:'
     kind: build
@@ -524498,8 +525669,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.39.0:'
     kind: build
@@ -524534,8 +525709,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.39.0:'
     kind: build
@@ -524567,6 +525746,67 @@ packages:
     - checksums:
       - sha256:ed3f75837cb33cd694610fc87cd569c4782b7ac4e099143a3dbe8fff1f1c6a9d
   recipe_path: repos/spack_repo/builtin/packages/xfce4_settings/package.py
+- id: spack:xfce4-terminal
+  registry: spack
+  name: xfce4-terminal
+  summary: Modern terminal emulator for the Xfce desktop environment.
+  licenses:
+  - GPL-2.0-or-later
+  homepage: https://docs.xfce.org/apps/terminal/start
+  dependencies:
+  - c
+  - gettext
+  - glib
+  - gtkplus
+  - libxfce4ui
+  - pcre2
+  - pkgconfig
+  - vte
+  - xfconf
+  dependency_details:
+  - name: c
+    constraint: c
+    kind: build
+  - name: gettext
+    constraint: gettext
+    kind: build
+  - name: glib
+    constraint: 'glib@2.50:'
+  - name: gtkplus
+    constraint: gtkplus@3.22:3
+  - name: libxfce4ui
+    constraint: 'libxfce4ui@4.16:'
+  - name: pcre2
+    constraint: pcre2
+  - name: pkgconfig
+    constraint: pkgconfig
+    kind: build
+  - name: vte
+    constraint: 'vte@0.51:'
+  - name: xfconf
+    constraint: 'xfconf@4.16:'
+  versions:
+  - version: 1.1.0
+    artifacts:
+    - checksums:
+      - sha256:40823377242b9b09749f5d4a550f41d465153c235c31f34052f804d3453ad4a3
+  - version: 1.1.1
+    artifacts:
+    - checksums:
+      - sha256:5ab5c9b49c00be29f0be4eee5ccfa5073b16f2456185270265a9324549080aa6
+  - version: 1.1.2
+    artifacts:
+    - checksums:
+      - sha256:79a85ee216502c7248e04d560adf8fef86b9d0e047f81e9ea4fe26fbda34d810
+  - version: 1.1.3
+    artifacts:
+    - checksums:
+      - sha256:214dd588d441b69f816009682a3bb4652cc19bed7ea64b612a12f097417b3d45
+  - version: 1.1.4
+    artifacts:
+    - checksums:
+      - sha256:873c921da1f4b986ffb459d4960789c9c063af98648c9f0ca146dc6f6f5b71b7
+  recipe_path: repos/spack_repo/builtin/packages/xfce4_terminal/package.py
 - id: spack:xfconf
   registry: spack
   name: xfconf
@@ -524577,8 +525817,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.35.0:'
     kind: build
@@ -524661,8 +525905,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.35.0:'
     kind: build
@@ -525094,8 +526342,12 @@ packages:
   maintainers:
   - teaguesterling
   dependencies:
+  - c
   - intltool
   dependency_details:
+  - name: c
+    constraint: c
+    kind: build
   - name: intltool
     constraint: 'intltool@0.35.0:'
     kind: build
@@ -526386,6 +527638,7 @@ packages:
   dependencies:
   - autoconf
   - automake
+  - c
   - fortran
   - libtool
   - m4
@@ -526395,6 +527648,9 @@ packages:
     kind: build
   - name: automake
     constraint: 'automake@1.14:'
+    kind: build
+  - name: c
+    constraint: c
     kind: build
   - name: fortran
     constraint: fortran
@@ -532771,6 +534027,10 @@ packages:
     constraint: c
     kind: build
   - name: rust
+    constraint: 'rust@1.95:'
+    kind: build
+    condition: '@0.11.0:'
+  - name: rust
     constraint: 'rust@1.85:'
     kind: build
     condition: '@0.9.8:'
@@ -532779,6 +534039,10 @@ packages:
     kind: build
     condition: '@0.9.4:'
   versions:
+  - version: 0.11.0
+    artifacts:
+    - checksums:
+      - sha256:86f29b85c02341f05d41407357bb061934ad0e9cb4c620cb14be39bf45a36508
   - version: 0.9.4
     artifacts:
     - checksums:

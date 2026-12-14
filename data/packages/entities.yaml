@@ -477,9 +477,12 @@ entities:
   name: aklomp-base64
   aliases:
   - base64
+  - libaklomp-base64
   packages:
   - bazel:base64
   - conan:base64
+  - cppget:aklomp-base64
+  - cppget:libaklomp-base64
   - meson:aklomp-base64
   - vcpkg:aklomp-base64
   - xmake:aklomp-base64
@@ -1123,6 +1126,11 @@ entities:
   aliases: []
   packages:
   - spack:aocl-fftw
+- id: aocl-fftz
+  name: aocl-fftz
+  aliases: []
+  packages:
+  - spack:aocl-fftz
 - id: aocl-lapack
   name: aocl-lapack
   aliases: []
@@ -1138,6 +1146,11 @@ entities:
   aliases: []
   packages:
   - spack:aocl-libmem
+- id: aocl-openrng
+  name: aocl-openrng
+  aliases: []
+  packages:
+  - spack:aocl-openrng
 - id: aocl-scalapack
   name: aocl-scalapack
   aliases: []
@@ -3076,6 +3089,11 @@ entities:
   aliases: []
   packages:
   - xmake:bc_crunch
+- id: bc-packed
+  name: bc_packed
+  aliases: []
+  packages:
+  - xmake:bc_packed
 - id: bcache
   name: bcache
   aliases: []
@@ -7231,6 +7249,16 @@ entities:
   - conan:clipper2
   - vcpkg:clipper2
   - xmake:clipper2
+- id: cllayerinfo
+  name: cllayerinfo
+  aliases: []
+  packages:
+  - cppget:cllayerinfo
+- id: cllayerinfo-tests
+  name: cllayerinfo-tests
+  aliases: []
+  packages:
+  - cppget:cllayerinfo-tests
 - id: cln
   name: cln
   aliases: []
@@ -8284,6 +8312,14 @@ entities:
   aliases: []
   packages:
   - vcpkg:cpp-redis
+- id: rotor
+  name: cpp-rotor
+  aliases:
+  - rotor
+  packages:
+  - conan:rotor
+  - vcpkg:cpp-rotor
+  - xmake:cpp-rotor
 - id: cpp-semver
   name: cpp-semver
   aliases:
@@ -9499,6 +9535,16 @@ entities:
   aliases: []
   packages:
   - bazel:cxxurl
+- id: cycfi-infra
+  name: cycfi-infra
+  aliases: []
+  packages:
+  - vcpkg:cycfi-infra
+- id: cycfi-q
+  name: cycfi-q
+  aliases: []
+  packages:
+  - vcpkg:cycfi-q
 - id: cyclonedds
   name: cyclonedds
   aliases: []
@@ -10940,9 +10986,11 @@ entities:
   - spack:dtf
 - id: dtl
   name: dtl
-  aliases: []
+  aliases:
+  - libdtl
   packages:
   - conan:dtl
+  - cppget:libdtl
   - vcpkg:dtl
 - id: duckdb
   name: duckdb
@@ -11100,6 +11148,7 @@ entities:
   name: e2fsprogs
   aliases: []
   packages:
+  - bazel:e2fsprogs
   - spack:e2fsprogs
   - xmake:e2fsprogs
 - id: e3sm-kernels
@@ -15156,6 +15205,7 @@ entities:
   aliases: []
   packages:
   - conan:glad
+  - cppget:glad
   - vcpkg:glad
   - xmake:glad
 - id: glaze
@@ -17310,6 +17360,11 @@ entities:
   - conan:hidapi
   - vcpkg:hidapi
   - xmake:hidapi
+- id: hidpp
+  name: hidpp
+  aliases: []
+  packages:
+  - xmake:hidpp
 - id: highfive
   name: highfive
   aliases: []
@@ -19017,6 +19072,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:itpp
+- id: itstar-rules-vite
+  name: itstar_rules_vite
+  aliases: []
+  packages:
+  - bazel:itstar_rules_vite
 - id: itstool
   name: itstool
   aliases: []
@@ -19243,6 +19303,11 @@ entities:
   aliases: []
   packages:
   - spack:jhpcn-df
+- id: jhtrace-uni-algo
+  name: jhtrace-uni-algo
+  aliases: []
+  packages:
+  - conan:jhtrace-uni-algo
 - id: jigson
   name: jigson
   aliases: []
@@ -19763,6 +19828,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:kalshi-cpp
+- id: kaminpar
+  name: kaminpar
+  aliases: []
+  packages:
+  - spack:kaminpar
 - id: kangaru
   name: kangaru
   aliases: []
@@ -20447,6 +20517,11 @@ entities:
   packages:
   - hunter:kNet
   - vcpkg:knet
+- id: knewstuff
+  name: knewstuff
+  aliases: []
+  packages:
+  - vcpkg:knewstuff
 - id: knncolle
   name: knncolle
   aliases: []
@@ -20538,6 +20613,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:kpackage
+- id: kparts
+  name: kparts
+  aliases: []
+  packages:
+  - vcpkg:kparts
 - id: kplot
   name: kplot
   aliases: []
@@ -22081,6 +22161,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:libdshowcapture
+- id: libdtl-tests
+  name: libdtl-tests
+  aliases: []
+  packages:
+  - cppget:libdtl-tests
 - id: libdvdcss
   name: libdvdcss
   aliases: []
@@ -22393,6 +22478,11 @@ entities:
   packages:
   - spack:libfort
   - vcpkg:libfort
+- id: libfranka
+  name: libfranka
+  aliases: []
+  packages:
+  - bazel:libfranka
 - id: libfreenect
   name: libfreenect
   aliases: []
@@ -22560,6 +22650,46 @@ entities:
   aliases: []
   packages:
   - xmake:libgit2cpp
+- id: libglad-egl
+  name: libglad-egl
+  aliases: []
+  packages:
+  - cppget:libglad-egl
+- id: libglad-gl
+  name: libglad-gl
+  aliases: []
+  packages:
+  - cppget:libglad-gl
+- id: libglad-gles1
+  name: libglad-gles1
+  aliases: []
+  packages:
+  - cppget:libglad-gles1
+- id: libglad-gles2
+  name: libglad-gles2
+  aliases: []
+  packages:
+  - cppget:libglad-gles2
+- id: libglad-glsc2
+  name: libglad-glsc2
+  aliases: []
+  packages:
+  - cppget:libglad-glsc2
+- id: libglad-glx
+  name: libglad-glx
+  aliases: []
+  packages:
+  - cppget:libglad-glx
+- id: libglad-vulkan
+  name: libglad-vulkan
+  aliases: []
+  packages:
+  - cppget:libglad-vulkan
+- id: libglad-wgl
+  name: libglad-wgl
+  aliases: []
+  packages:
+  - cppget:libglad-wgl
 - id: libglaze-tests
   name: libglaze-tests
   aliases: []
@@ -22625,6 +22755,11 @@ entities:
   aliases: []
   packages:
   - spack:libgpuarray
+- id: libgpucounters
+  name: libgpucounters
+  aliases: []
+  packages:
+  - bazel:libgpucounters
 - id: libgpuopen-amddxext
   name: libgpuopen-amddxext
   aliases: []
@@ -23061,6 +23196,11 @@ entities:
   packages:
   - vcpkg:libimobiledevice-glue
   - xmake:libimobiledevice-glue
+- id: libini
+  name: libini
+  aliases: []
+  packages:
+  - cppget:libini
 - id: libinput
   name: libinput
   aliases: []
@@ -27512,6 +27652,11 @@ entities:
   aliases: []
   packages:
   - bazel:maliput_sparse
+- id: mallard
+  name: mallard
+  aliases: []
+  packages:
+  - spack:mallard
 - id: malloc-guard
   name: malloc_guard
   aliases: []
@@ -27822,6 +27967,11 @@ entities:
   aliases: []
   packages:
   - spack:maverick
+- id: mavlink
+  name: mavlink
+  aliases: []
+  packages:
+  - vcpkg:mavlink
 - id: mawk
   name: mawk
   aliases: []
@@ -30302,8 +30452,12 @@ entities:
   - xmake:nativefiledialog
 - id: nativefiledialog-extended
   name: nativefiledialog-extended
-  aliases: []
+  aliases:
+  - libnativefiledialog-extended
+  - libnativefiledialog-extended-examples
   packages:
+  - cppget:libnativefiledialog-extended
+  - cppget:libnativefiledialog-extended-examples
   - meson:nativefiledialog-extended
   - vcpkg:nativefiledialog-extended
   - xmake:nativefiledialog-extended
@@ -30769,6 +30923,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:networkmanager-headers
+- id: networkmanager-qt
+  name: networkmanager-qt
+  aliases: []
+  packages:
+  - vcpkg:networkmanager-qt
 - id: neuron
   name: neuron
   aliases: []
@@ -32444,18 +32603,22 @@ entities:
 - id: opencl-headers
   name: opencl-headers
   aliases:
+  - libopencl-headers
   - OpenCL-Headers
   packages:
   - conan:opencl-headers
+  - cppget:libopencl-headers
   - hunter:OpenCL-Headers
   - meson:opencl-headers
   - spack:opencl-headers
   - xmake:opencl-headers
 - id: opencl-icd-loader
   name: opencl-icd-loader
-  aliases: []
+  aliases:
+  - libopencl-icd-loader
   packages:
   - conan:opencl-icd-loader
+  - cppget:libopencl-icd-loader
   - spack:opencl-icd-loader
 - id: opencoarrays
   name: opencoarrays
@@ -32542,16 +32705,6 @@ entities:
   aliases: []
   packages:
   - hunter:OpenCV-Extra
-- id: opencv2
-  name: opencv2
-  aliases: []
-  packages:
-  - vcpkg:opencv2
-- id: opencv3
-  name: opencv3
-  aliases: []
-  packages:
-  - vcpkg:opencv3
 - id: opencv4
   name: opencv4
   aliases: []
@@ -62099,9 +62252,11 @@ entities:
   packages:
   - spack:ravel
 - id: raw-pdb
-  name: raw_pdb
-  aliases: []
+  name: raw-pdb
+  aliases:
+  - raw_pdb
   packages:
+  - vcpkg:raw-pdb
   - xmake:raw_pdb
 - id: rawrtc
   name: rawrtc
@@ -62913,6 +63068,7 @@ entities:
   name: rmlui
   aliases: []
   packages:
+  - bazel:rmlui
   - conan:rmlui
   - vcpkg:rmlui
   - xmake:rmlui
@@ -63374,13 +63530,6 @@ entities:
   aliases: []
   packages:
   - spack:ross
-- id: rotor
-  name: rotor
-  aliases:
-  - cpp-rotor
-  packages:
-  - conan:rotor
-  - xmake:cpp-rotor
 - id: routinator
   name: routinator
   aliases: []
@@ -64330,6 +64479,11 @@ entities:
   aliases: []
   packages:
   - bazel:rules_license
+- id: rules-lint
+  name: rules_lint
+  aliases: []
+  packages:
+  - bazel:rules_lint
 - id: rules-m4
   name: rules_m4
   aliases: []
@@ -64920,6 +65074,11 @@ entities:
   aliases: []
   packages:
   - bazel:rules_tsickle
+- id: rules-ty
+  name: rules_ty
+  aliases: []
+  packages:
+  - bazel:rules_ty
 - id: rules-typst
   name: rules_typst
   aliases: []
@@ -65035,6 +65194,11 @@ entities:
   aliases: []
   packages:
   - bazel:rules_xz
+- id: rules-yosys
+  name: rules_yosys
+  aliases: []
+  packages:
+  - bazel:rules_yosys
 - id: rules-ytt
   name: rules_ytt
   aliases: []
@@ -66408,6 +66572,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:signalsmith-dsp
+- id: signalsmith-linear
+  name: signalsmith-linear
+  aliases: []
+  packages:
+  - vcpkg:signalsmith-linear
 - id: signalsmith-stretch
   name: signalsmith-stretch
   aliases: []
@@ -67729,6 +67898,7 @@ entities:
   name: spz
   aliases: []
   packages:
+  - bazel:spz
   - vcpkg:spz
 - id: sqids-bazel
   name: sqids_bazel
@@ -68809,6 +68979,7 @@ entities:
   aliases: []
   packages:
   - conan:svector
+  - vcpkg:svector
   - xmake:svector
 - id: svgpp
   name: svgpp
@@ -69738,11 +69909,6 @@ entities:
   aliases: []
   packages:
   - vcpkg:tgui
-- id: the-platinum-searcher
-  name: the-platinum-searcher
-  aliases: []
-  packages:
-  - spack:the-platinum-searcher
 - id: the-silver-searcher
   name: the-silver-searcher
   aliases: []
@@ -69880,10 +70046,14 @@ entities:
   - xmake:ti-cgt
 - id: tidy-html5
   name: tidy-html5
-  aliases: []
+  aliases:
+  - libtidy
+  - tidy
   packages:
   - bazel:tidy-html5
   - conan:tidy-html5
+  - cppget:libtidy
+  - cppget:tidy
   - spack:tidy-html5
   - vcpkg:tidy-html5
   - xmake:tidy-html5
@@ -70224,6 +70394,11 @@ entities:
   aliases: []
   packages:
   - vcpkg:tinytoml
+- id: tinyusdz
+  name: tinyusdz
+  aliases: []
+  packages:
+  - bazel:tinyusdz
 - id: tinyutf8
   name: tinyutf8
   aliases:
@@ -71640,8 +71815,10 @@ entities:
   - xmake:usd
 - id: usearch
   name: usearch
-  aliases: []
+  aliases:
+  - libusearch
   packages:
+  - cppget:libusearch
   - spack:usearch
   - vcpkg:usearch
 - id: userspace-rcu-0491cc95
@@ -72570,6 +72747,11 @@ entities:
   aliases: []
   packages:
   - spack:vtable-dumper
+- id: vte
+  name: vte
+  aliases: []
+  packages:
+  - spack:vte
 - id: vtk
   name: vtk
   aliases: []
@@ -73958,6 +74140,11 @@ entities:
   aliases: []
   packages:
   - spack:xfce4-settings
+- id: xfce4-terminal
+  name: xfce4-terminal
+  aliases: []
+  packages:
+  - spack:xfce4-terminal
 - id: xfconf
   name: xfconf
   aliases: []

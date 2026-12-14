@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: cppget
 repository: https://pkg.cppget.org/1/
-revision: 661a4d00335f554e62b8a152d8d561a9e378793b38273748cb4ae34fc2891e06
+revision: 9c147bf02474369340b22659cc297e6d200bc2dfe78e536b7fc4cb10c97994df
 packages:
 - id: cppget:Eigen
   registry: cppget
@@ -883,6 +883,40 @@ packages:
       checksums:
       - sha256:6a8df86b2fa7126192888deb8bb2778516c84517ac80850689077a5b445839ec
   recipe_url: https://cppget.org/Vulkan-Hpp
+- id: cppget:aklomp-base64
+  registry: cppget
+  name: aklomp-base64
+  summary: Base64 stream encoding/decoding command line utility
+  description: <p>This is an implementation of a base64 stream encoding/decoding library in C99 with SIMD (AVX2, AVX512, NEON, AArch64/NEON, SSSE3, SSE4.1, SSE4.2, AVX) and OpenMP acceleration. It also contains wrapper\ functions to encode/decode simple length-delimited strings. This library aims to be:</p><p>FAST;</p>
+  description_format: html
+  licenses:
+  - BSD-2-Clause; BSD 2-Clause "Simplified" License.
+  homepage: https://github.com/aklomp/base64
+  repository_url: https://github.com/aklomp/base64
+  topics:
+  - base64 encoder decoder simd cli
+  - base64, binary-to-text encoding, command line utility
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - libaklomp-base64
+  versions:
+  - version: 0.5.3+1
+    upstream_version: 0.5.3
+    packaging_revision: '1'
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: libaklomp-base64
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/aklomp-base64/aklomp-base64-0.5.3+1.tar.gz
+      checksums:
+      - sha256:64d6b21d5693c8cdd48c5f94d727a6e3dd1f1de7e2608d52ff6387e128554f56
+  recipe_url: https://cppget.org/aklomp-base64
 - id: cppget:args
   registry: cppget
   name: args
@@ -1960,6 +1994,71 @@ packages:
       checksums:
       - sha256:45a93e4ebf9207b0e578107f266fa54eb39687a0eb09ad91cb88dffe13390bbf
   recipe_url: https://cppget.org/cli11-tests
+- id: cppget:cllayerinfo
+  registry: cppget
+  name: cllayerinfo
+  summary: Utility that lists the OpenCL layers enabled in the ICD loader
+  description: <p>This repo contains the source code and tests for the Khronos official OpenCL\ ICD Loader.</p><p>OpenCL defines an Installable Client Driver (ICD) mechanism to allow\ developers to build applications against an Installable Client Driver\ loader (ICD loader) rather than linking their applications against a\ specific OpenCL implementation. The ICD Loader is responsible for:</p>
+  description_format: html
+  licenses:
+  - Apache-2.0; Apache License 2.0.
+  homepage: https://github.com/KhronosGroup/OpenCL-ICD-Loader
+  repository_url: https://github.com/khronosgroup/opencl-icd-loader
+  documentation_url: https://registry.khronos.org/OpenCL/
+  topics:
+  - khronos, opencl, icd, layers, c
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - libopencl-headers
+  versions:
+  - version: 2026.5.29+2
+    upstream_version: 2026.5.29
+    packaging_revision: '2'
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: libopencl-headers
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/opencl/cllayerinfo-2026.5.29+2.tar.gz
+      checksums:
+      - sha256:de3634bb738affc46c55d6a97e649b58e753451d85259e074396f8b5500e877a
+  recipe_url: https://cppget.org/cllayerinfo
+- id: cppget:cllayerinfo-tests
+  registry: cppget
+  name: cllayerinfo-tests
+  summary: Utility that lists the OpenCL layers enabled in the ICD loader (tests)
+  licenses:
+  - Apache-2.0; Apache License 2.0.
+  homepage: https://github.com/KhronosGroup/OpenCL-ICD-Loader
+  repository_url: https://github.com/khronosgroup/opencl-icd-loader
+  topics:
+  - khronos, opencl, icd, layers, c
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - libopencl-headers
+  versions:
+  - version: 2026.5.29+2
+    upstream_version: 2026.5.29
+    packaging_revision: '2'
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: libopencl-headers
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/opencl/cllayerinfo-tests-2026.5.29+2.tar.gz
+      checksums:
+      - sha256:d09264530888d2cc8a5ad26ee14119ae9ed5c1744f7fd486d6f4fab253c393d8
+  recipe_url: https://cppget.org/cllayerinfo-tests
 - id: cppget:concurrentqueue
   registry: cppget
   name: concurrentqueue
@@ -3539,6 +3638,38 @@ packages:
       checksums:
       - sha256:2346bcdb7ad66f091fd541f5cf66eb57654c8a28c1cf380354c319b98bacac63
   recipe_url: https://cppget.org/ftest
+- id: cppget:glad
+  registry: cppget
+  name: glad
+  summary: Vulkan/GL/GLES/EGL/GLX/WGL loader generator
+  description: <p>Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official\ specifications for multiple languages.</p><p>Check out the webservice for glad2 to generate the files\ you need!</p>
+  description_format: html
+  licenses:
+  - 'MIT AND Apache-2.0 AND BSD-3-Clause; glad, Khronos specifications,
+
+    Jinja2 and MarkupSafe.'
+  homepage: https://github.com/Dav1dde/glad
+  repository_url: https://github.com/dav1dde/glad
+  documentation_url: https://github.com/Dav1dde/glad/wiki
+  topics:
+  - OpenGL, Vulkan, loader, code generator, glad
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 2.0.8
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/glad/glad-2.0.8.tar.gz
+      checksums:
+      - sha256:9bbb08947ae6b365b5eaf86e5af7f957c3e06a000cdebf7e69a40891c8110200
+  recipe_url: https://cppget.org/glad
 - id: cppget:glbinding
   registry: cppget
   name: glbinding
@@ -5394,6 +5525,38 @@ packages:
       checksums:
       - sha256:f5bf39a5c190158e85db8298ff277b25ab4d5742f05ec39193b0359048ec6f8c
   recipe_url: https://cppget.org/libadwaita-tests
+- id: cppget:libaklomp-base64
+  registry: cppget
+  name: libaklomp-base64
+  summary: Base64 stream encoding/decoding C library
+  description: <p>This is an implementation of a base64 stream encoding/decoding library in C99 with SIMD (AVX2, AVX512, NEON, AArch64/NEON, SSSE3, SSE4.1, SSE4.2, AVX) and OpenMP acceleration. It also contains wrapper\ functions to encode/decode simple length-delimited strings. This library aims to be:</p><p>FAST;</p>
+  description_format: html
+  licenses:
+  - BSD-2-Clause; BSD 2-Clause "Simplified" License.
+  homepage: https://github.com/aklomp/base64
+  repository_url: https://github.com/aklomp/base64
+  topics:
+  - base64 codec simd avx2 neon
+  - base64, binary-to-text encoding, streaming codec, SIMD
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 0.5.3+1
+    upstream_version: 0.5.3
+    packaging_revision: '1'
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/aklomp-base64/libaklomp-base64-0.5.3+1.tar.gz
+      checksums:
+      - sha256:3b683f093ce743dcc11562320d8feaa7fdae6d86b9d2cf10f33be44c5fe51d06
+  recipe_url: https://cppget.org/libaklomp-base64
 - id: cppget:libangelscript
   registry: cppget
   name: libangelscript
@@ -5631,6 +5794,19 @@ packages:
       url: https://pkg.cppget.org/1/testing/libasio/libasio-1.36.0.tar.gz
       checksums:
       - sha256:d39d378cb0c68375e90aebcd6aeef02218896c076a5170ca556eeb61230ece5a
+  - version: 1.38.2
+    channel: testing
+    description: <p>asio version 1.38.2 Released Sunday, 19 July 2026.</p><p>Visit https://think-async.com/ or see packaged doc/index.html for API documentation and a tutorial.</p>
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: libcrypto
+    - name: libssl
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/libasio/libasio-1.38.2.tar.gz
+      checksums:
+      - sha256:5a856d4961eb32b998c4793f151a469385587c74f3fd398d602f58ab264fe10c
   recipe_url: https://cppget.org/libasio
 - id: cppget:libassert
   registry: cppget
@@ -20397,6 +20573,69 @@ packages:
       checksums:
       - sha256:d01e5a6dd9f130a44db18670d1d17f9495c3364717cd226e1df04dee8f4ab422
   recipe_url: https://cppget.org/libdrm-uapi-helper
+- id: cppget:libdtl
+  registry: cppget
+  name: libdtl
+  summary: Sequence diff, LCS, and edit distance C++ library
+  description: <p>dtl is the diff template library written in C++. The name of template is\ derived C++'s Template.</p><p>Features</p>
+  description_format: html
+  licenses:
+  - BSD-3-Clause
+  homepage: https://github.com/cubicdaiya/dtl
+  repository_url: https://github.com/cubicdaiya/dtl
+  topics:
+  - 'diff, longest common subsequence, shortest edit script, three-way
+
+    merge'
+  - ses diff3 merge patch unidiff
+  languages:
+  - c++
+  package_type: lib,binless
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 1.21.0
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/dtl/libdtl-1.21.0.tar.gz
+      checksums:
+      - sha256:b1dc29511bec73dda325da5c912f8d826e88833973c987f70f75f788b7a6508f
+  recipe_url: https://cppget.org/libdtl
+- id: cppget:libdtl-tests
+  registry: cppget
+  name: libdtl-tests
+  summary: Sequence diff, LCS, and edit distance C++ library (tests)
+  description: <p>dtl is the diff template library written in C++. The name of template is\ derived C++'s Template.</p><p>Features</p>
+  description_format: html
+  licenses:
+  - BSD-3-Clause
+  homepage: https://github.com/cubicdaiya/dtl
+  repository_url: https://github.com/cubicdaiya/dtl
+  languages:
+  - c++
+  package_type: exe
+  dependencies:
+  - bpkg
+  - build2
+  - gtest
+  versions:
+  - version: 1.21.0
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: gtest
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/dtl/libdtl-tests-1.21.0.tar.gz
+      checksums:
+      - sha256:670eed68492d0740fc609c043ab5525006c87f14f6fa896499873d4c005dae02
+  recipe_url: https://cppget.org/libdtl-tests
 - id: cppget:libdwarf
   registry: cppget
   name: libdwarf
@@ -21120,6 +21359,298 @@ packages:
       checksums:
       - sha256:28e4d3be3b22dcc1ce1117ed43bc07077c2f9121a2e8455d87bba6503f9303a2
   recipe_url: https://cppget.org/libgetopt_port
+- id: cppget:libglad-egl
+  registry: cppget
+  name: libglad-egl
+  summary: EGL loader C library generated by glad
+  description: <p>Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official\ specifications for multiple languages.</p><p>Check out the webservice for glad2 to generate the files\ you need!</p>
+  description_format: html
+  licenses:
+  - '(WTFPL OR CC0-1.0) AND Apache-2.0; Generated loader and Khronos
+
+    content.'
+  homepage: https://github.com/Dav1dde/glad
+  repository_url: https://github.com/dav1dde/glad
+  documentation_url: https://github.com/Dav1dde/glad/wiki
+  topics:
+  - C, EGL, loader, glad
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - glad
+  - libegl-registry
+  versions:
+  - version: 2.0.8
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: glad
+    - name: libegl-registry
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/glad/libglad-egl-2.0.8.tar.gz
+      checksums:
+      - sha256:27279723c7e6afa89dcbbd6365b71d59ced475f919bdcf7443bd5d7b8297a0f9
+  recipe_url: https://cppget.org/libglad-egl
+- id: cppget:libglad-gl
+  registry: cppget
+  name: libglad-gl
+  summary: OpenGL loader C library generated by glad
+  description: <p>Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official\ specifications for multiple languages.</p><p>Check out the webservice for glad2 to generate the files\ you need!</p>
+  description_format: html
+  licenses:
+  - '(WTFPL OR CC0-1.0) AND Apache-2.0; Generated loader and Khronos
+
+    content.'
+  homepage: https://github.com/Dav1dde/glad
+  repository_url: https://github.com/dav1dde/glad
+  documentation_url: https://github.com/Dav1dde/glad/wiki
+  topics:
+  - C, OpenGL, loader, glad
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - glad
+  - libegl-registry
+  versions:
+  - version: 2.0.8
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: glad
+    - name: libegl-registry
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/glad/libglad-gl-2.0.8.tar.gz
+      checksums:
+      - sha256:8d79b731d90b9439a72d24f1e84e5a6899f6c3c18b8aefa73fd040add9e21230
+  recipe_url: https://cppget.org/libglad-gl
+- id: cppget:libglad-gles1
+  registry: cppget
+  name: libglad-gles1
+  summary: OpenGL ES 1 loader C library generated by glad
+  description: <p>Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official\ specifications for multiple languages.</p><p>Check out the webservice for glad2 to generate the files\ you need!</p>
+  description_format: html
+  licenses:
+  - '(WTFPL OR CC0-1.0) AND Apache-2.0; Generated loader and Khronos
+
+    content.'
+  homepage: https://github.com/Dav1dde/glad
+  repository_url: https://github.com/dav1dde/glad
+  documentation_url: https://github.com/Dav1dde/glad/wiki
+  topics:
+  - C, OpenGL ES, loader, glad
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - glad
+  - libegl-registry
+  - libglad-egl
+  versions:
+  - version: 2.0.8
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: glad
+    - name: libegl-registry
+    - name: libglad-egl
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/glad/libglad-gles1-2.0.8.tar.gz
+      checksums:
+      - sha256:16110e4d2e23b9e4b2c8301f83f3f1e3b2568f80ab9e035559b24a61e2fec473
+  recipe_url: https://cppget.org/libglad-gles1
+- id: cppget:libglad-gles2
+  registry: cppget
+  name: libglad-gles2
+  summary: OpenGL ES 2 and 3 loader C library generated by glad
+  description: <p>Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official\ specifications for multiple languages.</p><p>Check out the webservice for glad2 to generate the files\ you need!</p>
+  description_format: html
+  licenses:
+  - '(WTFPL OR CC0-1.0) AND Apache-2.0; Generated loader and Khronos
+
+    content.'
+  homepage: https://github.com/Dav1dde/glad
+  repository_url: https://github.com/dav1dde/glad
+  documentation_url: https://github.com/Dav1dde/glad/wiki
+  topics:
+  - C, OpenGL ES, loader, glad
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - glad
+  - libegl-registry
+  - libglad-egl
+  versions:
+  - version: 2.0.8
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: glad
+    - name: libegl-registry
+    - name: libglad-egl
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/glad/libglad-gles2-2.0.8.tar.gz
+      checksums:
+      - sha256:3f46db188582f93ec5475cc7170e330206e5387b9923b4e9e13539f62f749684
+  recipe_url: https://cppget.org/libglad-gles2
+- id: cppget:libglad-glsc2
+  registry: cppget
+  name: libglad-glsc2
+  summary: OpenGL SC 2 loader C library generated by glad
+  description: <p>Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official\ specifications for multiple languages.</p><p>Check out the webservice for glad2 to generate the files\ you need!</p>
+  description_format: html
+  licenses:
+  - '(WTFPL OR CC0-1.0) AND Apache-2.0; Generated loader and Khronos
+
+    content.'
+  homepage: https://github.com/Dav1dde/glad
+  repository_url: https://github.com/dav1dde/glad
+  documentation_url: https://github.com/Dav1dde/glad/wiki
+  topics:
+  - C, OpenGL SC, loader, glad
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - glad
+  - libegl-registry
+  versions:
+  - version: 2.0.8
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: glad
+    - name: libegl-registry
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/glad/libglad-glsc2-2.0.8.tar.gz
+      checksums:
+      - sha256:e53c3ed79c80b769b891635e7f24e8e069c55b8caafd3e4f920c0b1168766a4d
+  recipe_url: https://cppget.org/libglad-glsc2
+- id: cppget:libglad-glx
+  registry: cppget
+  name: libglad-glx
+  summary: GLX loader C library generated by glad
+  description: <p>Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official\ specifications for multiple languages.</p><p>Check out the webservice for glad2 to generate the files\ you need!</p>
+  description_format: html
+  licenses:
+  - '(WTFPL OR CC0-1.0) AND Apache-2.0; Generated loader and Khronos
+
+    content.'
+  homepage: https://github.com/Dav1dde/glad
+  repository_url: https://github.com/dav1dde/glad
+  documentation_url: https://github.com/Dav1dde/glad/wiki
+  topics:
+  - C, GLX, OpenGL, loader, glad
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - glad
+  - libglad-gl
+  versions:
+  - version: 2.0.8
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: glad
+    - name: libglad-gl
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/glad/libglad-glx-2.0.8.tar.gz
+      checksums:
+      - sha256:c037d70d9af1bac953696a24fabaf09a667414907061c35d6ef742ff8fb91dd2
+  recipe_url: https://cppget.org/libglad-glx
+- id: cppget:libglad-vulkan
+  registry: cppget
+  name: libglad-vulkan
+  summary: Vulkan loader C library generated by glad
+  description: <p>Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official\ specifications for multiple languages.</p><p>Check out the webservice for glad2 to generate the files\ you need!</p>
+  description_format: html
+  licenses:
+  - '(WTFPL OR CC0-1.0) AND (Apache-2.0 OR MIT); Generated loader and
+
+    Khronos content.'
+  homepage: https://github.com/Dav1dde/glad
+  repository_url: https://github.com/dav1dde/glad
+  documentation_url: https://github.com/Dav1dde/glad/wiki
+  topics:
+  - C, Vulkan, loader, glad
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - glad
+  - libvulkan-headers
+  versions:
+  - version: 2.0.8
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: glad
+    - name: libvulkan-headers
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/glad/libglad-vulkan-2.0.8.tar.gz
+      checksums:
+      - sha256:26f521953bc8d22f184ee23e64ab2c92328f9e7e0941bc70d35fa05b36224e43
+  recipe_url: https://cppget.org/libglad-vulkan
+- id: cppget:libglad-wgl
+  registry: cppget
+  name: libglad-wgl
+  summary: WGL loader C library generated by glad
+  description: <p>Vulkan/GL/GLES/EGL/GLX/WGL Loader-Generator based on the official\ specifications for multiple languages.</p><p>Check out the webservice for glad2 to generate the files\ you need!</p>
+  description_format: html
+  licenses:
+  - '(WTFPL OR CC0-1.0) AND Apache-2.0; Generated loader and Khronos
+
+    content.'
+  homepage: https://github.com/Dav1dde/glad
+  repository_url: https://github.com/dav1dde/glad
+  documentation_url: https://github.com/Dav1dde/glad/wiki
+  topics:
+  - C, WGL, OpenGL, loader, glad
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - glad
+  - libglad-gl
+  versions:
+  - version: 2.0.8
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: glad
+    - name: libglad-gl
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/glad/libglad-wgl-2.0.8.tar.gz
+      checksums:
+      - sha256:b2e83e4e557cbbafa34f84d6896ba5264d62bb4e10a8bef83e1c3cd2967831eb
+  recipe_url: https://cppget.org/libglad-wgl
 - id: cppget:libglaze
   registry: cppget
   name: libglaze
@@ -26329,6 +26860,36 @@ packages:
       checksums:
       - sha256:0c14d7ece637919a379d7499ffefa06cd2f4f6380c48f7763b3c0cfe6c468b0a
   recipe_url: https://cppget.org/libimmer
+- id: cppget:libini
+  registry: cppget
+  name: libini
+  summary: ANSI C library for loading INI config files
+  description: <p>A tiny ANSI C library for loading .ini config files</p><p>The files ini.candini.h should be dropped into an existing project.</p>
+  description_format: html
+  licenses:
+  - MIT; MIT License.
+  homepage: https://github.com/rxi/ini
+  repository_url: https://github.com/rxi/ini
+  topics:
+  - INI, configuration file, config parser, C
+  - configuration settings parser conf cfg
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 0.1.1
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/ini/libini-0.1.1.tar.gz
+      checksums:
+      - sha256:fb087aec3d6828a79f0b15aa1198757f1ce3158727da67d5629e038438743b3b
+  recipe_url: https://cppget.org/libini
 - id: cppget:libiqa
   registry: cppget
   name: libiqa
@@ -27254,6 +27815,19 @@ packages:
       url: https://pkg.cppget.org/1/stable/nanobench/libnanobench-4.3.11+2.tar.gz
       checksums:
       - sha256:708bfef5f50d2f2ac40b8513b39a701eacf4ede27122cfaee1cdd31880e83678
+  - version: 4.6.0
+    channel: testing
+    summary: Microbenchmarking C++ library
+    licenses:
+    - MIT; MIT License.
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/nanobench/libnanobench-4.6.0.tar.gz
+      checksums:
+      - sha256:0d41e1b429f87a64455b2d0ba20d56151153e4f3900c1a81163b135818ebd0f4
   recipe_url: https://cppget.org/libnanobench
 - id: cppget:libnanort
   registry: cppget
@@ -27304,6 +27878,72 @@ packages:
       checksums:
       - sha256:161b48a74e744cb4146c160cbca14a924b9e580f9be3e8bdc0930c49f0db7a09
   recipe_url: https://cppget.org/libnanort
+- id: cppget:libnativefiledialog-extended
+  registry: cppget
+  name: libnativefiledialog-extended
+  summary: Cross-platform native file open/save/folder dialogs
+  description: <p>A small C library that portably invokes native file open, folder select and\ file save dialogs. Write dialog code once and have it pop up native dialogs\ on all supported platforms. Avoid linking large dependencies like wxWidgets\ and Qt.</p><p>This library is based on Michael Labbe's Native File Dialog\ (mlabbe/nativefiledialog).</p>
+  description_format: html
+  licenses:
+  - Zlib AND MIT; zlib License, MIT for the Wayland protocol.
+  homepage: https://github.com/btzy/nativefiledialog-extended
+  repository_url: https://github.com/btzy/nativefiledialog-extended
+  topics:
+  - 'file dialog, file chooser, graphical user interface, desktop
+
+    integration'
+  - nfd gtk portal cocoa gui
+  languages:
+  - c++
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 1.4.1
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/nativefiledialog-extended/libnativefiledialog-extended-1.4.1.tar.gz
+      checksums:
+      - sha256:133e8a02bc43dd5295b0b2346aa5bcfa46010cbb8f4ef990d4b12705c651dd52
+  recipe_url: https://cppget.org/libnativefiledialog-extended
+- id: cppget:libnativefiledialog-extended-examples
+  registry: cppget
+  name: libnativefiledialog-extended-examples
+  summary: Cross-platform native file open/save/folder dialogs (examples)
+  description: <p>A small C library that portably invokes native file open, folder select and\ file save dialogs. Write dialog code once and have it pop up native dialogs\ on all supported platforms. Avoid linking large dependencies like wxWidgets\ and Qt.</p><p>This library is based on Michael Labbe's Native File Dialog\ (mlabbe/nativefiledialog).</p>
+  description_format: html
+  licenses:
+  - Zlib; zlib License.
+  homepage: https://github.com/btzy/nativefiledialog-extended
+  repository_url: https://github.com/btzy/nativefiledialog-extended
+  languages:
+  - c
+  package_type: exe
+  dependencies:
+  - bpkg
+  - build2
+  - glfw
+  - libnativefiledialog-extended
+  - libopengl-meta
+  versions:
+  - version: 1.4.1
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: glfw
+    - name: libnativefiledialog-extended
+    - name: libopengl-meta
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/nativefiledialog-extended/libnativefiledialog-extended-examples-1.4.1.tar.gz
+      checksums:
+      - sha256:7dc9935efe40a11ab790001e351dd51bd8b51da5ef446091a252f14d794bfa5a
+  recipe_url: https://cppget.org/libnativefiledialog-extended-examples
 - id: cppget:libnng
   registry: cppget
   name: libnng
@@ -28136,6 +28776,71 @@ packages:
       checksums:
       - sha256:b31e3b569d6dee1d1689c057a2166ffc30f31cd2a6750e4a4a4a5e2c8b7d58b6
   recipe_url: https://cppget.org/liboneapi-tbb
+- id: cppget:libopencl-headers
+  registry: cppget
+  name: libopencl-headers
+  summary: The C headers for the OpenCL parallel computing API
+  description: <p>This repository contains C language headers for the OpenCL API.</p><p>The authoritative public repository for these headers is located at:</p>
+  description_format: html
+  licenses:
+  - Apache-2.0; Apache License 2.0.
+  homepage: https://github.com/KhronosGroup/OpenCL-Headers
+  repository_url: https://github.com/khronosgroup/opencl-headers
+  documentation_url: https://registry.khronos.org/OpenCL/
+  topics:
+  - khronos, opencl, gpgpu, headers, c
+  languages:
+  - c
+  package_type: lib,binless
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 2026.5.29
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/opencl/libopencl-headers-2026.5.29.tar.gz
+      checksums:
+      - sha256:9f007f347c34501c243d6a0d6a8beffd76e62b649a5ff85de0d5d4f5c82b70cf
+  recipe_url: https://cppget.org/libopencl-headers
+- id: cppget:libopencl-icd-loader
+  registry: cppget
+  name: libopencl-icd-loader
+  summary: The OpenCL ICD loader
+  description: <p>This repo contains the source code and tests for the Khronos official OpenCL\ ICD Loader.</p><p>OpenCL defines an Installable Client Driver (ICD) mechanism to allow\ developers to build applications against an Installable Client Driver\ loader (ICD loader) rather than linking their applications against a\ specific OpenCL implementation. The ICD Loader is responsible for:</p>
+  description_format: html
+  licenses:
+  - Apache-2.0; Apache License 2.0.
+  homepage: https://github.com/KhronosGroup/OpenCL-ICD-Loader
+  repository_url: https://github.com/khronosgroup/opencl-icd-loader
+  documentation_url: https://registry.khronos.org/OpenCL/
+  topics:
+  - khronos, opencl, gpgpu, icd, c
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - libopencl-headers
+  versions:
+  - version: 2026.5.29+2
+    upstream_version: 2026.5.29
+    packaging_revision: '2'
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: libopencl-headers
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/opencl/libopencl-icd-loader-2026.5.29+2.tar.gz
+      checksums:
+      - sha256:582fbbd2444fe5cdec78cf144abf73306e11448392c776a96743e3b7dc579a38
+  recipe_url: https://cppget.org/libopencl-icd-loader
 - id: cppget:libopengl-meta
   registry: cppget
   name: libopengl-meta
@@ -29012,6 +29717,18 @@ packages:
       url: https://pkg.cppget.org/1/testing/quill/libquill-13.1.0.tar.gz
       checksums:
       - sha256:70e292417a01bfc13fd755bdd47262c8a138789711c729f04ca188fcaf476189
+  - version: 14.1.0
+    channel: testing
+    summary: Easy-to-use, low-latency asynchronous C++17 logging and metrics library
+    documentation_url: https://quillcpp.readthedocs.io/en/latest/
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/quill/libquill-14.1.0.tar.gz
+      checksums:
+      - sha256:2f480f72a1e03df2e635072e6e177329d8ead8bce2c723cc5bcbcda8d1617b75
   - version: 8.1.0
     channel: testing
     dependencies:
@@ -30582,6 +31299,37 @@ packages:
       checksums:
       - sha256:be8380a0d82388fa9bc88d23967a5dab75e84aac1c8d1e4e9359bd4a1b5da6fe
   recipe_url: https://cppget.org/libthrift-tests
+- id: cppget:libtidy
+  registry: cppget
+  name: libtidy
+  summary: HTML syntax checker and pretty printer C library
+  description: <p>All other READMEs and related materials can be found in README/.\ Although all of our materials should be linked in this README, be sure to\ check this directory for documents we’ve not yet added to this document.</p><p>For build instructions please see README/BUILD.md.</p>
+  description_format: html
+  licenses:
+  - HTMLTIDY; HTML Tidy License.
+  homepage: https://www.html-tidy.org/
+  repository_url: https://github.com/htacg/tidy-html5
+  documentation_url: https://api.html-tidy.org/
+  topics:
+  - HTML, HTML validation, markup cleanup, pretty printing
+  - html tidy xhtml xml lint
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 5.8.0
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/tidy-html5/libtidy-5.8.0.tar.gz
+      checksums:
+      - sha256:eb769a589c6c19769259fbfd0aa7e2bfeadab8243eb0b1fe6956828ba711baac
+  recipe_url: https://cppget.org/libtidy
 - id: cppget:libtinycbor
   registry: cppget
   name: libtinycbor
@@ -30908,6 +31656,38 @@ packages:
       checksums:
       - sha256:bd50c1554ad77cdb6227e3ef3768e1f07fbc17d81be93b604b5d5d1207716f84
   recipe_url: https://cppget.org/libtommath
+- id: cppget:libusearch
+  registry: cppget
+  name: libusearch
+  summary: Approximate nearest neighbors search and clustering C++ library
+  description: <p>&lt;h1 align="center"&gt;USearch&lt;/h1&gt; &lt;h3 align="center"&gt; Smaller &amp; Faster Single-File Similarity Search &amp; Clustering Engine for Vectors &amp; 🔜 Texts &lt;/h3&gt;</p><p>Spatial • Binary • Probabilistic • User-Defined Metrics C++11 • Python 3 • JavaScript • Java • Rust • C99 • Objective-C • Swift • C# • Go • Wolfram Linux • macOS • Windows • iOS • Android • WebAssembly • SQLite</p>
+  description_format: html
+  licenses:
+  - Apache-2.0; Apache License 2.0.
+  homepage: https://github.com/unum-cloud/USearch
+  repository_url: https://github.com/unum-cloud/usearch
+  documentation_url: https://unum-cloud.github.io/USearch/cpp/
+  topics:
+  - ann hnsw vector similarity embeddings
+  - vector search, nearest neighbor search, HNSW, clustering
+  languages:
+  - c++
+  package_type: lib,binless
+  dependencies:
+  - bpkg
+  - build2
+  versions:
+  - version: 2.26.6
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/usearch/libusearch-2.26.6.tar.gz
+      checksums:
+      - sha256:190fdf1effb68b521d9172b574addbbbae1cf7363a5df12336d1279496261ebc
+  recipe_url: https://cppget.org/libusearch
 - id: cppget:libutf8proc
   registry: cppget
   name: libutf8proc
@@ -35509,6 +36289,41 @@ packages:
       checksums:
       - sha256:83c8340f51185bced2b1ab36f32d61fdbf0687b70ff9681c2d85d655225568da
   recipe_url: https://cppget.org/thrift
+- id: cppget:tidy
+  registry: cppget
+  name: tidy
+  summary: HTML syntax checker and pretty printer command line utility
+  description: <p>All other READMEs and related materials can be found in README/.\ Although all of our materials should be linked in this README, be sure to\ check this directory for documents we’ve not yet added to this document.</p><p>For build instructions please see README/BUILD.md.</p>
+  description_format: html
+  licenses:
+  - HTMLTIDY; HTML Tidy License.
+  homepage: https://www.html-tidy.org/
+  repository_url: https://github.com/htacg/tidy-html5
+  documentation_url: https://api.html-tidy.org/
+  topics:
+  - 'HTML, HTML validation, markup cleanup, pretty printing, command line
+
+    utility'
+  - html tidy xhtml xml cli
+  languages:
+  - c
+  dependencies:
+  - bpkg
+  - build2
+  - libtidy
+  versions:
+  - version: 5.8.0
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: libtidy
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/tidy-html5/tidy-5.8.0.tar.gz
+      checksums:
+      - sha256:e6fc7823bab9abb004e5467180771b64dfa630cd4314b5c2edd2e48dbe9f434f
+  recipe_url: https://cppget.org/tidy
 - id: cppget:tl-expected
   registry: cppget
   name: tl-expected

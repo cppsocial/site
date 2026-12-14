@@ -1,5 +1,216 @@
 # Maintained by meta-updater youtube. Manual edits are preserved.
 # Set hidden: true and retain only video_id to suppress an item.
+- video_id: tRwHBvmaIUs
+  title: 'TypeLayout: Can I memcpy This Type? Compile-Time Checks with C++26 Reflection - Fanchen Su'
+  url: https://www.youtube.com/watch?v=tRwHBvmaIUs
+  published: 2026-12-14 15:00:07+00:00
+  updated: 2026-12-14 15:00:08+00:00
+  description: "https://cppcon.org\n---\n\nTypeLayout: Can I memcpy This Type? Compile-Time Checks with C++26 Reflection - Fanchen Su\n---\n\nNative C++ types often become the format for bytes that cross a boundary: shared-memory IPC, plugin interfaces, persistent storage, or software built for more than one ABI. At that point the type is no longer just an implementation detail; it is part of a binary contract. trivially_copyable , sizeof , and code review help, but they do not answer the two questions that matter: may this type be transported as bytes at all, and do all supported ABIs give it the same object representation? \n \nC++26 reflection can derive that evidence from the type itself. The technique builds a compile-time layout signature from ordinary C++ types, without IDL, generated stubs, or runtime inspection. The signature records the representation facts needed for byte transfer: architecture and endianness, leaf type tokens, sizes, alignments, absolute offsets, bit-fields,\
+    \ and pointer-like markers. It deliberately leaves out field names and source-level meaning. \n \nWith those signatures in hand, the build can enforce a gate for memcpy-style transfer. You name the boundary types and supported ABIs. Each target exports signatures, and a verification build permits direct byte transfer only when the type is byte-copy safe and the signature matches across the set. We'll walk through the workflow with static_assert checks and CI diagnostics: a fixed-width type that passes, a pointer-containing type rejected by admission, and a platform-divergent type rejected by signature comparison. The claim is intentionally narrow: representation compatibility, not semantic compatibility or schema evolution. \n---\n\nSlides: https://github.com/CppCon/CppCon2026/blob/main/Presentations/\n\nWork at Hudson River Trading (HRT): https://tinyurl.com/safxfctf\n---\n\nFanchen Su\n \nFanchen Su is a game research & development expert and team leader. He has over 20 years of experience\
+    \ in designing, writing, and maintaining C++ code. His main areas of interest and expertise are modern C++, code performance, low latency, and maintainability. He graduated from Wuhan University in 2012 with a Ph.D. in Computer Science.\n---\n\n\nCppCon is the annual, week-long face-to-face gathering for the entire C++ community. The conference is organized by the C++ community for the community. You will enjoy inspirational talks and a friendly atmosphere designed to help attendees learn from each other, meet interesting people, and generally have a stimulating experience. Taking place this year in Aurora, Colorado, near the Denver airport, and including multiple diverse tracks, the conference will appeal to anyone from C++ novices to experts.\nAnnual CppCon Conference - https://www.cppcon.org\nhttps://www.linkedin.com/company/cppcon\nhttps://x.com/cppcon\nhttps://www.facebook.com/CppConference\nhttps://www.reddit.com/r/cppcon/\nhttps://mastodon.social/@CppCon\n---\n\nVideos Filmed\
+    \ & Edited by Bash Films: http://www.BashFilms.com\nYouTube Channel Managed by Digital Medium Ltd: https://events.digital-medium.co.uk\n---\n\n#cpp #cplusplus #cppcon #cppprogramming #cplusplusprogramming #softwaredevelopment #softwareengineering #coding #code #computerscience #technology #technews #programming #programmer"
+  thumbnail_url: https://i1.ytimg.com/vi/tRwHBvmaIUs/hqdefault.jpg
+- video_id: XKJ5g8Vh52s
+  title: 'Why Compilers Can''t Always Find Dead Code #cppcon #coding #development'
+  url: https://www.youtube.com/shorts/XKJ5g8Vh52s
+  published: 2026-12-12 15:00:26+00:00
+  updated: 2026-12-12 17:22:27+00:00
+  description: 'https://cppcon.org/
+
+    ---
+
+
+    Ever wonder why your C++ compiler leaves behind "dead code" that you''re certain is never executed? In this video, we dive into the complex world of compiler optimization, static analysis, and the technical limitations that prevent your compiler from stripping away every unused function or branch.
+
+
+    We explore how modern C++ compilers like GCC, Clang, and MSVC handle dead code elimination (DCE), the impact of undefined behavior, and why certain language features make it nearly impossible for the compiler to prove code is truly unreachable. If you are a C++ developer interested in performance, binary size, and how your code is actually transformed during compilation, this breakdown is for you.
+
+
+    Key topics covered:
+
+    - How compilers perform Dead Code Elimination (DCE).
+
+    - Why the "as-if" rule limits optimization.
+
+    - The role of undefined behavior in dead code detection.
+
+    - Practical tips for writing code that helps your compiler optimize better.
+
+
+    #cppcon #programming #computerscience #cpp #cplusplus #compiler #optimization #softwareengineering #coding #tech #development #deadcode
+
+    __
+
+
+
+    Videos Filmed & Edited by Bash Films: http://www.BashFilms.com
+
+    YouTube Channel Managed by Digital Medium Ltd: https://events.digital-medium.co.uk
+
+    ---
+
+
+    CppCon is the annual, week-long face-to-face gathering for the entire C++ community. The conference is organized by the C++ community for the community. You will enjoy inspirational talks and a friendly atmosphere designed to help attendees learn from each other, meet interesting people, and generally have a stimulating experience. Taking place this year in Aurora, Colorado, near the Denver airport, and including multiple diverse tracks, the conference will appeal to anyone from C++ novices to experts.
+
+    Annual CppCon Conference - https://www.cppcon.org
+
+    https://www.linkedin.com/company/cppcon
+
+    https://x.com/cppcon
+
+    https://www.facebook.com/CppConference
+
+    https://www.reddit.com/r/cppcon/
+
+    https://mastodon.social/@CppCon'
+  thumbnail_url: https://i1.ytimg.com/vi/XKJ5g8Vh52s/hqdefault.jpg
+- video_id: f5jwucvUWZU
+  title: 'Back to Basics: Code Analysis - Alexsandro Thomas - CppCon 2026'
+  url: https://www.youtube.com/watch?v=f5jwucvUWZU
+  published: 2026-12-11 15:00:28+00:00
+  updated: 2026-12-12 22:34:45+00:00
+  description: "https://cppcon.org\n---\n\nBack to Basics: Code Analysis - Alexsandro Thomas - CppCon 2026\n---\n\nIn the C++ ecosystem, we have powerful tools for understanding our programs before, during, and after they run. But compiler warnings, clang-tidy, cppcheck, sanitizers, debuggers, profilers, and coverage tools all answer different questions, and using them well starts with knowing which question you are asking. \n \nThis talk introduces code analysis from first principles. We will compare static techniques such as compiler diagnostics, linting, and include analysis with runtime techniques such as sanitizers, coverage instrumentation, and profiling. We will also briefly connect these tools to the direction of modern C++, including C++26 contracts and standard library hardening, where some assumptions that used to live only in comments, documentation, or debug modes become part of the program's checkable structure. Through small C++ examples, we will see what each category of\
+    \ tool can reveal, what it cannot prove, and how the tools complement each other. \n \nAttendees will leave with a practical mental model for choosing the right analysis tool for the task at hand, interpreting its output, introducing analysis into an existing C++ codebase, and writing code that is easier for both humans and tools to understand. \n---\n\nSlides: https://github.com/CppCon/CppCon2026/blob/main/Presentations/\n\nWork at Hudson River Trading (HRT): https://tinyurl.com/safxfctf\n---\n\nAlexsandro Thomas\n \nAlexsandro Thomas is a Senior Software Engineer, and a member of the ISO C++ Standard Committee. He specializes in C++ API development, build systems, and developer tooling. His interests include heterogeneous computing, compiler technology, and languages.\n---\n\n\nCppCon is the annual, week-long face-to-face gathering for the entire C++ community. The conference is organized by the C++ community for the community. You will enjoy inspirational talks and a friendly atmosphere\
+    \ designed to help attendees learn from each other, meet interesting people, and generally have a stimulating experience. Taking place this year in Aurora, Colorado, near the Denver airport, and including multiple diverse tracks, the conference will appeal to anyone from C++ novices to experts.\nAnnual CppCon Conference - https://www.cppcon.org\nhttps://www.linkedin.com/company/cppcon\nhttps://x.com/cppcon\nhttps://www.facebook.com/CppConference\nhttps://www.reddit.com/r/cppcon/\nhttps://mastodon.social/@CppCon\n---\n\nVideos Filmed & Edited by Bash Films: http://www.BashFilms.com\nYouTube Channel Managed by Digital Medium Ltd: https://events.digital-medium.co.uk\n---\n\n#cpp #cplusplus #cppcon #cppprogramming #cplusplusprogramming #softwaredevelopment #softwareengineering #coding #code #computerscience #technology #technews #programming #programmer"
+  thumbnail_url: https://i3.ytimg.com/vi/f5jwucvUWZU/hqdefault.jpg
+- video_id: QVZ4yU1pQ8U
+  title: 'Stop Being a Hidden Gem #cpp #coding #programming'
+  url: https://www.youtube.com/shorts/QVZ4yU1pQ8U
+  published: 2026-12-10 15:00:32+00:00
+  updated: 2026-12-10 15:00:33+00:00
+  description: 'https://cppcon.org/
+
+    ---
+
+
+    Are you tired of writing high-quality C++ code that goes unnoticed? It’s time to stop being a "hidden gem" and start getting the recognition your programming skills deserve. In this video, we break down how to level up your professional presence, showcase your C++ projects effectively, and stand out in the competitive world of software engineering.
+
+
+    Whether you are a student, a self-taught coder, or a professional developer, you need more than just technical ability to advance your career. We discuss strategies for building a personal brand, contributing to open source, and networking within the C++ community to ensure your expertise is seen by the right people.
+
+
+    Key topics covered in this video:
+
+    - Why technical talent alone isn''t enough in the current job market.
+
+    - How to showcase your C++ projects to grab recruiters'' attention.
+
+    - Building a reputation as an expert in the programming community.
+
+    - Practical tips to transition from a "hidden gem" to a recognized developer.
+
+
+    If you’re ready to take your coding career to the next level and stop flying under the radar, this video is for you. Don''t forget to like, comment, and subscribe for more tips on mastering C++ and navigating the tech industry!
+
+
+    #cpp #coding #programming #softwareengineering #careeradvice #cppprogramming #developerlife #techcareer
+
+    __
+
+
+
+    Videos Filmed & Edited by Bash Films: http://www.BashFilms.com
+
+    YouTube Channel Managed by Digital Medium Ltd: https://events.digital-medium.co.uk
+
+    ---
+
+
+    CppCon is the annual, week-long face-to-face gathering for the entire C++ community. The conference is organized by the C++ community for the community. You will enjoy inspirational talks and a friendly atmosphere designed to help attendees learn from each other, meet interesting people, and generally have a stimulating experience. Taking place this year in Aurora, Colorado, near the Denver airport, and including multiple diverse tracks, the conference will appeal to anyone from C++ novices to experts.
+
+    Annual CppCon Conference - https://www.cppcon.org
+
+    https://www.linkedin.com/company/cppcon
+
+    https://x.com/cppcon
+
+    https://www.facebook.com/CppConference
+
+    https://www.reddit.com/r/cppcon/
+
+    https://mastodon.social/@CppCon'
+  thumbnail_url: https://i2.ytimg.com/vi/QVZ4yU1pQ8U/hqdefault.jpg
+- video_id: q-usHgbMA5M
+  title: Why Great C++ Libraries Fail (And How to Fix That) - Mateusz Pusz - CppCon 2026
+  url: https://www.youtube.com/watch?v=q-usHgbMA5M
+  published: 2026-12-09 15:06:02+00:00
+  updated: 2026-12-11 08:55:46+00:00
+  description: "https://cppcon.org\n---\n\nWhy Great C++ Libraries Fail (And How to Fix That) - Mateusz Pusz - CppCon 2026\n---\n\nYou found the perfect C++ library. But you cannot integrate it with your CMake build without reading three pages of bespoke instructions. The documentation (if any) is a Doxygen-generated API dump. You file a bug, get \"read the source,\" and move on. You never adopted it—and you had every intention of doing so. \n \n Or you are the author of that library. Technically brilliant. Six months after release: three users, no contributors, two support tickets, you are not sure how to answer. Drawing on years of experience as both a maintainer of mp-units — a high-visibility, standards-track C++ library — and as a developer who regularly evaluates and contributes to third-party C++ projects, I have watched this pattern repeat across dozens of technically excellent libraries. The barriers that drive users away, frustrate potential contributors, and quietly kill great\
+    \ projects are predictable. More importantly, they are fixable. \n \n This talk traces the five stages every C++ library must survive — Discovery, Evaluation, Integration, Contribution, and Community — and examines the concrete engineering decisions at each. We will look at how naming, README structure, and CI signals communicate trust to a user who found you three seconds ago; how a properly fuzzed build matrix gives users real confidence across their compiler, their C++ standard, and their platform; how DevContainers and Compiler Explorer eliminate the local setup barrier for both users and contributors; how the Diátaxis framework turns a documentation site from a reference graveyard into a system that serves newcomers, practitioners, and design-curious contributors; and how to craft an AI contribution policy that manages the rising volume of LLM-generated PRs without sacrificing the architectural integrity that makes a library worth contributing to in the first place. \n \n Whether\
+    \ you are a user evaluating libraries, a developer looking for a C++ project worth your time, or an author trying to build one, you will leave with a concrete, field-tested checklist. \n \n\n---\n\nSlides: https://github.com/CppCon/CppCon2026/blob/main/Presentations/\n\nWork at Hudson River Trading (HRT): https://tinyurl.com/safxfctf\n---\n\nMateusz Pusz\n \nMateusz Pusz is a C++ architect and voting member of the ISO C++ Committee (WG21), with 100% meeting attendance since 2017. As an active contributor to Library Evolution, he originated variable template template parameters (P2008, now part of C++26), co-authored heterogeneous lookup for associative containers, and is the lead author of the upcoming C++29 Quantities and Units library (P3045).With more than 20 years of experience, Mateusz specializes in zero-overhead abstractions and low-latency systems. He led the C++ technical side of a low-latency matching engine delivered for one of the world's largest derivatives exchanges, and\
+    \ led the C++ technical roadmap for a competency center of over 500 engineers.As the founder of Train IT, Mateusz has spent over 15 years training more than 1,000 engineers at world-leading companies, including Intel, Bosch, BMW, Nokia, and Flow Traders. He is the lead author of the mp-units library, widely regarded as a reference model for modern C++ project hosting and safety-critical metrology, and an international speaker with 50+ talks, including keynotes, at major C++ conferences. His talk \"Supercharge Your C++ Project\" won Best Talk of the Conference at using std::cpp 2026.\n---\n\n\nCppCon is the annual, week-long face-to-face gathering for the entire C++ community. The conference is organized by the C++ community for the community. You will enjoy inspirational talks and a friendly atmosphere designed to help attendees learn from each other, meet interesting people, and generally have a stimulating experience. Taking place this year in Aurora, Colorado, near the Denver airport,\
+    \ and including multiple diverse tracks, the conference will appeal to anyone from C++ novices to experts.\nAnnual CppCon Conference - https://www.cppcon.org\nhttps://www.linkedin.com/company/cppcon\nhttps://x.com/cppcon\nhttps://www.facebook.com/CppConference\nhttps://www.reddit.com/r/cppcon/\nhttps://mastodon.social/@CppCon\n---\n\nVideos Filmed & Edited by Bash Films: http://www.BashFilms.com\nYouTube Channel Managed by Digital Medium Ltd: https://events.digital-medium.co.uk\n---\n\n#cpp #cplusplus #cppcon #cppprogramming #cplusplusprogramming #softwaredevelopment #softwareengineering #coding #code #computerscience #technology #technews #programming #programmer"
+  thumbnail_url: https://i2.ytimg.com/vi/q-usHgbMA5M/hqdefault.jpg
+- video_id: 5ndzgFB4X7o
+  title: 'Why startups build better engineers #career #softwaredevelopment #tech'
+  url: https://www.youtube.com/shorts/5ndzgFB4X7o
+  published: 2026-12-08 15:00:06+00:00
+  updated: 2026-12-11 21:47:18+00:00
+  description: 'https://cppcon.org/
+
+    ---
+
+
+    Are you wondering why working at a startup is often considered a "fast track" for software engineering careers? In this video, we break down why the startup environment is the ultimate training ground for building world-class engineering skills.
+
+
+    From wearing multiple hats and owning entire features to working with lean teams and tight deadlines, startups force you to level up faster than almost any corporate environment. We explore the technical challenges, the necessity of pragmatic coding, and why the "sink or swim" culture produces engineers who can solve complex problems under pressure.
+
+
+    Whether you are a junior developer deciding between a big tech company and a startup, or an experienced engineer looking to sharpen your skills, this breakdown will help you understand the unique growth trajectory provided by the startup ecosystem.
+
+
+    Key topics covered:
+
+    - The impact of high-autonomy environments on technical growth.
+
+    - Why startups prioritize "shipping" over "perfecting."
+
+    - Learning to build scalable systems from the ground up.
+
+    - The difference between maintenance mode and rapid innovation.
+
+    - How to leverage startup experience for your long-term career goals.
+
+
+    If you found this video helpful, make sure to like, subscribe, and hit the notification bell for more insights into software development, career growth, and the tech industry.
+
+
+    #softwareengineering #startups #careeradvice #coding #techcareers #webdevelopment #programming #softwaredevelopment #techindustry #careergrowth
+
+    __
+
+
+
+    Videos Filmed & Edited by Bash Films: http://www.BashFilms.com
+
+    YouTube Channel Managed by Digital Medium Ltd: https://events.digital-medium.co.uk
+
+    ---
+
+
+    CppCon is the annual, week-long face-to-face gathering for the entire C++ community. The conference is organized by the C++ community for the community. You will enjoy inspirational talks and a friendly atmosphere designed to help attendees learn from each other, meet interesting people, and generally have a stimulating experience. Taking place this year in Aurora, Colorado, near the Denver airport, and including multiple diverse tracks, the conference will appeal to anyone from C++ novices to experts.
+
+    Annual CppCon Conference - https://www.cppcon.org
+
+    https://www.linkedin.com/company/cppcon
+
+    https://x.com/cppcon
+
+    https://www.facebook.com/CppConference
+
+    https://www.reddit.com/r/cppcon/
+
+    https://mastodon.social/@CppCon'
+  thumbnail_url: https://i2.ytimg.com/vi/5ndzgFB4X7o/hqdefault.jpg
+- video_id: 09L1MMBs5XM
+  title: 'Pointers to Power: Navigating Organizational Influence - Matt Kulukundis - CppCon 2026'
+  url: https://www.youtube.com/watch?v=09L1MMBs5XM
+  published: 2026-12-07 14:52:04+00:00
+  updated: 2026-12-11 18:41:58+00:00
+  description: "https://cppcon.org\n---\n\nPointers to Power: Navigating Organizational Influence - Matt Kulukundis - CppCon 2026\n---\n\nGetting a project approved, or killed, often has less to do with technical merit than with who actually holds the keys and what they need to hear. This talk draws on real case studies from library design fights, cross-functional infrastructure rewrites, and a couple of notable failures to show practical techniques: how to find the real decision-maker, how to break expert deadlock with a position paper, and how to build toward an audacious goal through incremental wins and a well timed crisis. \n---\n\nSlides: https://github.com/CppCon/CppCon2026/blob/main/Presentations/\n\nWork at Hudson River Trading (HRT): https://tinyurl.com/safxfctf\n---\n\nMatt Kulukundis\n---\n\n\nCppCon is the annual, week-long face-to-face gathering for the entire C++ community. The conference is organized by the C++ community for the community. You will enjoy inspirational talks\
+    \ and a friendly atmosphere designed to help attendees learn from each other, meet interesting people, and generally have a stimulating experience. Taking place this year in Aurora, Colorado, near the Denver airport, and including multiple diverse tracks, the conference will appeal to anyone from C++ novices to experts.\nAnnual CppCon Conference - https://www.cppcon.org\nhttps://www.linkedin.com/company/cppcon\nhttps://x.com/cppcon\nhttps://www.facebook.com/CppConference\nhttps://www.reddit.com/r/cppcon/\nhttps://mastodon.social/@CppCon\n---\n\nVideos Filmed & Edited by Bash Films: http://www.BashFilms.com\nYouTube Channel Managed by Digital Medium Ltd: https://events.digital-medium.co.uk\n---\n\n#cpp #cplusplus #cppcon #cppprogramming #cplusplusprogramming #softwaredevelopment #softwareengineering #coding #code #computerscience #technology #technews #programming #programmer"
+  thumbnail_url: https://i1.ytimg.com/vi/09L1MMBs5XM/hqdefault.jpg
 - video_id: dy-j3oWwkB0
   title: 'Fix Your Template Errors Instantly #cpp #cplusplus #softwaredevelopment'
   url: https://www.youtube.com/shorts/dy-j3oWwkB0

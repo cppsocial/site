@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: meson
 repository: https://github.com/mesonbuild/wrapdb
-revision: d1139d7667ab645aa892aa0745c7a3be64272940
+revision: 00d39b2b98736f1cfe8055a2d61e29604b39f494
 packages:
 - id: meson:abseil-cpp
   registry: meson
@@ -6309,12 +6309,19 @@ packages:
     capabilities:
     - cpp-httplib
     artifacts:
-    - url: https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.68.0.tar.gz
-      checksums:
-      - sha256:637eb1e976c613b035bfa36f158bb4710eb48127da6947c20cda24c19d43f4d8
-      filename: cpp-httplib-0.68.0.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/cpp-httplib_0.68.0-1/cpp-httplib.wrap
+  - version: 0.71.0
+    packaging_revision: '1'
+    capabilities:
+    - cpp-httplib
+    artifacts:
+    - url: https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.71.0.tar.gz
+      checksums:
+      - sha256:b66e15b68cd154e44192fcf76299d5b13c88a820361b14b48da75702f43a6bd0
+      filename: cpp-httplib-0.71.0.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/cpp-httplib_0.71.0-1/cpp-httplib.wrap
   - version: 0.8.9
     packaging_revision: '2'
     capabilities:
@@ -16200,6 +16207,13 @@ packages:
     artifacts:
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/libsrtp2_2.8.2-1/libsrtp2.wrap
+  - version: 2.8.3
+    packaging_revision: '1'
+    capabilities:
+    - libsrtp2
+    artifacts:
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/libsrtp2_2.8.3-1/libsrtp2.wrap
   recipe_path: subprojects/libsrtp2.wrap
 - id: meson:libssh2
   registry: meson
@@ -18724,12 +18738,19 @@ packages:
     capabilities:
     - mimalloc
     artifacts:
-    - url: https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.1.tar.gz
-      checksums:
-      - sha256:8bc9f820eaf3dad3509d7930d80c40512bc51e04989641f892ee64c46b7ab0d8
-      filename: mimalloc-3.7.1.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/mimalloc_3.7.1-1/mimalloc.wrap
+  - version: 3.7.2
+    packaging_revision: '1'
+    capabilities:
+    - mimalloc
+    artifacts:
+    - url: https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.2.tar.gz
+      checksums:
+      - sha256:17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb
+      filename: mimalloc-3.7.2.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/mimalloc_3.7.2-1/mimalloc.wrap
   recipe_path: subprojects/mimalloc.wrap
 - id: meson:miniaudio
   registry: meson
@@ -22332,12 +22353,19 @@ packages:
     capabilities:
     - quill
     artifacts:
-    - url: https://github.com/odygrd/quill/archive/refs/tags/v13.1.0.tar.gz
-      checksums:
-      - sha256:a08b93bafc7e712b28eb47e4a1ed9b60fc01ac7fad3ce269f1f100560a506a85
-      filename: quill-13.1.0.tar.gz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/quill_13.1.0-1/quill.wrap
+  - version: 14.1.0
+    packaging_revision: '1'
+    capabilities:
+    - quill
+    artifacts:
+    - url: https://github.com/odygrd/quill/archive/refs/tags/v14.1.0.tar.gz
+      checksums:
+      - sha256:a3a429515db4735aa1b01e61ca7be8c22050e79e338f7470522c1806ef62eff6
+      filename: quill-14.1.0.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/quill_14.1.0-1/quill.wrap
   - version: 4.2.0
     packaging_revision: '1'
     capabilities:
@@ -27350,12 +27378,19 @@ packages:
     capabilities:
     - zlib
     artifacts:
-    - url: https://zlib.net/zlib-1.3.2.tar.xz
-      checksums:
-      - sha256:d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3
-      filename: zlib-1.3.2.tar.xz
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/zlib_1.3.2-1/zlib.wrap
+  - version: '1.4'
+    packaging_revision: '1'
+    capabilities:
+    - zlib
+    artifacts:
+    - url: https://www.zlib.net/zlib-1.4.tar.gz
+      checksums:
+      - sha256:02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584
+      filename: zlib-1.4.tar.xz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/zlib_1.4-1/zlib.wrap
   recipe_path: subprojects/zlib.wrap
 - id: meson:zlib-ng
   registry: meson
@@ -27467,6 +27502,17 @@ packages:
     artifacts:
     - kind: registry_package
       url: https://wrapdb.mesonbuild.com/v2/zpp_bits_4.5.1-1/zpp_bits.wrap
+  - version: 4.7.7
+    packaging_revision: '2'
+    capabilities:
+    - zpp_bits
+    artifacts:
+    - url: https://github.com/eyalz800/zpp_bits/archive/refs/tags/v4.7.7.tar.gz
+      checksums:
+      - sha256:cb813308e51ad1922c6578759202927c3efa4588227fd9f182934bf1f38ecd4c
+      filename: zpp_bits-4.7.7.tar.gz
+    - kind: registry_package
+      url: https://wrapdb.mesonbuild.com/v2/zpp_bits_4.7.7-2/zpp_bits.wrap
   - version: 4.7.7
     packaging_revision: '1'
     capabilities:

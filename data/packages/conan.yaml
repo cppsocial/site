@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: conan
 repository: https://github.com/conan-io/conan-center-index
-revision: e873025979e04f62917166169ac84d007674650c
+revision: 1eef390d2560b2bca4016b430415d213e0a6567c
 packages:
 - id: conan:7bitconf
   registry: conan
@@ -829,8 +829,8 @@ packages:
   summary: Efficient reliable UDP unicast, UDP multicast, and IPC message transport
   licenses:
   - Apache-2.0
-  homepage: https://github.com/real-logic/aeron
-  repository_url: https://github.com/real-logic/aeron
+  homepage: https://github.com/aeron-io/aeron
+  repository_url: https://github.com/aeron-io/aeron
   topics:
   - low-latency
   - messaging
@@ -850,7 +850,7 @@ packages:
     fPIC: 'true'
     shared: 'false'
   versions:
-  - version: 1.51.0
+  - version: 1.54.4
     dependencies:
     - name: cmake
     - name: zulu-openjdk
@@ -864,9 +864,9 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/real-logic/aeron/archive/1.51.0.tar.gz
+    - url: https://github.com/aeron-io/aeron/archive/1.54.4.tar.gz
       checksums:
-      - sha256:9a2bc09aa84ce5d7fdf5f3454bf3dccd0b1adea0c9f9e25b8f5f4948fcc659dd
+      - sha256:121401504645495cf1875f5997ed0bbfd7366711187cd0e8d25110909c100f8a
   recipe_path: recipes/aeron/config.yml
   native_url: https://conan.io/center/recipes/aeron
 - id: conan:aggeom-agg
@@ -9365,6 +9365,20 @@ packages:
     - url: https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.8.tar.gz
       checksums:
       - sha256:a5b927e875e16ebe76bacc1961107d2135637aab39ef227006fea27634e94cfe
+  - version: 1.8.9
+    dependencies:
+    - name: onetbb
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: with_tbb
+      default: 'false'
+    artifacts:
+    - url: https://github.com/BLAKE3-team/BLAKE3/archive/refs/tags/1.8.9.tar.gz
+      checksums:
+      - sha256:e5c4e4cc0cf38530aa34ed9db3579e0bcfb8a130029f724196a7e8ec9be69748
   recipe_path: recipes/blake3/config.yml
   native_url: https://conan.io/center/recipes/blake3
 - id: conan:blaze
@@ -13677,7 +13691,7 @@ packages:
     - url: https://github.com/Blosc/c-blosc2/archive/v2.23.1.tar.gz
       checksums:
       - sha256:3a1a55d1e3794fb2b51a12e722d611b3e577443abb7ff9951666511f576ea3da
-  - version: 3.9.1
+  - version: 3.9.2
     dependencies:
     - name: cmake
     - name: lz4
@@ -13700,9 +13714,9 @@ packages:
     - name: with_zstd
       default: 'true'
     artifacts:
-    - url: https://github.com/Blosc/c-blosc2/archive/v3.9.1.tar.gz
+    - url: https://github.com/Blosc/c-blosc2/archive/v3.9.2.tar.gz
       checksums:
-      - sha256:2c3c668d8d44d1e057bdc87491102babe9009996c71036870a6be9479c415430
+      - sha256:eb512806b40dd7fa823e27625fae2a47549a88cf709c5b0355d1a976c9bc81ce
   recipe_path: recipes/c-blosc2/config.yml
   native_url: https://conan.io/center/recipes/c-blosc2
 - id: conan:c-client
@@ -16495,6 +16509,18 @@ packages:
     - url: https://github.com/recp/cglm/archive/refs/tags/v0.9.6.tar.gz
       checksums:
       - sha256:be5e7d384561eb0fca59724a92b7fb44bf03e588a7eae5123a7d796002928184
+  - version: 0.9.7
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: header_only
+      default: 'false'
+    - name: shared
+      default: 'false'
+    artifacts:
+    - url: https://github.com/recp/cglm/archive/refs/tags/v0.9.7.tar.gz
+      checksums:
+      - sha256:cc0862eee2885d2a2b4870eb29b97c6e9b9ebc7c66e8854e1fa8f3d18d9d8475
   recipe_path: recipes/cglm/config.yml
   native_url: https://conan.io/center/recipes/cglm
 - id: conan:cgltf
@@ -20872,7 +20898,7 @@ packages:
     - url: https://github.com/microsoft/cpprestsdk/archive/refs/tags/v2.10.19.tar.gz
       checksums:
       - sha256:4b0d14e5bfe77ce419affd253366e861968ae6ef2c35ae293727c1415bd145c8
-  - version: 2.10.21+cpprest-lts
+  - version: 2.10.22+cpprest-lts
     dependencies:
     - name: boost
     - name: openssl
@@ -20894,9 +20920,9 @@ packages:
     - name: with_websockets
       default: 'true'
     artifacts:
-    - url: https://github.com/cpprest-lts/cpprestsdk/archive/refs/tags/v2.10.21+cpprest-lts.tar.gz
+    - url: https://github.com/cpprest-lts/cpprestsdk/archive/refs/tags/v2.10.22+cpprest-lts.tar.gz
       checksums:
-      - sha256:11d10f2365ac526e842ce9b13e366f1430895dc915ac11cd0777ac3ef9d88564
+      - sha256:4b3b6c447f9c6828edc073108bcb5343138259d490dd6556f6b4adef76d1e69f
   recipe_path: recipes/cpprestsdk/config.yml
   native_url: https://conan.io/center/recipes/cpprestsdk
 - id: conan:cppserver
@@ -22118,31 +22144,6 @@ packages:
       - sha256:48321928473c682b0cdc7e17bbd3390f79f4b98ab22fef3b81a852dda81fd195
   recipe_path: recipes/crossguid/config.yml
   native_url: https://conan.io/center/recipes/crossguid
-- id: conan:crow
-  registry: conan
-  name: crow
-  summary: Crow is C++ microframework for web. (inspired by Python Flask)
-  licenses:
-  - BSD-3-Clause
-  homepage: https://github.com/ipkn/crow
-  repository_url: https://github.com/ipkn/crow
-  topics:
-  - conan
-  - header-only
-  - microframework
-  - web
-  dependencies:
-  - boost
-  versions:
-  - version: '0.1'
-    dependencies:
-    - name: boost
-    artifacts:
-    - url: https://github.com/ipkn/crow/archive/v0.1.tar.gz
-      checksums:
-      - sha256:140ca4a4d75ce5996cb103155580cb13b0b27082d1efbc331000a34af55b4390
-  recipe_path: recipes/crow/config.yml
-  native_url: https://conan.io/center/recipes/crow
 - id: conan:crowcpp-crow
   registry: conan
   name: crowcpp-crow
@@ -25901,8 +25902,8 @@ packages:
   summary: Dispenso is a library for working with sets of tasks in parallel
   licenses:
   - MIT
-  homepage: https://github.com/facebookincubator/dispenso
-  repository_url: https://github.com/facebookincubator/dispenso
+  homepage: https://github.com/dispenso-cpp/dispenso
+  repository_url: https://github.com/dispenso-cpp/dispenso
   topics:
   - parallel
   - tasks
@@ -25917,7 +25918,7 @@ packages:
     fPIC: 'true'
     shared: 'false'
   versions:
-  - version: 1.6.2
+  - version: 1.7.0
     dependencies:
     - name: concurrentqueue
     features:
@@ -25926,9 +25927,9 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/facebookincubator/dispenso/archive/refs/tags/v1.6.2.tar.gz
+    - url: https://github.com/dispenso-cpp/dispenso/archive/refs/tags/v1.7.0.tar.gz
       checksums:
-      - sha256:9641511a6b14a77f68817f1a6e72fa9e55bc3ef2628a10011dcab07c6ba10539
+      - sha256:b79da1abfb2fe3bf51043976bb62db516da9d1b22f0415d1f80e3cb601a26a37
   recipe_path: recipes/dispenso/config.yml
   native_url: https://conan.io/center/recipes/dispenso
 - id: conan:djinni-generator
@@ -33008,11 +33009,11 @@ packages:
   - zero-copy
   package_type: header-library
   versions:
-  - version: 1.7.0
+  - version: 1.8.0
     artifacts:
-    - url: https://github.com/chusitoo/flatbush/archive/refs/tags/v1.7.0.zip
+    - url: https://github.com/chusitoo/flatbush/archive/refs/tags/v1.8.0.zip
       checksums:
-      - sha256:06f08419c882dfa6b02ac430ad69966db024127a002268c2f56c2da8abf5e087
+      - sha256:5d402bfc24b33bc2fc23c27035850540888e1f2704bdc8401f13991414133cca
   recipe_path: recipes/flatbush/config.yml
   native_url: https://conan.io/center/recipes/flatbush
 - id: conan:flatc
@@ -37535,6 +37536,20 @@ packages:
     - url: https://github.com/gflags/gflags/archive/v2.3.0.tar.gz
       checksums:
       - sha256:f619a51371f41c0ad6837b2a98af9d4643b3371015d873887f7e8d3237320b2f
+  - version: 2.3.1
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: namespace
+      default: gflags
+    - name: nothreads
+      default: 'true'
+    - name: shared
+      default: 'false'
+    artifacts:
+    - url: https://github.com/gflags/gflags/archive/v2.3.1.tar.gz
+      checksums:
+      - sha256:1b5e0648d7b94021895086e65479b4eaca7935eecfffd7dd9512eb576181c53d
   recipe_path: recipes/gflags/config.yml
   native_url: https://conan.io/center/recipes/gflags
 - id: conan:gfortran
@@ -38854,7 +38869,7 @@ packages:
     fPIC: 'true'
     shared: 'false'
   versions:
-  - version: 2.3.1
+  - version: 2.4.0
     dependencies:
     - name: boost
     - name: eigen
@@ -38864,9 +38879,9 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/GM2Calc/GM2Calc/archive/v2.3.1.tar.gz
+    - url: https://github.com/GM2Calc/GM2Calc/archive/v2.4.0.tar.gz
       checksums:
-      - sha256:24a4b0801adb20e253115d715e6f2edd33d44538700a533be606c456486ecabb
+      - sha256:3efcf666d9febf3997deea24b741f9912b9e916ab1b6c3fffe4c516de807ebab
   recipe_path: recipes/gm2calc/config.yml
   native_url: https://conan.io/center/recipes/gm2calc
 - id: conan:gmp
@@ -42809,6 +42824,20 @@ packages:
     - url: https://github.com/redis/hiredis/archive/v1.3.1.tar.gz
       checksums:
       - sha256:ecdde75bcbc1918dd43ce9af4843b980cdcac87c2d8ac83c9801759451beb757
+  - version: 1.5.1
+    dependencies:
+    - name: openssl
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: with_ssl
+      default: 'false'
+    artifacts:
+    - url: https://github.com/redis/hiredis/archive/v1.5.1.tar.gz
+      checksums:
+      - sha256:f5ec19151c0f4f15ca018c22b17b6f6739a672a4fc0c085b692aef69a154ebef
   recipe_path: recipes/hiredis/config.yml
   native_url: https://conan.io/center/recipes/hiredis
 - id: conan:hlslpp
@@ -45101,6 +45130,20 @@ packages:
     - url: https://github.com/benhoyt/inih/archive/refs/tags/r62.tar.gz
       checksums:
       - sha256:9c15fa751bb8093d042dae1b9f125eb45198c32c6704cd5481ccde460d4f8151
+  - version: '63'
+    dependencies:
+    - name: meson
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: with_inireader
+      default: 'true'
+    artifacts:
+    - url: https://github.com/benhoyt/inih/archive/refs/tags/r63.tar.gz
+      checksums:
+      - sha256:5d7967de62c5bfdc4f9f5ab06ce44c9e498bae021c7dac5792c0696e76aa9963
   recipe_path: recipes/inih/config.yml
   native_url: https://conan.io/center/recipes/inih
 - id: conan:iniparser
@@ -46244,6 +46287,20 @@ packages:
     - url: https://github.com/akheron/jansson/releases/download/v2.14/jansson-2.14.tar.bz2
       checksums:
       - sha256:fba956f27c6ae56ce6dfd52fbf9d20254aad42821f74fa52f83957625294afb9
+  - version: 2.15.1
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: use_urandom
+      default: 'true'
+    - name: use_windows_cryptoapi
+      default: 'true'
+    artifacts:
+    - url: https://github.com/akheron/jansson/releases/download/v2.15.1/jansson-2.15.1.tar.bz2
+      checksums:
+      - sha256:f9aa4b3ec8496fee69db94f06f3d76fd4a26b012ee9bf1e917078c2cd2841881
   recipe_path: recipes/jansson/config.yml
   native_url: https://conan.io/center/recipes/jansson
 - id: conan:jasper
@@ -51790,6 +51847,22 @@ packages:
     - url: https://github.com/PJK/libcbor/archive/v0.14.0.tar.gz
       checksums:
       - sha256:a8c1516e741562cf95aa4479c64916c3d4d2623e24fdc35e414e2320e7300aae
+  - version: 0.15.1
+    dependencies:
+    - name: cmake
+    features:
+    - name: buffer_growth_factor
+      default: '2'
+    - name: fPIC
+      default: 'true'
+    - name: pretty_printer
+      default: 'true'
+    - name: shared
+      default: 'false'
+    artifacts:
+    - url: https://github.com/PJK/libcbor/archive/v0.15.1.tar.gz
+      checksums:
+      - sha256:c91d9ecbb5c85a019a0529350e5fc6c9b93375f39ae16b337059ca4fa520bc53
   recipe_path: recipes/libcbor/config.yml
   native_url: https://conan.io/center/recipes/libcbor
 - id: conan:libccd
@@ -69813,6 +69886,24 @@ packages:
     - url: https://www.lua.org/ftp/lua-5.5.0.tar.gz
       checksums:
       - sha256:57ccc32bbbd005cab75bcc52444052535af691789dba2b9016d5c50640d68b3d
+  - version: 5.5.1
+    dependencies:
+    - name: readline
+    features:
+    - name: compile_as_cpp
+      default: 'false'
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: with_readline
+      default: 'false'
+    - name: with_tools
+      default: 'false'
+    artifacts:
+    - url: https://www.lua.org/ftp/lua-5.5.1.tar.gz
+      checksums:
+      - sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce
   recipe_path: recipes/lua/config.yml
   native_url: https://conan.io/center/recipes/lua
 - id: conan:luajit
@@ -74411,6 +74502,16 @@ packages:
     - url: https://github.com/richgel999/miniz/archive/refs/tags/3.1.1.tar.gz
       checksums:
       - sha256:8bb29c7bd6f22356e5583e794bed4a0b3e6dfcbcadb49974fc9270ccca1e5557
+  - version: 3.1.2
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    artifacts:
+    - url: https://github.com/richgel999/miniz/archive/refs/tags/3.1.2.tar.gz
+      checksums:
+      - sha256:98468f8924934b723276680f85238b6c78bf1f8b49b4459cc9b7214a20e2e9fb
   recipe_path: recipes/miniz/config.yml
   native_url: https://conan.io/center/recipes/miniz
 - id: conan:minizip
@@ -77214,6 +77315,24 @@ packages:
     with_ipc: 'false'
     with_zstd: 'false'
   versions:
+  - version: 0.10.0
+    dependencies:
+    - name: flatcc
+    - name: zstd
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: with_device
+      default: 'false'
+    - name: with_ipc
+      default: 'false'
+    - name: with_zstd
+      default: 'false'
+    artifacts:
+    - url: https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.10.0/apache-arrow-nanoarrow-0.10.0.tar.gz
+    - url: https://www.apache.org/dyn/closer.lua/arrow/apache-arrow-nanoarrow-0.10.0/apache-arrow-nanoarrow-0.10.0.tar.gz?action=download
   - version: 0.7.0
     dependencies:
     - name: flatcc
@@ -78414,6 +78533,13 @@ packages:
     - url: https://github.com/nfrechette/acl/archive/v2.1.0.tar.gz
       checksums:
       - sha256:0ac8473cd30eb768bae1ef58558e3088242d6fef81f727ce7b5ff5af9be74fce
+  - version: 2.2.0
+    dependencies:
+    - name: rtm
+    artifacts:
+    - url: https://github.com/nfrechette/acl/archive/v2.2.0.tar.gz
+      checksums:
+      - sha256:a456ec324d887b991796cb2badb54d2dc2dcc04013e106ea025fb27a29b53091
   recipe_path: recipes/nfrechette-acl/config.yml
   native_url: https://conan.io/center/recipes/nfrechette-acl
 - id: conan:nghttp3
@@ -88441,6 +88567,24 @@ packages:
     - url: https://github.com/eclipse/paho.mqtt.c/archive/v1.3.16.tar.gz
       checksums:
       - sha256:8b960f51edc7e03507637d987882bc486d8f4be6e79431bf99e2763344fd14c5
+  - version: 1.3.17
+    dependencies:
+    - name: openssl
+    features:
+    - name: asynchronous
+      default: 'true'
+    - name: fPIC
+      default: 'true'
+    - name: high_performance
+      default: 'false'
+    - name: shared
+      default: 'false'
+    - name: ssl
+      default: 'true'
+    artifacts:
+    - url: https://github.com/eclipse-paho/paho.mqtt.c/archive/v1.3.17.tar.gz
+      checksums:
+      - sha256:514d7a689ff22b2c026d404af10d49dfad27886a00c77b024eab2c0b7f89a65d
   recipe_path: recipes/paho-mqtt-c/config.yml
   native_url: https://conan.io/center/recipes/paho-mqtt-c
 - id: conan:paho-mqtt-cpp
@@ -100155,7 +100299,7 @@ packages:
     multithreading: 'true'
     shared: 'false'
   versions:
-  - version: '0.41'
+  - version: '0.42'
     dependencies:
     - name: boost
     - name: cmake
@@ -100177,9 +100321,9 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/basiliscos/cpp-rotor/archive/refs/tags/v0.41.tar.gz
+    - url: https://github.com/basiliscos/cpp-rotor/archive/refs/tags/v0.42.tar.gz
       checksums:
-      - sha256:a60794cf5329658a977f541587a99204b5e37e941e16c50398fbbdf957d57903
+      - sha256:a10970039f0c2b87447fed7c963e059fd4bacaa6a293b782bbc77d0b8dd80ebe
   recipe_path: recipes/rotor/config.yml
   native_url: https://conan.io/center/recipes/rotor
 - id: conan:rpclib
@@ -109646,6 +109790,11 @@ packages:
     - url: https://github.com/martinus/svector/archive/v1.0.3.tar.gz
       checksums:
       - sha256:40d597f5d8ade27059bef49012f23f2147c1a7dfbcd45492bb1057620c434b4f
+  - version: 1.4.0
+    artifacts:
+    - url: https://github.com/martinus/svector/archive/v1.4.0.tar.gz
+      checksums:
+      - sha256:b340399e1b6205d3cfc413b245fde2b5bbc6938b88a12ebf6daf4dc9f98ddccf
   recipe_path: recipes/svector/config.yml
   native_url: https://conan.io/center/recipes/svector
 - id: conan:svgpp
@@ -114963,16 +115112,11 @@ packages:
   - structure
   package_type: header-library
   versions:
-  - version: 2.3.0
+  - version: 2.4.0
     artifacts:
-    - url: https://github.com/Tessil/hopscotch-map/archive/v2.3.0.tar.gz
+    - url: https://github.com/Tessil/hopscotch-map/archive/v2.4.0.tar.gz
       checksums:
-      - sha256:a59d65b552dc7682521989842418c92257147f5068152b5af50e917892ad9317
-  - version: 2.3.1
-    artifacts:
-    - url: https://github.com/Tessil/hopscotch-map/archive/v2.3.1.tar.gz
-      checksums:
-      - sha256:53dab49005cd5dc859f2546d0d3eef058ec7fb3b74fc3b19f4965a9a151e9b20
+      - sha256:c147d1f6af9559c0e91af3ecf62274404ce5fb35ce94d2234c080ccc7a5913de
   recipe_path: recipes/tsl-hopscotch-map/config.yml
   native_url: https://conan.io/center/recipes/tsl-hopscotch-map
 - id: conan:tsl-ordered-map
@@ -116622,7 +116766,7 @@ packages:
     - name: with_python_bindings
       default: 'true'
     artifacts:
-    - url: https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.39/util-linux-2.39.tar.xz
+    - url: https://cdn.kernel.org/pub/linux/utils/util-linux/v2.39/util-linux-2.39.tar.xz
       checksums:
       - sha256:32b30a336cda903182ed61feb3e9b908b762a5e66fe14e43efb88d37162075cb
   - version: 2.39.2
@@ -116636,7 +116780,7 @@ packages:
     - name: with_python_bindings
       default: 'true'
     artifacts:
-    - url: https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.39/util-linux-2.39.2.tar.xz
+    - url: https://cdn.kernel.org/pub/linux/utils/util-linux/v2.39/util-linux-2.39.2.tar.xz
       checksums:
       - sha256:87abdfaa8e490f8be6dde976f7c80b9b5ff9f301e1b67e3899e1f05a59a1531f
   - version: 2.41.2
@@ -116650,7 +116794,7 @@ packages:
     - name: with_python_bindings
       default: 'true'
     artifacts:
-    - url: https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.2.tar.xz
+    - url: https://cdn.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.2.tar.xz
       checksums:
       - sha256:6062a1d89b571a61932e6fc0211f36060c4183568b81ee866cf363bce9f6583e
   recipe_path: recipes/util-linux-libuuid/config.yml
@@ -116844,11 +116988,11 @@ packages:
   - validator
   package_type: header-library
   versions:
-  - version: 1.1.0
+  - version: 1.1.5
     artifacts:
-    - url: https://github.com/tristanpenman/valijson/archive/v1.1.0.tar.gz
+    - url: https://github.com/tristanpenman/valijson/archive/v1.1.5.tar.gz
       checksums:
-      - sha256:bb37d86f5fe78f559f108517f30ce587c960ea5bd23d71413b7493cda6c3a4cc
+      - sha256:49019c677d7290d8ba9c3f3978a76a96f5325dbd4a637de8a5a825a8c92c7ecb
   recipe_path: recipes/valijson/config.yml
   native_url: https://conan.io/center/recipes/valijson
 - id: conan:value_types
@@ -122569,6 +122713,18 @@ packages:
     - url: https://github.com/ibireme/yyjson/archive/refs/tags/0.12.0.tar.gz
       checksums:
       - sha256:b16246f617b2a136c78d73e5e2647c6f1de1313e46678062985bdcf1f40bb75d
+  - version: 0.13.0
+    features:
+    - name: fPIC
+      default: 'true'
+    - name: shared
+      default: 'false'
+    - name: with_utf8_validation
+      default: 'true'
+    artifacts:
+    - url: https://github.com/ibireme/yyjson/archive/refs/tags/0.13.0.tar.gz
+      checksums:
+      - sha256:34e0f62a2bc11ab20d601e8ca1cc2b2079503aa45119a19133d89d19b94a0fae
   - version: 0.9.0
     features:
     - name: fPIC
@@ -124003,7 +124159,7 @@ packages:
     fPIC: 'true'
     shared: 'false'
   versions:
-  - version: 1.0.0
+  - version: 1.1.0
     dependencies:
     - name: cmake
     - name: rapidhash
@@ -124013,9 +124169,9 @@ packages:
     - name: shared
       default: 'false'
     artifacts:
-    - url: https://github.com/hellobertrand/zxc/archive/refs/tags/v1.0.0.tar.gz
+    - url: https://github.com/hellobertrand/zxc/archive/refs/tags/v1.1.0.tar.gz
       checksums:
-      - sha256:1af9ceb4e4ce881a3ff5a6fdbd19a43556a284888040a55f6a9bba68e85f529c
+      - sha256:d3a711094930c06baa2a459b4f64dc0afaf88b459d31bdbfc5fd4b102a945d85
   recipe_path: recipes/zxc/config.yml
   native_url: https://conan.io/center/recipes/zxc
 - id: conan:zxing-cpp

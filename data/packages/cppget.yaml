@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: cppget
 repository: https://pkg.cppget.org/1/
-revision: 9c147bf02474369340b22659cc297e6d200bc2dfe78e536b7fc4cb10c97994df
+revision: a8f48bd14eb05d93099ab0fb5970d0f7978e3a8a58dee39cbedab7376c6570a8
 packages:
 - id: cppget:Eigen
   registry: cppget
@@ -5794,7 +5794,9 @@ packages:
       url: https://pkg.cppget.org/1/testing/libasio/libasio-1.36.0.tar.gz
       checksums:
       - sha256:d39d378cb0c68375e90aebcd6aeef02218896c076a5170ca556eeb61230ece5a
-  - version: 1.38.2
+  - version: 1.38.2+1
+    upstream_version: 1.38.2
+    packaging_revision: '1'
     channel: testing
     description: <p>asio version 1.38.2 Released Sunday, 19 July 2026.</p><p>Visit https://think-async.com/ or see packaged doc/index.html for API documentation and a tutorial.</p>
     dependencies:
@@ -5804,9 +5806,9 @@ packages:
     - name: libssl
     artifacts:
     - kind: registry_package
-      url: https://pkg.cppget.org/1/testing/libasio/libasio-1.38.2.tar.gz
+      url: https://pkg.cppget.org/1/testing/libasio/libasio-1.38.2+1.tar.gz
       checksums:
-      - sha256:5a856d4961eb32b998c4793f151a469385587c74f3fd398d602f58ab264fe10c
+      - sha256:c6ef9a687f9a40d7f34f73683ff9c0612674eda788b2bcc628941e2ededf963c
   recipe_url: https://cppget.org/libasio
 - id: cppget:libassert
   registry: cppget
@@ -27205,6 +27207,39 @@ packages:
       checksums:
       - sha256:d8f9a1ed0def0f71703f803ea33366f561a79cfe0f281df7f39012cad765d727
   recipe_url: https://cppget.org/liblodepng
+- id: cppget:libloguru
+  registry: cppget
+  name: libloguru
+  summary: Logging C++ library
+  description: <p>Documentation can be found at https://emilk.github.io/loguru/index.html.</p><p>This software is in the public domain. Where that dedication is not\ recognized, you are granted a perpetual, irrevocable license to copy, modify\ and distribute it as you see fit.</p>
+  description_format: html
+  licenses:
+  - Unlicense; The Unlicense (public domain).
+  homepage: https://github.com/emilk/loguru
+  repository_url: https://github.com/emilk/loguru
+  documentation_url: https://emilk.github.io/loguru/index.html
+  topics:
+  - log printf stream verbosity glog
+  - logging, logger
+  languages:
+  - c++
+  dependencies:
+  - bpkg
+  - build2
+  - fmt
+  versions:
+  - version: 2.2.0
+    channel: testing
+    dependencies:
+    - name: bpkg
+    - name: build2
+    - name: fmt
+    artifacts:
+    - kind: registry_package
+      url: https://pkg.cppget.org/1/testing/loguru/libloguru-2.2.0.tar.gz
+      checksums:
+      - sha256:8e1245cfc40af9d1dce9bdd9940c4f0a4254f700eb052ad1d40cd0fd6279a88b
+  recipe_url: https://cppget.org/libloguru
 - id: cppget:liblsp-boot
   registry: cppget
   name: liblsp-boot

@@ -2,7 +2,7 @@
 # Normalized from package registry repositories; regenerate instead of editing.
 registry: xmake
 repository: https://github.com/xmake-io/xmake-repo
-revision: 287f3883bdd54c27ffafd44aba549dacd1dca795
+revision: 9d41396887095bcf502e5d58b14e19c553622b58
 packages:
 - id: xmake:11zip
   registry: xmake
@@ -1252,6 +1252,10 @@ packages:
     artifacts:
     - url: https://github.com/AMReX-Codes/amrex.git
     - url: https://github.com/AMReX-Codes/amrex/releases/download/26.10/amrex-26.10.tar.gz
+  - version: '26.12'
+    artifacts:
+    - url: https://github.com/AMReX-Codes/amrex.git
+    - url: https://github.com/AMReX-Codes/amrex/releases/download/26.12/amrex-26.12.tar.gz
   recipe_path: packages/a/amrex/xmake.lua
 - id: xmake:anari
   registry: xmake
@@ -4204,6 +4208,11 @@ packages:
     artifacts:
     - url: https://github.com/awslabs/aws-c-common.git
     - url: https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.6.tar.gz
+  - version: v1.0.8
+    upstream_version: 1.0.8
+    artifacts:
+    - url: https://github.com/awslabs/aws-c-common.git
+    - url: https://github.com/awslabs/aws-c-common/archive/refs/tags/v1.0.8.tar.gz
   recipe_path: packages/a/aws-c-common/xmake.lua
 - id: xmake:aws-c-compression
   registry: xmake
@@ -6622,6 +6631,11 @@ packages:
     description: Enable exception
     default: 'true'
   versions:
+  - version: v1.10.0
+    upstream_version: 1.10.0
+    artifacts:
+    - url: https://github.com/google/benchmark.git
+    - url: https://github.com/google/benchmark/archive/refs/tags/v1.10.0.tar.gz
   - version: v1.5.2
     upstream_version: 1.5.2
     artifacts:
@@ -7930,6 +7944,12 @@ packages:
     - url: https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-cmake.tar.gz
     - url: https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0.tar.gz
     - url: https://github.com/xmake-mirror/boost/releases/download/boost-1.92.0/boost_1_92_0.tar.bz2
+  - version: 1.93.0
+    artifacts:
+    - url: https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.gz
+    - url: https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-cmake.tar.gz
+    - url: https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0.tar.gz
+    - url: https://github.com/xmake-mirror/boost/releases/download/boost-1.93.0/boost_1_93_0.tar.bz2
   recipe_path: packages/b/boost/xmake.lua
 - id: xmake:boost_assert
   registry: xmake
@@ -7968,6 +7988,14 @@ packages:
     artifacts:
     - url: https://github.com/boostorg/assert.git
     - url: https://github.com/boostorg/assert/archive/refs/tags/boost-1.91.0.tar.gz
+  - version: 1.92.0
+    artifacts:
+    - url: https://github.com/boostorg/assert.git
+    - url: https://github.com/boostorg/assert/archive/refs/tags/boost-1.92.0.tar.gz
+  - version: 1.93.0
+    artifacts:
+    - url: https://github.com/boostorg/assert.git
+    - url: https://github.com/boostorg/assert/archive/refs/tags/boost-1.93.0.tar.gz
   recipe_path: packages/b/boost_assert/xmake.lua
 - id: xmake:boost_config
   registry: xmake
@@ -8004,6 +8032,14 @@ packages:
     artifacts:
     - url: https://github.com/boostorg/config.git
     - url: https://github.com/boostorg/config/archive/refs/tags/boost-1.91.0.tar.gz
+  - version: 1.92.0
+    artifacts:
+    - url: https://github.com/boostorg/config.git
+    - url: https://github.com/boostorg/config/archive/refs/tags/boost-1.92.0.tar.gz
+  - version: 1.93.0
+    artifacts:
+    - url: https://github.com/boostorg/config.git
+    - url: https://github.com/boostorg/config/archive/refs/tags/boost-1.93.0.tar.gz
   recipe_path: packages/b/boost_config/xmake.lua
 - id: xmake:boost_di
   registry: xmake
@@ -8108,6 +8144,18 @@ packages:
     artifacts:
     - url: https://github.com/boostorg/math.git
     - url: https://github.com/boostorg/math/archive/refs/tags/boost-1.90.0.tar.gz
+  - version: 1.91.0
+    artifacts:
+    - url: https://github.com/boostorg/math.git
+    - url: https://github.com/boostorg/math/archive/refs/tags/boost-1.91.0.tar.gz
+  - version: 1.92.0
+    artifacts:
+    - url: https://github.com/boostorg/math.git
+    - url: https://github.com/boostorg/math/archive/refs/tags/boost-1.92.0.tar.gz
+  - version: 1.93.0
+    artifacts:
+    - url: https://github.com/boostorg/math.git
+    - url: https://github.com/boostorg/math/archive/refs/tags/boost-1.93.0.tar.gz
   recipe_path: packages/b/boost_math/xmake.lua
 - id: xmake:boost_pfr
   registry: xmake
@@ -8271,6 +8319,14 @@ packages:
     artifacts:
     - url: https://github.com/boostorg/static_assert.git
     - url: https://github.com/boostorg/static_assert/archive/refs/tags/boost-1.91.0.tar.gz
+  - version: 1.92.0
+    artifacts:
+    - url: https://github.com/boostorg/static_assert.git
+    - url: https://github.com/boostorg/static_assert/archive/refs/tags/boost-1.92.0.tar.gz
+  - version: 1.93.0
+    artifacts:
+    - url: https://github.com/boostorg/static_assert.git
+    - url: https://github.com/boostorg/static_assert/archive/refs/tags/boost-1.93.0.tar.gz
   recipe_path: packages/b/boost_static_assert/xmake.lua
 - id: xmake:boost_throw_exception
   registry: xmake
@@ -8310,6 +8366,14 @@ packages:
     artifacts:
     - url: https://github.com/boostorg/throw_exception.git
     - url: https://github.com/boostorg/throw_exception/archive/refs/tags/boost-1.91.0.tar.gz
+  - version: 1.92.0
+    artifacts:
+    - url: https://github.com/boostorg/throw_exception.git
+    - url: https://github.com/boostorg/throw_exception/archive/refs/tags/boost-1.92.0.tar.gz
+  - version: 1.93.0
+    artifacts:
+    - url: https://github.com/boostorg/throw_exception.git
+    - url: https://github.com/boostorg/throw_exception/archive/refs/tags/boost-1.93.0.tar.gz
   recipe_path: packages/b/boost_throw_exception/xmake.lua
 - id: xmake:boost_type_traits
   registry: xmake
@@ -8349,6 +8413,14 @@ packages:
     artifacts:
     - url: https://github.com/boostorg/type_traits.git
     - url: https://github.com/boostorg/type_traits/archive/refs/tags/boost-1.91.0.tar.gz
+  - version: 1.92.0
+    artifacts:
+    - url: https://github.com/boostorg/type_traits.git
+    - url: https://github.com/boostorg/type_traits/archive/refs/tags/boost-1.92.0.tar.gz
+  - version: 1.93.0
+    artifacts:
+    - url: https://github.com/boostorg/type_traits.git
+    - url: https://github.com/boostorg/type_traits/archive/refs/tags/boost-1.93.0.tar.gz
   recipe_path: packages/b/boost_type_traits/xmake.lua
 - id: xmake:boost_ut
   registry: xmake
@@ -8448,6 +8520,14 @@ packages:
     artifacts:
     - url: https://github.com/boostorg/uuid.git
     - url: https://github.com/boostorg/uuid/archive/refs/tags/boost-1.91.0.tar.gz
+  - version: 1.92.0
+    artifacts:
+    - url: https://github.com/boostorg/uuid.git
+    - url: https://github.com/boostorg/uuid/archive/refs/tags/boost-1.92.0.tar.gz
+  - version: 1.93.0
+    artifacts:
+    - url: https://github.com/boostorg/uuid.git
+    - url: https://github.com/boostorg/uuid/archive/refs/tags/boost-1.93.0.tar.gz
   recipe_path: packages/b/boost_uuid/xmake.lua
 - id: xmake:boostdep
   registry: xmake
@@ -13744,6 +13824,16 @@ packages:
     - url: https://cosmo.zip/pub/cosmocc/cosmocc-4.0.2.zip
     - url: https://github.com/xmake-mirror/cosmopolitan/releases/download/4.0.2/cosmocc-4.0.2.zip
     - url: https://justine.lol/cosmopolitan/cosmocc-4.0.2.zip
+  - version: 5.0.0
+    artifacts:
+    - url: https://cosmo.zip/pub/cosmocc/cosmocc-5.0.0.zip
+    - url: https://github.com/xmake-mirror/cosmopolitan/releases/download/5.0.0/cosmocc-5.0.0.zip
+    - url: https://justine.lol/cosmopolitan/cosmocc-5.0.0.zip
+  - version: 5.1.0
+    artifacts:
+    - url: https://cosmo.zip/pub/cosmocc/cosmocc-5.1.0.zip
+    - url: https://github.com/xmake-mirror/cosmopolitan/releases/download/5.1.0/cosmocc-5.1.0.zip
+    - url: https://justine.lol/cosmopolitan/cosmocc-5.1.0.zip
   recipe_path: packages/c/cosmocc/xmake.lua
 - id: xmake:cpp-async
   registry: xmake
@@ -14443,6 +14533,11 @@ packages:
     artifacts:
     - url: https://github.com/basiliscos/cpp-rotor.git
     - url: https://github.com/basiliscos/cpp-rotor/archive/refs/tags/v0.41.tar.gz
+  - version: v0.42
+    upstream_version: '0.42'
+    artifacts:
+    - url: https://github.com/basiliscos/cpp-rotor.git
+    - url: https://github.com/basiliscos/cpp-rotor/archive/refs/tags/v0.42.tar.gz
   recipe_path: packages/c/cpp-rotor/xmake.lua
 - id: xmake:cpp-semver
   registry: xmake
@@ -16465,6 +16560,11 @@ packages:
     artifacts:
     - url: https://github.com/hanickadot/compile-time-regular-expressions.git
     - url: https://github.com/hanickadot/compile-time-regular-expressions/archive/refs/tags/v3.10.0.zip
+  - version: v3.11.0
+    upstream_version: 3.11.0
+    artifacts:
+    - url: https://github.com/hanickadot/compile-time-regular-expressions.git
+    - url: https://github.com/hanickadot/compile-time-regular-expressions/archive/refs/tags/v3.11.0.zip
   - version: v3.4.1
     upstream_version: 3.4.1
     artifacts:
@@ -16584,7 +16684,7 @@ packages:
     default: 'false'
   - name: utils
     description: Enabled cuda utilities.
-    default: 'table: 0x605688d108f0'
+    default: 'table: 0x5639c1d23200'
   recipe_path: packages/c/cuda/xmake.lua
 - id: xmake:cuda-samples
   registry: xmake
@@ -21876,6 +21976,10 @@ packages:
     artifacts:
     - url: https://github.com/emscripten-core/emsdk.git
     - url: https://github.com/emscripten-core/emsdk/archive/refs/tags/7.0.0.tar.gz
+  - version: 7.0.5
+    artifacts:
+    - url: https://github.com/emscripten-core/emsdk.git
+    - url: https://github.com/emscripten-core/emsdk/archive/refs/tags/7.0.5.tar.gz
   recipe_path: packages/e/emscripten/xmake.lua
 - id: xmake:emscripten-glfw
   registry: xmake
@@ -22675,6 +22779,11 @@ packages:
     artifacts:
     - url: https://github.com/eudev-project/eudev.git
     - url: https://github.com/eudev-project/eudev/archive/refs/tags/v3.2.9.tar.gz
+  - version: v3.3.2
+    upstream_version: 3.3.2
+    artifacts:
+    - url: https://github.com/eudev-project/eudev.git
+    - url: https://github.com/eudev-project/eudev/archive/refs/tags/v3.3.2.tar.gz
   recipe_path: packages/e/eudev/xmake.lua
 - id: xmake:eui-neo
   registry: xmake
@@ -24636,7 +24745,7 @@ packages:
     default: 'false'
   - name: optimizations
     description: Optimization options enabled for each precision target.
-    default: 'table: 0x60568a754a60'
+    default: 'table: 0x5639c618d2e0'
   - name: precision
     description: Float number precision. (deprecated)
     values:
@@ -24646,7 +24755,7 @@ packages:
     - quad
   - name: precisions
     description: The floating point precision to enable. (float|double|quad|long)
-    default: 'table: 0x60568a786570'
+    default: 'table: 0x5639c618e8e0'
   - name: simd
     description: SIMD instruction sets used. (deprecated)
     values:
@@ -26105,6 +26214,10 @@ packages:
     artifacts:
     - url: https://github.com/facebook/folly.git
     - url: https://github.com/facebook/folly/releases/download/v2024.10.07.00/folly-v2024.10.07.00.zip
+  - version: 2025.07.28
+    artifacts:
+    - url: https://github.com/facebook/folly.git
+    - url: https://github.com/facebook/folly/releases/download/v2025.07.28.00/folly-v2025.07.28.00.zip
   recipe_path: packages/f/folly/xmake.lua
 - id: xmake:fontconfig
   registry: xmake
@@ -26183,6 +26296,33 @@ packages:
     - url: https://github.com/foxglove/foxglove-sdk/releases/download/sdk/v0.25.2/foxglove-v0.25.2-cpp-x86_64-apple-darwin.zip
     - url: https://github.com/foxglove/foxglove-sdk/releases/download/sdk/v0.25.2/foxglove-v0.25.2-cpp-x86_64-unknown-linux-gnu.zip
   recipe_path: packages/f/foxglove-sdk/xmake.lua
+- id: xmake:fp16
+  registry: xmake
+  name: fp16
+  summary: Header-only library for conversion to/from half-precision floating-point formats
+  licenses:
+  - MIT
+  homepage: https://github.com/Maratyszcza/FP16
+  repository_url: https://github.com/maratyszcza/fp16
+  package_type: library
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  versions:
+  - version: 2026.06.20
+    artifacts:
+    - url: https://github.com/Maratyszcza/FP16.git
+  recipe_path: packages/f/fp16/xmake.lua
 - id: xmake:fpm
   registry: xmake
   name: fpm
@@ -30621,7 +30761,7 @@ packages:
     default: 'true'
   - name: libraries
     description: 'Enable subset of the libraries (default: google_cloud_cpp_common)'
-    default: 'table: 0x605682d610c0'
+    default: 'table: 0x5639bd477c80'
   versions:
   - version: v2.33.0
     upstream_version: 2.33.0
@@ -31491,6 +31631,11 @@ packages:
     artifacts:
     - url: https://github.com/greg7mdp/gtl.git
     - url: https://github.com/greg7mdp/gtl/archive/refs/tags/v1.2.0.tar.gz
+  - version: v1.3.1
+    upstream_version: 1.3.1
+    artifacts:
+    - url: https://github.com/greg7mdp/gtl.git
+    - url: https://github.com/greg7mdp/gtl/archive/refs/tags/v1.3.1.tar.gz
   recipe_path: packages/g/gtl/xmake.lua
 - id: xmake:guetzli
   registry: xmake
@@ -33162,7 +33307,7 @@ packages:
   features:
   - name: utils
     description: Enabled Houdini utilities.
-    default: 'table: 0x60567a12d600'
+    default: 'table: 0x5639be4e5710'
   recipe_path: packages/h/houdini/xmake.lua
 - id: xmake:hpsocket
   registry: xmake
@@ -37574,6 +37719,11 @@ packages:
     artifacts:
     - url: https://github.com/Thalhammer/jwt-cpp.git
     - url: https://github.com/Thalhammer/jwt-cpp/archive/refs/tags/v0.7.2.tar.gz
+  - version: v0.7.3
+    upstream_version: 0.7.3
+    artifacts:
+    - url: https://github.com/Thalhammer/jwt-cpp.git
+    - url: https://github.com/Thalhammer/jwt-cpp/archive/refs/tags/v0.7.3.tar.gz
   recipe_path: packages/j/jwt-cpp/xmake.lua
 - id: xmake:jxrlib
   registry: xmake
@@ -37669,6 +37819,11 @@ packages:
     artifacts:
     - url: https://github.com/KaHIP/KaHIP.git
     - url: https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.25.tar.gz
+  - version: v3.33
+    upstream_version: '3.33'
+    artifacts:
+    - url: https://github.com/KaHIP/KaHIP.git
+    - url: https://github.com/KaHIP/KaHIP/archive/refs/tags/v3.33.tar.gz
   recipe_path: packages/k/kahip/xmake.lua
 - id: xmake:kangaru
   registry: xmake
@@ -39439,6 +39594,10 @@ packages:
     artifacts:
     - url: https://github.com/libarchive/libarchive/releases/download/v3.7.7/libarchive-3.7.7.tar.gz
     - url: https://libarchive.org/downloads/libarchive-3.7.7.tar.gz
+  - version: 3.8.11
+    artifacts:
+    - url: https://github.com/libarchive/libarchive/releases/download/v3.8.11/libarchive-3.8.11.tar.gz
+    - url: https://libarchive.org/downloads/libarchive-3.8.11.tar.gz
   - version: 3.8.4
     artifacts:
     - url: https://github.com/libarchive/libarchive/releases/download/v3.8.4/libarchive-3.8.4.tar.gz
@@ -40334,6 +40493,11 @@ packages:
     artifacts:
     - url: https://github.com/jbaldwin/libcoro.git
     - url: https://github.com/jbaldwin/libcoro/archive/refs/tags/v0.16.0.tar.gz
+  - version: v0.17.0
+    upstream_version: 0.17.0
+    artifacts:
+    - url: https://github.com/jbaldwin/libcoro.git
+    - url: https://github.com/jbaldwin/libcoro/archive/refs/tags/v0.17.0.tar.gz
   recipe_path: packages/l/libcoro/xmake.lua
 - id: xmake:libcpuid
   registry: xmake
@@ -55642,6 +55806,10 @@ packages:
     artifacts:
     - url: https://github.com/avaneev/lzav.git
     - url: https://github.com/avaneev/lzav/archive/refs/tags/5.9.tar.gz
+  - version: '7.2'
+    artifacts:
+    - url: https://github.com/avaneev/lzav.git
+    - url: https://github.com/avaneev/lzav/archive/refs/tags/7.2.tar.gz
   recipe_path: packages/l/lzav/xmake.lua
 - id: xmake:lzham_codec
   registry: xmake
@@ -56628,6 +56796,11 @@ packages:
     artifacts:
     - url: https://github.com/elalish/manifold.git
     - url: https://github.com/elalish/manifold/archive/refs/tags/v3.5.5.tar.gz
+  - version: v4.0.0
+    upstream_version: 4.0.0
+    artifacts:
+    - url: https://github.com/elalish/manifold.git
+    - url: https://github.com/elalish/manifold/archive/refs/tags/v4.0.0.tar.gz
   recipe_path: packages/m/manifold/xmake.lua
 - id: xmake:mapbox_earcut
   registry: xmake
@@ -56901,6 +57074,11 @@ packages:
     - url: https://github.com/mariadb-corporation/mariadb-connector-c/archive/refs/tags/v3.4.11.tar.gz
       checksums:
       - sha256:7cdb35c571dd0c187f806f569285829d31b4aba4feb93957a034b0b1e887e276
+  - version: 3.4.12
+    artifacts:
+    - url: https://github.com/mariadb-corporation/mariadb-connector-c/archive/refs/tags/v3.4.12.tar.gz
+      checksums:
+      - sha256:afcd5365edf3e50cf008bc83ad75e16f414229636560d963d5bbbe08a6bf5a65
   - version: 3.4.7
     artifacts:
     - url: https://github.com/mariadb-corporation/mariadb-connector-c/archive/refs/tags/v3.4.7.tar.gz
@@ -59047,6 +59225,11 @@ packages:
     artifacts:
     - url: https://github.com/microsoft/mimalloc.git
     - url: https://github.com/microsoft/mimalloc/archive/refs/tags/v3.6.1.zip
+  - version: v3.7.2
+    upstream_version: 3.7.2
+    artifacts:
+    - url: https://github.com/microsoft/mimalloc.git
+    - url: https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.2.zip
   recipe_path: packages/m/mimalloc/xmake.lua
 - id: xmake:mingw-w64
   registry: xmake
@@ -59196,10 +59379,10 @@ packages:
     default: 'true'
   - name: disabled_backends
     description: Disabled backends (none if empty)
-    default: 'table: 0x60569513edf0'
+    default: 'table: 0x5639c5ad6a90'
   - name: enabled_backends
     description: Enabled backends (all if empty)
-    default: 'table: 0x6056948deea0'
+    default: 'table: 0x5639c5af92a0'
   - name: encoding
     description: Enable encoding APIs
     default: 'true'
@@ -61402,6 +61585,9 @@ packages:
   - name: gcc
     description: Install gcc.
     default: 'false'
+  - name: iconv
+    description: Install iconv.
+    default: 'false'
   - name: make
     description: Install gnumake.
     default: 'false'
@@ -62269,6 +62455,11 @@ packages:
     artifacts:
     - url: https://github.com/martinus/nanobench.git
     - url: https://github.com/martinus/nanobench/archive/refs/tags/v4.6.0.tar.gz
+  - version: v4.7.0
+    upstream_version: 4.7.0
+    artifacts:
+    - url: https://github.com/martinus/nanobench.git
+    - url: https://github.com/martinus/nanobench/archive/refs/tags/v4.7.0.tar.gz
   recipe_path: packages/n/nanobench/xmake.lua
 - id: xmake:nanobind
   registry: xmake
@@ -68267,6 +68458,10 @@ packages:
     artifacts:
     - url: https://github.com/aous72/OpenJPH.git
     - url: https://github.com/aous72/OpenJPH/archive/refs/tags/0.32.0.tar.gz
+  - version: 0.33.0
+    artifacts:
+    - url: https://github.com/aous72/OpenJPH.git
+    - url: https://github.com/aous72/OpenJPH/archive/refs/tags/0.33.0.tar.gz
   recipe_path: packages/o/openjph/xmake.lua
 - id: xmake:openldap
   registry: xmake
@@ -69528,6 +69723,11 @@ packages:
     artifacts:
     - url: https://github.com/ValveSoftware/openvr.git
     - url: https://github.com/ValveSoftware/openvr/archive/refs/tags/v2.15.6.tar.gz
+  - version: v2.18.4
+    upstream_version: 2.18.4
+    artifacts:
+    - url: https://github.com/ValveSoftware/openvr.git
+    - url: https://github.com/ValveSoftware/openvr/archive/refs/tags/v2.18.4.tar.gz
   - version: v2.5.1
     upstream_version: 2.5.1
     artifacts:
@@ -70371,6 +70571,9 @@ packages:
   - name: modules
     description: Provide the C++20 named module (PACE >= 0.6.0).
     default: 'false'
+  - name: p2p
+    description: Enable standalone UDP ICE, TURN/UDP and direct TCP peers (PACE >= 1.3.0).
+    default: 'false'
   - name: profiling
     description: Enable intrusive per-thread stage timings.
     default: 'false'
@@ -70406,6 +70609,9 @@ packages:
     default: 'false'
   - name: uring
     description: Enable the Linux io_uring readiness backend (PACE >= 0.5.0).
+    default: 'false'
+  - name: webrtc
+    description: Enable experimental WebRTC DataChannels with P2P and DNS (PACE >= 1.3.0).
     default: 'false'
   - name: websocket
     description: Enable WebSocket.
@@ -70458,6 +70664,22 @@ packages:
     artifacts:
     - url: https://github.com/TabNahida/PACE.git
     - url: https://github.com/TabNahida/PACE/archive/refs/tags/v1.2.0.tar.gz
+  - version: 1.2.1
+    artifacts:
+    - url: https://github.com/TabNahida/PACE.git
+    - url: https://github.com/TabNahida/PACE/archive/refs/tags/v1.2.1.tar.gz
+  - version: 1.2.2
+    artifacts:
+    - url: https://github.com/TabNahida/PACE.git
+    - url: https://github.com/TabNahida/PACE/archive/refs/tags/v1.2.2.tar.gz
+  - version: 1.2.3
+    artifacts:
+    - url: https://github.com/TabNahida/PACE.git
+    - url: https://github.com/TabNahida/PACE/archive/refs/tags/v1.2.3.tar.gz
+  - version: 1.3.0
+    artifacts:
+    - url: https://github.com/TabNahida/PACE.git
+    - url: https://github.com/TabNahida/PACE/archive/refs/tags/v1.3.0.tar.gz
   recipe_path: packages/p/pace/xmake.lua
 - id: xmake:pagmo
   registry: xmake
@@ -71380,6 +71602,14 @@ packages:
     artifacts:
     - url: https://github.com/PCRE2Project/pcre2.git
     - url: https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.47/pcre2-10.47.tar.gz
+  - version: '10.49'
+    artifacts:
+    - url: https://github.com/PCRE2Project/pcre2.git
+    - url: https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.gz
+  - version: '10.50'
+    artifacts:
+    - url: https://github.com/PCRE2Project/pcre2.git
+    - url: https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.gz
   recipe_path: packages/p/pcre2/xmake.lua
 - id: xmake:pdcurses
   registry: xmake
@@ -74052,6 +74282,21 @@ packages:
     - url: https://github.com/axisvela/praxo-core/archive/refs/tags/c/v0.18.0.tar.gz
       checksums:
       - sha256:64046f2251d5a9e0c44276307ef16ff5036538cf45b88fd5337b71ef8ae798cd
+  - version: 0.20.0
+    artifacts:
+    - url: https://github.com/axisvela/praxo-core/archive/refs/tags/c/v0.20.0.tar.gz
+      checksums:
+      - sha256:c13d99c8d7c7cdcf6bbd53d119875dea5377de50c4108890bf490d8c1b7410dc
+  - version: 0.20.1
+    artifacts:
+    - url: https://github.com/axisvela/praxo-core/archive/refs/tags/c/v0.20.1.tar.gz
+      checksums:
+      - sha256:27cbfcdd160f0ec4f0826195a8ea08839a7ab0ea92f540579b103d70bbfe817a
+  - version: 0.21.0
+    artifacts:
+    - url: https://github.com/axisvela/praxo-core/archive/refs/tags/c/v0.21.0.tar.gz
+      checksums:
+      - sha256:a8215004552a16494d359b8c88fbc2458d31beecb4afaac0ea7dbe24471f0446
   recipe_path: packages/p/praxo-core/xmake.lua
 - id: xmake:praxo-core-cpp
   registry: xmake
@@ -74096,6 +74341,16 @@ packages:
     - url: https://github.com/axisvela/praxo-core/archive/refs/tags/cpp/v0.14.0.tar.gz
       checksums:
       - sha256:f12073a42501da72926bd5859f98e857a317f5a0b94e95865fb6a64263841fcc
+  - version: 0.16.0
+    artifacts:
+    - url: https://github.com/axisvela/praxo-core/archive/refs/tags/cpp/v0.16.0.tar.gz
+      checksums:
+      - sha256:a1163df3cfa4c9ef08a2fc2e85d7252bf2846212a4774db2d3e45d3be61ede3d
+  - version: 0.17.0
+    artifacts:
+    - url: https://github.com/axisvela/praxo-core/archive/refs/tags/cpp/v0.17.0.tar.gz
+      checksums:
+      - sha256:069538124ff30420b39258e57af8fd22055f6a55322ebe977977c76a04c65072
   - version: 0.9.0
     artifacts:
     - url: https://github.com/axisvela/praxo-core/archive/refs/tags/cpp/v0.9.0.tar.gz
@@ -77959,7 +78214,6 @@ packages:
   - wasm
   - windows
   dependencies:
-  - abseil <=20260107.0
   - cmake
   versions:
   - version: 2020.11.01
@@ -78014,6 +78268,10 @@ packages:
     artifacts:
     - url: https://github.com/google/re2.git
     - url: https://github.com/google/re2/archive/refs/tags/2025-11-05.tar.gz
+  - version: 2026.12.08
+    artifacts:
+    - url: https://github.com/google/re2.git
+    - url: https://github.com/google/re2/archive/refs/tags/2026-12-08.tar.gz
   recipe_path: packages/r/re2/xmake.lua
 - id: xmake:re2c
   registry: xmake
@@ -83835,6 +84093,36 @@ packages:
       checksums:
       - sha256:ad3a6ee2020150e33e72911ce46bbfe26f9c84ec08ff8d7f22680ce4970f7fd3
   recipe_path: packages/s/soloud/xmake.lua
+- id: xmake:sonic
+  registry: xmake
+  name: sonic
+  summary: Simple library to speed up or slow down speech
+  licenses:
+  - Apache-2.0
+  homepage: https://github.com/waywardgeek/sonic
+  repository_url: https://github.com/waywardgeek/sonic
+  platforms:
+  - android
+  - bsd
+  - cross
+  - default
+  - harmony
+  - iphoneos
+  - linux
+  - macosx
+  - mingw
+  - msys
+  - wasm
+  - windows
+  features:
+  - name: spectrogram
+    description: Enable spectrogram support (requires fftw)
+    default: 'false'
+  versions:
+  - version: 2026.03.14
+    artifacts:
+    - url: https://github.com/waywardgeek/sonic.git
+  recipe_path: packages/s/sonic/xmake.lua
 - id: xmake:sonic-cpp
   registry: xmake
   name: sonic-cpp
@@ -86860,6 +87148,11 @@ packages:
     artifacts:
     - url: https://github.com/rollbear/strong_type.git
     - url: https://github.com/rollbear/strong_type/archive/refs/tags/v16.tar.gz
+  - version: v17
+    upstream_version: '17'
+    artifacts:
+    - url: https://github.com/rollbear/strong_type.git
+    - url: https://github.com/rollbear/strong_type/archive/refs/tags/v17.tar.gz
   recipe_path: packages/s/strong_type/xmake.lua
 - id: xmake:strtk
   registry: xmake
@@ -88672,6 +88965,10 @@ packages:
     artifacts:
     - url: https://github.com/tesseract-ocr/tesseract.git
     - url: https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.5.tar.gz
+  - version: 5.5.6
+    artifacts:
+    - url: https://github.com/tesseract-ocr/tesseract.git
+    - url: https://github.com/tesseract-ocr/tesseract/archive/refs/tags/5.5.6.tar.gz
   recipe_path: packages/t/tesseract/xmake.lua
 - id: xmake:tetgen
   registry: xmake
@@ -88932,7 +89229,7 @@ packages:
     default: 'false'
   - name: engines
     description: Enable Rasterizer Engine in thorvg
-    default: 'table: 0x605698c38e60'
+    default: 'table: 0x5639dcca5440'
   - name: extra
     description: Enable support for exceptionally advanced features
   - name: loaders
@@ -90587,6 +90884,11 @@ packages:
     artifacts:
     - url: https://github.com/marzer/tomlplusplus.git
     - url: https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.4.0.tar.gz
+  - version: v3.5.1
+    upstream_version: 3.5.1
+    artifacts:
+    - url: https://github.com/marzer/tomlplusplus.git
+    - url: https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.1.tar.gz
   recipe_path: packages/t/toml++/xmake.lua
 - id: xmake:toml11
   registry: xmake
@@ -91034,6 +91336,11 @@ packages:
     artifacts:
     - url: https://github.com/wolfpld/tracy.git
     - url: https://github.com/wolfpld/tracy/archive/refs/tags/v0.14.1.tar.gz
+  - version: v0.15.0
+    upstream_version: 0.15.0
+    artifacts:
+    - url: https://github.com/wolfpld/tracy.git
+    - url: https://github.com/wolfpld/tracy/archive/refs/tags/v0.15.0.tar.gz
   - version: v0.8.2
     upstream_version: 0.8.2
     artifacts:
@@ -91417,6 +91724,11 @@ packages:
     artifacts:
     - url: https://github.com/rollbear/trompeloeil.git
     - url: https://github.com/rollbear/trompeloeil/archive/refs/tags/v49.tar.gz
+  - version: v50
+    upstream_version: '50'
+    artifacts:
+    - url: https://github.com/rollbear/trompeloeil.git
+    - url: https://github.com/rollbear/trompeloeil/archive/refs/tags/v50.tar.gz
   recipe_path: packages/t/trompeloeil/xmake.lua
 - id: xmake:tuplet
   registry: xmake
@@ -92015,7 +92327,7 @@ packages:
   features:
   - name: archs
     description: Enabled unicorn architectures
-    default: 'table: 0x60569efc2520'
+    default: 'table: 0x5639cc4ee0b0'
   - name: logging
     description: Enable logging
     default: 'false'
@@ -92740,6 +93052,11 @@ packages:
     artifacts:
     - url: https://github.com/PixarAnimationStudios/USD.git
     - url: https://github.com/PixarAnimationStudios/USD/archive/refs/tags/v26.08.tar.gz
+  - version: v26.11.1
+    upstream_version: 26.11.1
+    artifacts:
+    - url: https://github.com/PixarAnimationStudios/USD.git
+    - url: https://github.com/PixarAnimationStudios/USD/archive/refs/tags/v26.11.1.tar.gz
   recipe_path: packages/u/usd/xmake.lua
 - id: xmake:usockets
   registry: xmake
@@ -95706,7 +96023,7 @@ packages:
   - windows
   dependencies:
   - cmake
-  - vulkansdk
+  - vulkan-headers
   features:
   - name: instrumentation_level
     description: 'Set the instrumentation level for VSG: 0 = off, 1 = coarse, 2 = medium, 3 = fine-grained.'
@@ -95735,6 +96052,11 @@ packages:
     artifacts:
     - url: https://github.com/vsg-dev/VulkanSceneGraph.git
     - url: https://github.com/vsg-dev/VulkanSceneGraph/archive/refs/tags/v1.1.10.tar.gz
+  - version: v1.1.18
+    upstream_version: 1.1.18
+    artifacts:
+    - url: https://github.com/vsg-dev/VulkanSceneGraph.git
+    - url: https://github.com/vsg-dev/VulkanSceneGraph/archive/refs/tags/v1.1.18.tar.gz
   recipe_path: packages/v/vulkanscenegraph/xmake.lua
 - id: xmake:vulkansdk
   registry: xmake
@@ -95760,7 +96082,7 @@ packages:
     default: 'true'
   - name: utils
     description: Enabled vulkan utilities.
-    default: 'table: 0x605681d3f1a0'
+    default: 'table: 0x5639c310b520'
   recipe_path: packages/v/vulkansdk/xmake.lua
 - id: xmake:vvenc
   registry: xmake
@@ -96952,6 +97274,11 @@ packages:
     artifacts:
     - url: https://github.com/lexxmark/winflexbison.git
     - url: https://github.com/lexxmark/winflexbison/archive/refs/tags/v2.5.25.tar.gz
+  - version: v2.5.26
+    upstream_version: 2.5.26
+    artifacts:
+    - url: https://github.com/lexxmark/winflexbison.git
+    - url: https://github.com/lexxmark/winflexbison/archive/refs/tags/v2.5.26.tar.gz
   recipe_path: packages/w/winflexbison/xmake.lua
 - id: xmake:wingetopt
   registry: xmake
@@ -99062,6 +99389,10 @@ packages:
     artifacts:
     - url: https://github.com/jupyter-xeus/xproperty.git
     - url: https://github.com/jupyter-xeus/xproperty/archive/refs/tags/0.13.0.tar.gz
+  - version: 0.13.1
+    artifacts:
+    - url: https://github.com/jupyter-xeus/xproperty.git
+    - url: https://github.com/jupyter-xeus/xproperty/archive/refs/tags/0.13.1.tar.gz
   recipe_path: packages/x/xproperty/xmake.lua
 - id: xmake:xquic
   registry: xmake
@@ -100506,7 +100837,7 @@ packages:
   features:
   - name: symbologies
     description: Select symbologies to compile
-    default: 'table: 0x605680788660'
+    default: 'table: 0x5639bc374220'
   versions:
   - version: 0.23.93
     artifacts:

@@ -2042,6 +2042,24 @@ matches:
     weight: -0.3
   - signal: same homepage
     weight: 0.3
+- left: bazel:bazel_protos
+  right: spack:bazel
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+- left: bazel:bazel_protos
+  right: xmake:bazel
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
 - left: bazel:bc
   right: spack:bc
   confidence: 1.0
@@ -2064,12 +2082,29 @@ matches:
     weight: 1.0
   - signal: same normalized spelling
     weight: 0.75
+- left: bazel:binutils
+  right: spack:libiberty
+  confidence: 1.0
+  decision: conflict
+  evidence:
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:bitserializer
   right: conan:bitserializer
   confidence: 1.0
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -5957,14 +5992,10 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source checksum
-    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared distributed version
-    weight: 0.12
 - left: bazel:bullet
   right: conan:bullet3
   confidence: 1.0
@@ -6102,6 +6133,8 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source checksum
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -8009,7 +8042,7 @@ matches:
 - left: bazel:crowcpp
   right: meson:crow
   confidence: 1.0
-  decision: conflict
+  decision: merge
   evidence:
   - signal: same upstream repository
     weight: 1.0
@@ -8020,7 +8053,7 @@ matches:
 - left: bazel:crowcpp
   right: spack:crow
   confidence: 1.0
-  decision: conflict
+  decision: merge
   evidence:
   - signal: same upstream repository
     weight: 1.0
@@ -8031,7 +8064,7 @@ matches:
 - left: bazel:crowcpp
   right: vcpkg:crow
   confidence: 1.0
-  decision: conflict
+  decision: merge
   evidence:
   - signal: same upstream repository
     weight: 1.0
@@ -8042,7 +8075,7 @@ matches:
 - left: bazel:crowcpp
   right: xmake:crow
   confidence: 1.0
-  decision: conflict
+  decision: merge
   evidence:
   - signal: same upstream repository
     weight: 1.0
@@ -8224,6 +8257,30 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+- left: bazel:cwt-cucumber
+  right: conan:cwt-cucumber
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+- left: bazel:cwt-cucumber
+  right: xmake:cwt-cucumber
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:cxxopts
   right: conan:cxxopts
   confidence: 1.0
@@ -8423,17 +8480,6 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared distributed version
-    weight: 0.12
-- left: bazel:dbus
-  right: spack:dbus
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same distributed source checksum
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
   - signal: shared distributed version
     weight: 0.12
 - left: bazel:diffutils
@@ -8737,6 +8783,58 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+- left: bazel:duckdb
+  right: conan:duckdb
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:duckdb
+  right: spack:duckdb
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:duckdb
+  right: vcpkg:duckdb
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+- left: bazel:duckdb
+  right: xmake:duckdb
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
 - left: bazel:dylib
   right: conan:dylib
   confidence: 1.0
@@ -8787,6 +8885,8 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:earcut
   right: conan:earcut
   confidence: 1.0
@@ -9421,16 +9521,10 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source URL
-    weight: 1.0
-  - signal: same distributed source checksum
-    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared distributed version
-    weight: 0.12
 - left: bazel:fastgltf
   right: vcpkg:fastgltf
   confidence: 1.0
@@ -10135,6 +10229,17 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+- left: bazel:fp16
+  right: xmake:fp16
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
 - left: bazel:freetype
   right: spack:freetype
   confidence: 1.0
@@ -10177,6 +10282,10 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared distributed version
@@ -10188,10 +10297,14 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:fribidi
   right: vcpkg:fribidi
   confidence: 1.0
@@ -11319,6 +11432,17 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
+- left: bazel:graphene
+  right: spack:graphene
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:graphite2
   right: meson:graphite2
   confidence: 1.0
@@ -11886,8 +12010,14 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:highs
   right: spack:py-highspy
   confidence: 1.0
@@ -12706,12 +12836,56 @@ matches:
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
+- left: bazel:imguizmo
+  right: conan:imguizmo
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+- left: bazel:imguizmo
+  right: meson:imguizmo
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+- left: bazel:imguizmo
+  right: vcpkg:imguizmo
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+- left: bazel:imguizmo
+  right: xmake:imguizmo
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
 - left: bazel:implot
   right: conan:implot
   confidence: 1.0
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source checksum
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -12810,17 +12984,6 @@ matches:
     weight: -0.3
   - signal: shared distributed version
     weight: 0.12
-- left: bazel:iperf
-  right: spack:iperf3
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same distributed source checksum
-    weight: 1.0
-  - signal: substantially different names
-    weight: -0.3
-  - signal: same homepage
-    weight: 0.3
 - left: bazel:iverilog
   right: spack:icarus
   confidence: 1.0
@@ -13845,6 +14008,10 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
@@ -13903,6 +14070,30 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+- left: bazel:libdrm
+  right: meson:libdrm
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:libdrm
+  right: spack:libdrm
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:libdwarf
   right: conan:libdwarf
   confidence: 1.0
@@ -14897,8 +15088,6 @@ matches:
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
-  - signal: shared distributed version
-    weight: 0.12
 - left: bazel:libpcap
   right: vcpkg:libpcap
   confidence: 1.0
@@ -15467,10 +15656,14 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:liburing
   right: vcpkg:liburing
   confidence: 1.0
@@ -15545,10 +15738,14 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:libusb
   right: vcpkg:libusb
   confidence: 1.0
@@ -15660,6 +15857,52 @@ matches:
     weight: 0.12
 - left: bazel:libuv
   right: xmake:libuv
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+- left: bazel:libva
+  right: conan:libva
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+- left: bazel:libva
+  right: spack:libva
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:libva
+  right: vcpkg:libva
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:libva
+  right: xmake:libva
   confidence: 1.0
   decision: merge
   evidence:
@@ -15971,6 +16214,32 @@ matches:
     weight: 0.95
   - signal: shared distributed version
     weight: 0.12
+- left: bazel:libxslt
+  right: meson:libxslt
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:libxslt
+  right: spack:libxslt
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:libyaml
   right: conan:libyaml
   confidence: 1.0
@@ -16268,6 +16537,8 @@ matches:
     weight: -0.3
   - signal: shared package-family homepage
     weight: 0.0
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:llvm-project
   right: xmake:libomp
   confidence: 1.0
@@ -16290,19 +16561,6 @@ matches:
     weight: -0.3
   - signal: shared package-family homepage
     weight: 0.0
-- left: bazel:lmdb
-  right: spack:lmdb
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source checksum
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared distributed version
-    weight: 0.12
 - left: bazel:lmdb
   right: vcpkg:lmdb
   confidence: 1.0
@@ -16418,6 +16676,19 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:lua
+  right: vcpkg:lua
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
   - signal: shared distributed version
     weight: 0.12
 - left: bazel:lua
@@ -17527,16 +17798,10 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source URL
-    weight: 1.0
-  - signal: same distributed source checksum
-    weight: 1.0
   - signal: substantially different names
     weight: -0.3
   - signal: shared package-family homepage
     weight: 0.0
-  - signal: shared distributed version
-    weight: 0.12
 - left: bazel:msgpack-c
   right: meson:msgpackc-cxx
   confidence: 1.0
@@ -17666,6 +17931,49 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:muparser
+  right: conan:muparser
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:muparser
+  right: spack:muparser
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:muparser
+  right: vcpkg:muparser
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
   - signal: shared distributed version
     weight: 0.12
 - left: bazel:mvfst
@@ -18975,10 +19283,16 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:openexr
   right: spack:openexr
   confidence: 1.0
@@ -19576,6 +19890,17 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+- left: bazel:optix_dev
+  right: spack:optix-dev
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same normalized spelling
+    weight: 0.75
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:opus
   right: conan:opus
   confidence: 1.0
@@ -19737,10 +20062,23 @@ matches:
   confidence: 1.0
   decision: merge
   evidence:
+  - signal: same upstream repository
+    weight: 1.0
   - signal: same distributed source checksum
     weight: 1.0
   - signal: same normalized spelling
     weight: 0.75
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:paho.mqtt.c
+  right: vcpkg:paho-mqtt
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
   - signal: shared distributed version
     weight: 0.12
 - left: bazel:paho.mqtt.cpp
@@ -20116,6 +20454,8 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:pkgconf
   right: xmake:pkgconf
   confidence: 1.0
@@ -21719,6 +22059,21 @@ matches:
   - signal: shared distributed version
     weight: 0.12
 - left: bazel:robin-map
+  right: spack:robin-map
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:robin-map
   right: vcpkg:robin-map
   confidence: 1.0
   decision: merge
@@ -22445,6 +22800,41 @@ matches:
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
+- left: bazel:shaderc
+  right: conan:shaderc
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+- left: bazel:shaderc
+  right: vcpkg:shaderc
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:shaderc
+  right: xmake:shaderc
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
 - left: bazel:sheenbidi
   right: spack:sheenbidi
   confidence: 1.0
@@ -23200,6 +23590,8 @@ matches:
   confidence: 1.0
   decision: merge
   evidence:
+  - signal: same upstream repository
+    weight: 1.0
   - signal: same distributed source checksum
     weight: 1.0
   - signal: substantially different names
@@ -24078,8 +24470,6 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
-  - signal: same homepage
-    weight: 0.3
 - left: bazel:thorvg
   right: vcpkg:thorvg
   confidence: 1.0
@@ -25298,6 +25688,17 @@ matches:
   - signal: same normalized spelling
     weight: 0.75
 - left: bazel:vulkan_headers
+  right: spack:vulkan-headers
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same normalized spelling
+    weight: 0.75
+  - signal: shared package-family homepage
+    weight: 0.0
+- left: bazel:vulkan_headers
   right: vcpkg:vulkan-headers
   confidence: 1.0
   decision: merge
@@ -26376,6 +26777,17 @@ matches:
   - signal: shared distributed version
     weight: 0.12
 - left: bazel:zlib
+  right: meson:zlib
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:zlib
   right: spack:minizip
   confidence: 1.0
   decision: conflict
@@ -27003,6 +27415,25 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1024
+- left: conan:aeron
+  right: vcpkg:aeron
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.12
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:aggeom-agg
   right: xmake:agg
   confidence: 1.0
@@ -27461,8 +27892,6 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source URL
-    weight: 1.0
   - signal: same normalized spelling
     weight: 0.75
   - signal: same homepage
@@ -27825,6 +28254,21 @@ matches:
     weight: 0.12
   - signal: shared distributed version
     weight: 0.12
+- left: conan:artery-font-format
+  right: vcpkg:chlumsky-artery-font-format
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.1076
 - left: conan:asio
   right: cppget:libasio
   confidence: 1.0
@@ -29479,12 +29923,16 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
     weight: 0.3
   - signal: shared license
     weight: 0.05
+  - signal: similar description
+    weight: 0.12
   - signal: shared distributed version
     weight: 0.12
 - left: conan:bitsery
@@ -30428,6 +30876,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
@@ -30436,6 +30886,8 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1093
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:c-ares
   right: vcpkg:c-ares
   confidence: 1.0
@@ -30516,12 +30968,16 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared license
     weight: 0.05
   - signal: conflicting descriptions
     weight: -0.07
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:c-blosc2
   right: vcpkg:blosc2
   confidence: 1.0
@@ -30597,8 +31053,6 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:caf
   right: xmake:actor-framework
   confidence: 1.0
@@ -30606,15 +31060,11 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source URL
-    weight: 1.0
   - signal: substantially different names
     weight: -0.3
   - signal: shared license
     weight: 0.05
   - signal: similar description
-    weight: 0.12
-  - signal: shared distributed version
     weight: 0.12
 - left: conan:cairo
   right: meson:cairo
@@ -31279,6 +31729,10 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared distributed version
@@ -31708,6 +32162,8 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: similar description
+    weight: 0.12
+  - signal: shared distributed version
     weight: 0.12
 - left: conan:cjson
   right: vcpkg:cjson
@@ -33088,6 +33544,19 @@ matches:
     weight: -0.15
   - signal: shared distributed version
     weight: 0.12
+- left: conan:cpp-yyjson
+  right: vcpkg:cpp-yyjson
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
 - left: conan:cppcheck
   right: spack:cppcheck
   confidence: 1.0
@@ -33874,15 +34343,6 @@ matches:
   - signal: shared distributed version
     weight: 0.12
 - left: conan:crossguid
-  right: vcpkg:crossguid
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-- left: conan:crossguid
   right: xmake:crossguid
   confidence: 1.0
   decision: merge
@@ -33900,7 +34360,7 @@ matches:
 - left: conan:crowcpp-crow
   right: meson:crow
   confidence: 1.0
-  decision: conflict
+  decision: merge
   evidence:
   - signal: same upstream repository
     weight: 1.0
@@ -33909,7 +34369,7 @@ matches:
 - left: conan:crowcpp-crow
   right: spack:crow
   confidence: 1.0
-  decision: conflict
+  decision: merge
   evidence:
   - signal: same upstream repository
     weight: 1.0
@@ -33922,7 +34382,7 @@ matches:
 - left: conan:crowcpp-crow
   right: vcpkg:crow
   confidence: 1.0
-  decision: conflict
+  decision: merge
   evidence:
   - signal: same upstream repository
     weight: 1.0
@@ -33935,7 +34395,7 @@ matches:
 - left: conan:crowcpp-crow
   right: xmake:crow
   confidence: 1.0
-  decision: conflict
+  decision: merge
   evidence:
   - signal: same upstream repository
     weight: 1.0
@@ -35230,36 +35690,6 @@ matches:
     weight: -0.15
   - signal: shared distributed version
     weight: 0.12
-- left: conan:dispenso
-  right: vcpkg:dispenso
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: shared license
-    weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
-- left: conan:dispenso
-  right: xmake:dispenso
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: shared license
-    weight: 0.05
 - left: conan:dlib
   right: spack:dlib
   confidence: 1.0
@@ -35967,12 +36397,16 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared license
     weight: 0.05
   - signal: similar description
     weight: 0.1008
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:duckdb
   right: vcpkg:duckdb
   confidence: 1.0
@@ -37676,6 +38110,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same normalized spelling
     weight: 0.75
   - signal: same homepage
@@ -37684,6 +38120,8 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.11
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:fast_float
   right: vcpkg:fast-float
   confidence: 1.0
@@ -37764,8 +38202,6 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: similar description
-    weight: 0.12
-  - signal: shared distributed version
     weight: 0.12
 - left: conan:fastgltf
   right: xmake:fastgltf
@@ -38745,6 +39181,23 @@ matches:
     weight: 0.3
   - signal: similar description
     weight: 0.0981
+- left: conan:fp16
+  right: xmake:fp16
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.0964
+  - signal: conflicting package types
+    weight: -0.15
 - left: conan:fpzip
   right: spack:fpzip
   confidence: 1.0
@@ -39435,7 +39888,7 @@ matches:
   - signal: conflicting licenses
     weight: -0.12
   - signal: similar description
-    weight: 0.1105
+    weight: 0.0957
   - signal: shared distributed version
     weight: 0.12
 - left: conan:gcem
@@ -39556,6 +40009,21 @@ matches:
     weight: 0.0988
 - left: conan:gemmlowp
   right: vcpkg:gemmlowp
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.12
+- left: conan:gemmlowp
+  right: xmake:gemmlowp
   confidence: 1.0
   decision: merge
   evidence:
@@ -39744,6 +40212,8 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -40546,6 +41016,8 @@ matches:
     weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:glm
   right: vcpkg:glm
   confidence: 1.0
@@ -40768,8 +41240,6 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.09
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:godot-cpp
   right: xmake:godotcpp
   confidence: 1.0
@@ -42007,6 +42477,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
@@ -42118,16 +42590,12 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source checksum
-    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
   - signal: conflicting licenses
     weight: -0.12
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:hunspell
   right: vcpkg:hunspell
   confidence: 1.0
@@ -42192,8 +42660,6 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -43351,6 +43817,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
 - left: conan:inih
@@ -43504,6 +43972,23 @@ matches:
     weight: 0.3
   - signal: conflicting descriptions
     weight: -0.07
+- left: conan:intel-neon2sse
+  right: xmake:neon2sse
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: conflicting descriptions
+    weight: -0.07
+  - signal: conflicting package types
+    weight: -0.15
 - left: conan:intrusive_shared_ptr
   right: vcpkg:intrusive-shared-ptr
   confidence: 1.0
@@ -45110,12 +45595,16 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: conflicting licenses
     weight: -0.12
   - signal: similar description
     weight: 0.0892
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:laszip
   right: vcpkg:laszip
   confidence: 1.0
@@ -45974,6 +46463,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
@@ -46160,8 +46651,8 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: similar description
     weight: 0.12
   - signal: shared distributed version
@@ -46407,6 +46898,8 @@ matches:
     weight: 0.95
   - signal: shared license
     weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:libde265
   right: vcpkg:libde265
   confidence: 1.0
@@ -47475,6 +47968,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
@@ -47483,6 +47978,8 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.1023
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:libharu
   right: vcpkg:libharu
   confidence: 1.0
@@ -47803,8 +48300,6 @@ matches:
     weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:libjpeg-turbo
   right: hunter:libjpeg-turbo
   confidence: 1.0
@@ -48103,15 +48598,11 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source checksum
-    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared license
     weight: 0.05
   - signal: similar description
-    weight: 0.12
-  - signal: shared distributed version
     weight: 0.12
 - left: conan:libmaxminddb
   right: vcpkg:libmaxminddb
@@ -48238,6 +48729,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
@@ -48246,6 +48739,8 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.0878
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:libmodbus
   right: vcpkg:libmodbus
   confidence: 1.0
@@ -48653,8 +49148,6 @@ matches:
     weight: 0.95
   - signal: shared license
     weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:libpcap
   right: vcpkg:libpcap
   confidence: 1.0
@@ -48733,8 +49226,8 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: similar description
     weight: 0.1075
   - signal: shared distributed version
@@ -49671,21 +50164,6 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
-- left: conan:libssh
-  right: spack:libssh
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same distributed source checksum
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: conflicting descriptions
-    weight: -0.07
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:libssh2
   right: meson:libssh2
   confidence: 1.0
@@ -49737,6 +50215,8 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source checksum
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -51428,6 +51908,17 @@ matches:
     weight: -0.07
   - signal: conflicting package types
     weight: -0.15
+- left: conan:lmdb
+  right: spack:lmdb
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
 - left: conan:lodepng
   right: cppget:liblodepng
   confidence: 1.0
@@ -51537,6 +52028,19 @@ matches:
   - signal: shared distributed version
     weight: 0.12
 - left: conan:log4cxx
+  right: spack:log4cxx
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
+- left: conan:log4cxx
   right: vcpkg:log4cxx
   confidence: 1.0
   decision: merge
@@ -51566,6 +52070,19 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
+- left: conan:loguru
+  right: cppget:libloguru
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
 - left: conan:loguru
   right: meson:emilk-loguru
   confidence: 1.0
@@ -51649,6 +52166,23 @@ matches:
   - signal: shared distributed version
     weight: 0.12
 - left: conan:lua
+  right: vcpkg:lua
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.1047
+  - signal: shared distributed version
+    weight: 0.12
+- left: conan:lua
   right: xmake:lua
   confidence: 1.0
   decision: merge
@@ -51698,6 +52232,36 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1112
+- left: conan:luau
+  right: vcpkg:luau
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.12
+  - signal: shared distributed version
+    weight: 0.12
+- left: conan:luau
+  right: xmake:luau
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.1193
 - left: conan:lunasvg
   right: vcpkg:lunasvg
   confidence: 1.0
@@ -51732,6 +52296,28 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.0976
+- left: conan:lvgl
+  right: meson:lvgl
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+- left: conan:lvgl
+  right: xmake:lvgl
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
 - left: conan:lyra
   right: vcpkg:bfgroup-lyra
   confidence: 1.0
@@ -51824,8 +52410,6 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -52689,6 +53273,23 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.12
+- left: conan:mawk
+  right: spack:mawk
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: similar description
+    weight: 0.12
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:mbedtls
   right: spack:mbedtls
   confidence: 1.0
@@ -53220,6 +53821,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared distributed version
@@ -53356,8 +53959,6 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.096
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:miniaudio
   right: meson:miniaudio
   confidence: 1.0
@@ -53365,18 +53966,16 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source checksum
-    weight: 1.0
   - signal: same exact name
     weight: 0.95
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:miniaudio
   right: vcpkg:miniaudio
   confidence: 1.0
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -53392,8 +53991,6 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -54423,6 +55020,17 @@ matches:
   - signal: conflicting package types
     weight: -0.15
 - left: conan:msdf-atlas-gen
+  right: vcpkg:msdf-atlas-gen
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+- left: conan:msdf-atlas-gen
   right: xmake:msdf-atlas-gen
   confidence: 1.0
   decision: merge
@@ -54651,8 +55259,6 @@ matches:
     weight: 1.0
   - signal: substantially different names
     weight: -0.3
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:msgpack-cxx
   right: spack:msgpack-c
   confidence: 1.0
@@ -54696,8 +55302,6 @@ matches:
     weight: 0.05
   - signal: conflicting descriptions
     weight: -0.07
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:msgpack-cxx
   right: xmake:msgpack-c
   confidence: 1.0
@@ -54709,8 +55313,6 @@ matches:
     weight: -0.3
   - signal: shared license
     weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:msgpack-cxx
   right: xmake:msgpack-cxx
   confidence: 1.0
@@ -55014,8 +55616,6 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -55474,6 +56074,8 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:nettle
   right: spack:nettle
   confidence: 1.0
@@ -55991,6 +56593,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared license
@@ -56016,8 +56620,6 @@ matches:
     weight: 0.0936
   - signal: conflicting package types
     weight: -0.15
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:nuraft
   right: vcpkg:nuraft
   confidence: 1.0
@@ -57599,6 +58201,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
@@ -57606,6 +58210,8 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: similar description
+    weight: 0.12
+  - signal: shared distributed version
     weight: 0.12
 - left: conan:openmesh
   right: xmake:openmesh
@@ -58022,21 +58628,6 @@ matches:
     weight: 0.05
   - signal: conflicting descriptions
     weight: -0.07
-- left: conan:openxlsx
-  right: vcpkg:openxlsx
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.0838
 - left: conan:openxlsx
   right: xmake:openxlsx
   confidence: 1.0
@@ -58490,8 +59081,6 @@ matches:
     weight: 1.0
   - signal: substantially different names
     weight: -0.3
-  - signal: same homepage
-    weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
   - signal: shared distributed version
@@ -58517,8 +59106,6 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
     weight: 1.0
   - signal: substantially different names
     weight: -0.3
@@ -61372,8 +61959,6 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source URL
-    weight: 1.0
   - signal: substantially different names
     weight: -0.3
   - signal: same homepage
@@ -61397,19 +61982,6 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
-- left: conan:ragel
-  right: vcpkg:ragel
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same distributed source URL
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
   - signal: shared distributed version
     weight: 0.12
 - left: conan:ragel
@@ -61614,6 +62186,19 @@ matches:
   - signal: conflicting package types
     weight: -0.15
 - left: conan:rapidfuzz
+  right: spack:rapidfuzz-cpp
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+- left: conan:rapidfuzz
   right: xmake:rapidfuzz
   confidence: 1.0
   decision: merge
@@ -61641,8 +62226,8 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: similar description
     weight: 0.1172
   - signal: shared distributed version
@@ -61826,6 +62411,8 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1188
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:raygui
   right: xmake:raygui
   confidence: 1.0
@@ -62308,6 +62895,8 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:replxx
   right: cppget:libreplxx
   confidence: 1.0
@@ -62468,7 +63057,7 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: similar description
-    weight: 0.0793
+    weight: 0.0803
   - signal: shared distributed version
     weight: 0.12
 - left: conan:restinio
@@ -63332,12 +63921,16 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: substantially different names
     weight: -0.3
   - signal: shared license
     weight: 0.05
   - signal: similar description
     weight: 0.1032
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:sdl
   right: vcpkg:sdl2
   confidence: 1.0
@@ -63592,10 +64185,14 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: substantially different names
     weight: -0.3
   - signal: shared license
     weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:sdl_ttf
   right: vcpkg:sdl2-ttf
   confidence: 1.0
@@ -64180,8 +64777,6 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -65322,6 +65917,19 @@ matches:
     weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
+- left: conan:spy
+  right: vcpkg:jfalcou-spy
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
 - left: conan:sqlcipher
   right: spack:sqlcipher
   confidence: 1.0
@@ -66374,6 +66982,8 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
+  - signal: similar description
+    weight: 0.0847
 - left: conan:stringzilla
   right: vcpkg:stringzilla
   confidence: 1.0
@@ -66385,10 +66995,8 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared license
-    weight: 0.05
-  - signal: conflicting descriptions
-    weight: -0.07
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: shared distributed version
     weight: 0.12
 - left: conan:stringzilla
@@ -66398,12 +67006,12 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source URL
-    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared license
     weight: 0.05
+  - signal: conflicting descriptions
+    weight: -0.07
   - signal: conflicting package types
     weight: -0.15
 - left: conan:strong_type
@@ -66554,6 +67162,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
@@ -66561,6 +67171,8 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: similar description
+    weight: 0.12
+  - signal: shared distributed version
     weight: 0.12
 - left: conan:svector
   right: xmake:svector
@@ -67506,10 +68118,10 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
+  - signal: same homepage
+    weight: 0.3
   - signal: shared license
     weight: 0.05
-  - signal: similar description
-    weight: 0.1124
   - signal: shared distributed version
     weight: 0.12
 - left: conan:thorvg
@@ -67521,6 +68133,8 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
+  - signal: same homepage
+    weight: 0.3
   - signal: shared license
     weight: 0.05
 - left: conan:thrift
@@ -67986,7 +68600,7 @@ matches:
   - signal: conflicting licenses
     weight: -0.12
   - signal: similar description
-    weight: 0.1134
+    weight: 0.0993
   - signal: shared distributed version
     weight: 0.12
 - left: conan:tinyexr
@@ -68838,6 +69452,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source URL
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared package-family homepage
@@ -69104,8 +69720,6 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source URL
-    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: same homepage
@@ -69161,6 +69775,8 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -69239,6 +69855,21 @@ matches:
     weight: -0.3
   - signal: shared distributed version
     weight: 0.12
+- left: conan:tsl-robin-map
+  right: spack:robin-map
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.0881
 - left: conan:tsl-robin-map
   right: vcpkg:robin-map
   confidence: 1.0
@@ -70018,10 +70649,14 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: substantially different names
     weight: -0.3
   - signal: same homepage
     weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:utfcpp
   right: vcpkg:utfcpp
   confidence: 1.0
@@ -70304,6 +70939,8 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -70894,6 +71531,21 @@ matches:
   - signal: same exact name
     weight: 0.95
 - left: conan:vulkan-headers
+  right: spack:vulkan-headers
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: similar description
+    weight: 0.0785
+- left: conan:vulkan-headers
   right: vcpkg:vulkan-headers
   confidence: 1.0
   decision: merge
@@ -70953,6 +71605,19 @@ matches:
     weight: 0.0
   - signal: conflicting licenses
     weight: -0.12
+- left: conan:vulkan-loader
+  right: spack:vulkan-loader
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: shared license
+    weight: 0.05
 - left: conan:vulkan-loader
   right: vcpkg:vulkan-loader
   confidence: 1.0
@@ -72785,6 +73450,8 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:yojimbo
   right: xmake:yojimbo
   confidence: 1.0
@@ -72959,6 +73626,8 @@ matches:
     weight: 1.0
   - signal: substantially different names
     weight: -0.3
+  - signal: same homepage
+    weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
   - signal: similar description
@@ -72972,6 +73641,8 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
+  - signal: same homepage
+    weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
 - left: conan:zeromq
@@ -74040,6 +74711,17 @@ matches:
   - signal: same exact name
     weight: 0.95
 - left: cppget:Vulkan-Headers
+  right: spack:vulkan-headers
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: conflicting licenses
+    weight: -0.12
+- left: cppget:Vulkan-Headers
   right: vcpkg:vulkan-headers
   confidence: 1.0
   decision: merge
@@ -74070,6 +74752,17 @@ matches:
     weight: 1.0
   - signal: substantially different names
     weight: -0.3
+- left: cppget:Vulkan-Hpp
+  right: spack:vulkan-headers
+  confidence: 1.0
+  decision: conflict
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: conflicting licenses
+    weight: -0.12
 - left: cppget:Vulkan-Hpp
   right: vcpkg:vulkan-headers
   confidence: 1.0
@@ -79132,6 +79825,8 @@ matches:
     weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
 - left: cppget:libcjson
   right: vcpkg:cjson
   confidence: 1.0
@@ -82513,6 +83208,8 @@ matches:
     weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
 - left: cppget:libjsoncpp
   right: vcpkg:jsoncpp
   confidence: 1.0
@@ -82606,6 +83303,37 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.0926
+- left: cppget:libloguru
+  right: meson:emilk-loguru
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+- left: cppget:libloguru
+  right: vcpkg:loguru
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: same homepage
+    weight: 0.3
+- left: cppget:libloguru
+  right: xmake:loguru
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: same homepage
+    weight: 0.3
 - left: cppget:liblz4
   right: meson:lz4
   confidence: 1.0
@@ -84441,6 +85169,8 @@ matches:
     weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
 - left: cppget:libuthash
   right: vcpkg:uthash
   confidence: 1.0
@@ -84505,6 +85235,19 @@ matches:
   - signal: library-prefix alias
     weight: 0.6
 - left: cppget:libvulkan-headers
+  right: spack:vulkan-headers
+  confidence: 1.0
+  decision: conflict
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: conflicting licenses
+    weight: -0.12
+- left: cppget:libvulkan-headers
   right: vcpkg:vulkan-headers
   confidence: 1.0
   decision: conflict
@@ -84542,6 +85285,19 @@ matches:
   - signal: substantially different names
     weight: -0.3
 - left: cppget:libvulkan-hpp
+  right: spack:vulkan-headers
+  confidence: 1.0
+  decision: conflict
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: conflicting licenses
+    weight: -0.12
+- left: cppget:libvulkan-hpp
   right: vcpkg:vulkan-headers
   confidence: 1.0
   decision: conflict
@@ -84570,6 +85326,19 @@ matches:
   - signal: conflicting package types
     weight: -0.15
 - left: cppget:libvulkan-loader
+  right: spack:vulkan-loader
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: conflicting licenses
+    weight: -0.12
+- left: cppget:libvulkan-loader
   right: vcpkg:vulkan-loader
   confidence: 1.0
   decision: merge
@@ -84595,6 +85364,21 @@ matches:
     weight: 0.0
   - signal: conflicting licenses
     weight: -0.12
+- left: cppget:libwuffs
+  right: vcpkg:wuffs
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.0956
 - left: cppget:libxsimd
   right: meson:xsimd
   confidence: 1.0
@@ -86887,6 +87671,19 @@ matches:
   - signal: similar description
     weight: 0.0911
 - left: cppget:vulkan-loader-asm-offset
+  right: spack:vulkan-loader
+  confidence: 1.0
+  decision: conflict
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: conflicting licenses
+    weight: -0.12
+- left: cppget:vulkan-loader-asm-offset
   right: vcpkg:vulkan-loader
   confidence: 1.0
   decision: conflict
@@ -88134,8 +88931,6 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
-  - signal: shared distributed version
-    weight: 0.12
 - left: hunter:c-ares
   right: vcpkg:c-ares
   confidence: 1.0
@@ -89827,6 +90622,15 @@ matches:
     weight: 0.12
 - left: hunter:tsl_robin_map
   right: meson:robin-map
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+- left: hunter:tsl_robin_map
+  right: spack:robin-map
   confidence: 1.0
   decision: merge
   evidence:
@@ -91882,6 +92686,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared distributed version
@@ -92260,8 +93066,6 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source checksum
-    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared distributed version
@@ -92634,6 +93438,8 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source checksum
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -93325,6 +94131,8 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source checksum
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -94222,6 +95030,17 @@ matches:
   - signal: same exact name
     weight: 0.95
 - left: meson:openssl
+  right: spack:openssl
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
+- left: meson:openssl
   right: vcpkg:openssl
   confidence: 1.0
   decision: merge
@@ -94341,12 +95160,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
-  - signal: same distributed source checksum
-    weight: 1.0
   - signal: same exact name
     weight: 0.95
-  - signal: shared distributed version
-    weight: 0.12
 - left: meson:pcre2
   right: vcpkg:pcre2
   confidence: 1.0
@@ -94822,6 +95637,19 @@ matches:
     weight: 1.0
   - signal: same normalized spelling
     weight: 0.75
+- left: meson:robin-map
+  right: spack:robin-map
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
 - left: meson:robin-map
   right: vcpkg:robin-map
   confidence: 1.0
@@ -95463,6 +96291,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared distributed version
@@ -95561,8 +96391,6 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -95678,8 +96506,6 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -95844,6 +96670,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared distributed version
@@ -95863,6 +96691,15 @@ matches:
     weight: 0.12
 - left: meson:uthash
   right: xmake:uthash
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+- left: meson:vulkan-headers
+  right: spack:vulkan-headers
   confidence: 1.0
   decision: merge
   evidence:
@@ -96744,8 +97581,6 @@ matches:
     weight: 0.0
   - signal: shared license
     weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:asio
   right: vcpkg:asio
   confidence: 1.0
@@ -97250,6 +98085,8 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: shared license
@@ -97297,6 +98134,8 @@ matches:
     weight: -0.12
   - signal: conflicting descriptions
     weight: -0.07
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:c-blosc2
   right: xmake:c-blosc2
   confidence: 1.0
@@ -98674,6 +99513,8 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.1183
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:double-conversion
   right: vcpkg:double-conversion
   confidence: 1.0
@@ -99084,8 +99925,8 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: similar description
     weight: 0.1005
 - left: spack:fabtests
@@ -99559,6 +100400,21 @@ matches:
     weight: 0.3
   - signal: similar description
     weight: 0.1129
+- left: spack:fp16
+  right: xmake:fp16
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.1115
 - left: spack:freexl
   right: xmake:freexl
   confidence: 1.0
@@ -99766,6 +100622,21 @@ matches:
     weight: 0.95
 - left: spack:gemmlowp
   right: vcpkg:gemmlowp
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.0988
+- left: spack:gemmlowp
+  right: xmake:gemmlowp
   confidence: 1.0
   decision: merge
   evidence:
@@ -100241,6 +101112,19 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.114
+- left: spack:half
+  right: xmake:half
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same distributed source checksum
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:halide
   right: vcpkg:halide
   confidence: 1.0
@@ -100484,8 +101368,6 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.0955
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:hwdata
   right: xmake:hwdata
   confidence: 1.0
@@ -101654,6 +102536,8 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1078
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:libdatrie
   right: xmake:libdatrie
   confidence: 1.0
@@ -101661,12 +102545,16 @@ matches:
   evidence:
   - signal: same upstream repository
     weight: 1.0
+  - signal: same distributed source checksum
+    weight: 1.0
   - signal: same exact name
     weight: 0.95
   - signal: conflicting licenses
     weight: -0.12
   - signal: similar description
     weight: 0.1106
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:libdc1394
   right: xmake:libdc1394
   confidence: 1.0
@@ -101759,6 +102647,8 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1193
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:libdicom
   right: xmake:libdicom
   confidence: 1.0
@@ -101873,8 +102763,8 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: shared distributed version
     weight: 0.12
 - left: spack:libfabric
@@ -101976,8 +102866,6 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:libfyaml
   right: xmake:libfyaml
   confidence: 1.0
@@ -102373,8 +103261,6 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.12
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:libmaxminddb
   right: xmake:libmaxminddb
   confidence: 1.0
@@ -102387,6 +103273,8 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: similar description
+    weight: 0.12
+  - signal: shared distributed version
     weight: 0.12
 - left: spack:libmetalink
   right: xmake:libmetalink
@@ -102494,6 +103382,8 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.1071
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:libnl
   right: xmake:libnl
   confidence: 1.0
@@ -102509,6 +103399,8 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.0854
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:libp11
   right: xmake:libp11
   confidence: 1.0
@@ -102565,8 +103457,6 @@ matches:
     weight: 0.0
   - signal: shared license
     weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:libpfm4
   right: xmake:libpfm
   confidence: 1.0
@@ -102595,6 +103485,8 @@ matches:
     weight: 0.0
   - signal: conflicting licenses
     weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:libplist
   right: xmake:libplist
   confidence: 1.0
@@ -102844,8 +103736,6 @@ matches:
     weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:libsm
   right: xmake:libsm
   confidence: 1.0
@@ -102927,8 +103817,6 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: similar description
-    weight: 0.12
-  - signal: shared distributed version
     weight: 0.12
 - left: spack:libspatialindex
   right: vcpkg:libspatialindex
@@ -103195,6 +104083,8 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.0796
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:libvips
   right: xmake:libvips
   confidence: 1.0
@@ -103396,6 +104286,23 @@ matches:
     weight: 0.95
   - signal: similar description
     weight: 0.1019
+  - signal: shared distributed version
+    weight: 0.12
+- left: spack:libxmlb
+  right: vcpkg:libxmlb
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: conflicting descriptions
+    weight: -0.07
   - signal: shared distributed version
     weight: 0.12
 - left: spack:libxmu
@@ -103673,30 +104580,6 @@ matches:
     weight: -0.07
   - signal: shared distributed version
     weight: 0.12
-- left: spack:lmdb
-  right: vcpkg:lmdb
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
-- left: spack:lmdb
-  right: xmake:lmdb
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:lodepng
   right: vcpkg:lodepng
   confidence: 1.0
@@ -103948,6 +104831,8 @@ matches:
     weight: 0.95
   - signal: shared license
     weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:mbedtls
   right: xmake:mbedtls
   confidence: 1.0
@@ -106243,8 +107128,6 @@ matches:
     weight: 0.0
   - signal: shared license
     weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:py-pybind11
   right: vcpkg:pybind11
   confidence: 1.0
@@ -106345,8 +107228,8 @@ matches:
     weight: -0.3
   - signal: same homepage
     weight: 0.3
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: shared distributed version
     weight: 0.12
 - left: spack:py-stringzilla
@@ -106588,8 +107471,6 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1139
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:range-v3
   right: vcpkg:range-v3
   confidence: 1.0
@@ -106624,6 +107505,17 @@ matches:
     weight: -0.07
   - signal: shared distributed version
     weight: 0.12
+- left: spack:rapidfuzz-cpp
+  right: xmake:rapidfuzz
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: shared license
+    weight: 0.05
 - left: spack:rapidjson
   right: vcpkg:rapidjson
   confidence: 1.0
@@ -106820,6 +107712,38 @@ matches:
     weight: 0.95
   - signal: shared distributed version
     weight: 0.12
+- left: spack:robin-map
+  right: vcpkg:robin-map
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.0891
+  - signal: shared distributed version
+    weight: 0.12
+- left: spack:robin-map
+  right: xmake:robin-map
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.0891
 - left: spack:rocksdb
   right: xmake:rocksdb
   confidence: 1.0
@@ -107454,6 +108378,8 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:span-lite
   right: vcpkg:span-lite
   confidence: 1.0
@@ -107570,6 +108496,21 @@ matches:
     weight: 0.1189
   - signal: shared distributed version
     weight: 0.12
+- left: spack:spy
+  right: vcpkg:jfalcou-spy
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.1118
 - left: spack:sqlcipher
   right: vcpkg:sqlcipher
   confidence: 1.0
@@ -108946,6 +109887,88 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
+- left: spack:vulkan-headers
+  right: vcpkg:vulkan-headers
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.0953
+- left: spack:vulkan-headers
+  right: xmake:vulkan-headers
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: similar description
+    weight: 0.0953
+- left: spack:vulkan-loader
+  right: vcpkg:vulkan-loader
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: conflicting licenses
+    weight: -0.12
+- left: spack:vulkan-loader
+  right: xmake:vulkan-loader
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: shared license
+    weight: 0.05
+- left: spack:wavpack
+  right: vcpkg:wavpack
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
+- left: spack:wavpack
+  right: xmake:wavpack
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:winbison
   right: xmake:winflexbison
   confidence: 1.0
@@ -109233,6 +110256,8 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:yasm
   right: vcpkg:yasm
   confidence: 1.0
@@ -109850,8 +110875,6 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
-    weight: 1.0
-  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -111972,15 +112995,6 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1114
-- left: vcpkg:crossguid
-  right: xmake:crossguid
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
 - left: vcpkg:crow
   right: xmake:crow
   confidence: 1.0
@@ -112480,17 +113494,6 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
-- left: vcpkg:distorm
-  right: xmake:distorm
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: similar description
-    weight: 0.12
 - left: vcpkg:dlfcn-win32
   right: xmake:dlfcn-win32
   confidence: 1.0
@@ -112566,21 +113569,6 @@ matches:
   - signal: same homepage
     weight: 0.3
   - signal: similar description
-    weight: 0.12
-- left: vcpkg:dp-thread-pool
-  right: xmake:paul_thread_pool
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: substantially different names
-    weight: -0.3
-  - signal: same homepage
-    weight: 0.3
-  - signal: shared license
-    weight: 0.05
-  - signal: shared distributed version
     weight: 0.12
 - left: vcpkg:dpp
   right: xmake:dpp
@@ -113584,6 +114572,19 @@ matches:
     weight: 0.12
   - signal: shared distributed version
     weight: 0.12
+- left: vcpkg:fp16
+  right: xmake:fp16
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: similar description
+    weight: 0.1185
 - left: vcpkg:freerdp
   right: xmake:freerdp
   confidence: 1.0
@@ -113830,6 +114831,21 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
+- left: vcpkg:gemmlowp
+  right: xmake:gemmlowp
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.12
 - left: vcpkg:geo-utils-cpp
   right: xmake:geo-utils-cpp
   confidence: 1.0
@@ -114791,8 +115807,8 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: similar description
     weight: 0.12
 - left: vcpkg:jansson
@@ -115024,6 +116040,8 @@ matches:
     weight: -0.3
   - signal: same homepage
     weight: 0.3
+  - signal: shared license
+    weight: 0.05
 - left: vcpkg:ktx
   right: xmake:ktx
   confidence: 1.0
@@ -115354,8 +116372,8 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: similar description
     weight: 0.12
 - left: vcpkg:libdatachannel
@@ -116076,8 +117094,8 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: shared distributed version
     weight: 0.12
 - left: vcpkg:libpcap
@@ -116330,6 +117348,21 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: shared distributed version
+    weight: 0.12
+- left: vcpkg:libsonic
+  right: xmake:sonic
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
     weight: 0.12
 - left: vcpkg:libsoundio
   right: xmake:libsoundio
@@ -116790,6 +117823,21 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+- left: vcpkg:lidaixingchen-randx
+  right: xmake:randx
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: substantially different names
+    weight: -0.3
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: vcpkg:lief
   right: xmake:lief
   confidence: 1.0
@@ -117954,6 +119002,19 @@ matches:
     weight: 0.0
   - signal: shared license
     weight: 0.05
+- left: vcpkg:msdf-atlas-gen
+  right: xmake:msdf-atlas-gen
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.12
 - left: vcpkg:msdfgen
   right: xmake:msdfgen
   confidence: 1.0
@@ -118319,6 +119380,19 @@ matches:
     weight: -0.12
   - signal: conflicting descriptions
     weight: -0.07
+- left: vcpkg:neon2sse
+  right: xmake:neon2sse
+  confidence: 1.0
+  decision: merge
+  evidence:
+  - signal: same upstream repository
+    weight: 1.0
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: similar description
+    weight: 0.12
 - left: vcpkg:netcdf-c
   right: xmake:netcdf-c
   confidence: 1.0
@@ -119166,21 +120240,6 @@ matches:
     weight: 0.05
   - signal: conflicting descriptions
     weight: -0.07
-- left: vcpkg:openxlsx
-  right: xmake:openxlsx
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.0951
 - left: vcpkg:optional-lite
   right: xmake:optional-lite
   confidence: 1.0
@@ -119337,21 +120396,6 @@ matches:
     weight: -0.3
   - signal: conflicting licenses
     weight: -0.12
-- left: vcpkg:paho-mqtt
-  right: xmake:pahomqttc
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same upstream repository
-    weight: 1.0
-  - signal: substantially different names
-    weight: -0.3
-  - signal: same homepage
-    weight: 0.3
-  - signal: conflicting licenses
-    weight: -0.12
-  - signal: conflicting descriptions
-    weight: -0.07
 - left: vcpkg:paho-mqttpp3
   right: xmake:pahomqttcpp
   confidence: 1.0
@@ -119436,6 +120480,8 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
     weight: 1.0
   - signal: same exact name
     weight: 0.95
@@ -120207,21 +121253,6 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-- left: vcpkg:ragel
-  right: xmake:ragel
-  confidence: 1.0
-  decision: merge
-  evidence:
-  - signal: same distributed source URL
-    weight: 1.0
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: similar description
-    weight: 0.12
-  - signal: shared distributed version
-    weight: 0.12
 - left: vcpkg:rang
   right: xmake:rang
   confidence: 1.0
@@ -120274,8 +121305,8 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
   - signal: similar description
     weight: 0.1181
 - left: vcpkg:rapidjson
@@ -122080,8 +123111,8 @@ matches:
     weight: 1.0
   - signal: same exact name
     weight: 0.95
-  - signal: shared license
-    weight: 0.05
+  - signal: conflicting licenses
+    weight: -0.12
 - left: vcpkg:strong-type
   right: xmake:strong_type
   confidence: 1.0
@@ -122410,6 +123441,8 @@ matches:
   decision: merge
   evidence:
   - signal: same upstream repository
+    weight: 1.0
+  - signal: same distributed source URL
     weight: 1.0
   - signal: same normalized spelling
     weight: 0.75
@@ -124937,21 +125970,6 @@ matches:
     weight: 0.1039
   - signal: shared distributed version
     weight: 0.12
-- left: conan:lua
-  right: vcpkg:lua
-  confidence: 0.9738
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.1047
-  - signal: shared distributed version
-    weight: 0.12
 - left: cppget:lua
   right: vcpkg:lua
   confidence: 0.9738
@@ -125171,6 +126189,19 @@ matches:
     weight: 0.12
 - left: vcpkg:pqp
   right: xmake:pqp
+  confidence: 0.9729
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: similar description
+    weight: 0.12
+  - signal: shared distributed version
+    weight: 0.12
+- left: vcpkg:ragel
+  right: xmake:ragel
   confidence: 0.9729
   decision: merge
   evidence:
@@ -125780,8 +126811,8 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.12
-- left: conan:geographiclib
-  right: vcpkg:geographiclib
+- left: conan:gperf
+  right: spack:gperf
   confidence: 0.9707
   decision: merge
   evidence:
@@ -125793,8 +126824,8 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
-- left: conan:gperf
-  right: spack:gperf
+- left: conan:graphene
+  right: spack:graphene
   confidence: 0.9707
   decision: merge
   evidence:
@@ -125883,19 +126914,6 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: similar description
-    weight: 0.12
-- left: conan:libsoup
-  right: vcpkg:libsoup
-  confidence: 0.9707
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: shared license
-    weight: 0.05
-  - signal: shared distributed version
     weight: 0.12
 - left: conan:libsquish
   right: vcpkg:libsquish
@@ -126235,8 +127253,21 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
-- left: spack:graphicsmagick
-  right: vcpkg:graphicsmagick
+- left: spack:graphene
+  right: xmake:graphene
+  confidence: 0.9707
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
+- left: spack:half
+  right: vcpkg:half
   confidence: 0.9707
   decision: merge
   evidence:
@@ -126326,8 +127357,8 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
-- left: spack:xerces-c
-  right: xmake:xerces-c
+- left: spack:tinyobjloader
+  right: vcpkg:tinyobjloader
   confidence: 0.9707
   decision: merge
   evidence:
@@ -126337,10 +127368,10 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
-- left: vcpkg:krb5
-  right: xmake:krb5
+  - signal: similar description
+    weight: 0.1188
+- left: spack:xerces-c
+  right: xmake:xerces-c
   confidence: 0.9707
   decision: merge
   evidence:
@@ -126390,6 +127421,19 @@ matches:
   - signal: shared license
     weight: 0.05
   - signal: shared distributed version
+    weight: 0.12
+- left: vcpkg:tinyobjloader
+  right: xmake:tinyobjloader
+  confidence: 0.9707
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
     weight: 0.12
 - left: spack:zig
   right: xmake:zig
@@ -126682,6 +127726,17 @@ matches:
     weight: 0.12
 - left: bazel:ceres-solver
   right: spack:ceres-solver
+  confidence: 0.9692
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:colordiff
+  right: spack:colordiff
   confidence: 0.9692
   decision: merge
   evidence:
@@ -127098,8 +128153,8 @@ matches:
     weight: 0.3
   - signal: shared distributed version
     weight: 0.12
-- left: bazel:lua
-  right: vcpkg:lua
+- left: bazel:lmdb
+  right: conan:lmdb
   confidence: 0.9692
   decision: merge
   evidence:
@@ -127177,6 +128232,17 @@ matches:
     weight: 0.12
 - left: bazel:rply
   right: vcpkg:rply
+  confidence: 0.9692
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:tinyobjloader
+  right: vcpkg:tinyobjloader
   confidence: 0.9692
   decision: merge
   evidence:
@@ -127287,6 +128353,17 @@ matches:
     weight: 0.1193
 - left: conan:qwt
   right: vcpkg:qwt
+  confidence: 0.9692
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: conan:ragel
+  right: vcpkg:ragel
   confidence: 0.9692
   decision: merge
   evidence:
@@ -127562,6 +128639,17 @@ matches:
     weight: 0.12
 - left: spack:triangle
   right: vcpkg:triangle
+  confidence: 0.9692
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared distributed version
+    weight: 0.12
+- left: spack:unrar
+  right: vcpkg:unrar
   confidence: 0.9692
   decision: merge
   evidence:
@@ -128011,17 +129099,6 @@ matches:
     weight: 0.3
   - signal: shared license
     weight: 0.05
-- left: spack:half
-  right: vcpkg:half
-  confidence: 0.9667
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: shared license
-    weight: 0.05
 - left: spack:iso-codes
   right: vcpkg:iso-codes
   confidence: 0.9667
@@ -128130,15 +129207,6 @@ matches:
     weight: 0.3
 - left: bazel:boringssl
   right: spack:boringssl
-  confidence: 0.965
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-- left: bazel:colordiff
-  right: spack:colordiff
   confidence: 0.965
   decision: merge
   evidence:
@@ -128299,6 +129367,24 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+- left: bazel:libdrm
+  right: conan:libdrm
+  confidence: 0.965
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+- left: bazel:libdrm
+  right: xmake:libdrm
+  confidence: 0.965
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
 - left: bazel:libexpat
   right: cppget:libexpat
   confidence: 0.965
@@ -128407,15 +129493,6 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-- left: bazel:libxslt
-  right: spack:libxslt
-  confidence: 0.965
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
 - left: bazel:libyuv
   right: conan:libyuv
   confidence: 0.965
@@ -128436,15 +129513,6 @@ matches:
     weight: 0.3
 - left: bazel:libyuv
   right: xmake:libyuv
-  confidence: 0.965
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-- left: bazel:lmdb
-  right: conan:lmdb
   confidence: 0.965
   decision: merge
   evidence:
@@ -128571,6 +129639,33 @@ matches:
     weight: 0.3
 - left: bazel:openblas
   right: conan:openblas
+  confidence: 0.965
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+- left: bazel:openldap
+  right: conan:openldap
+  confidence: 0.965
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+- left: bazel:openldap
+  right: spack:openldap
+  confidence: 0.965
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+- left: bazel:openldap
+  right: xmake:openldap
   confidence: 0.965
   decision: merge
   evidence:
@@ -128758,6 +129853,15 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
+- left: spack:graphicsmagick
+  right: vcpkg:graphicsmagick
+  confidence: 0.965
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
 - left: spack:libcap
   right: xmake:libcap
   confidence: 0.965
@@ -128821,15 +129925,6 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-- left: spack:unrar
-  right: vcpkg:unrar
-  confidence: 0.965
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
 - left: spack:xproperty
   right: vcpkg:xproperty
   confidence: 0.965
@@ -128857,19 +129952,6 @@ matches:
     weight: 0.95
   - signal: same homepage
     weight: 0.3
-- left: conan:aeron
-  right: vcpkg:aeron
-  confidence: 0.9632
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.12
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:bzip3
   right: xmake:bzip3
   confidence: 0.9632
@@ -128931,19 +130013,6 @@ matches:
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.12
-  - signal: shared distributed version
-    weight: 0.12
-- left: conan:luau
-  right: vcpkg:luau
-  confidence: 0.9632
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
   - signal: shared license
     weight: 0.05
   - signal: similar description
@@ -130329,19 +131398,6 @@ matches:
     weight: 0.0845
   - signal: shared distributed version
     weight: 0.12
-- left: vcpkg:python2
-  right: xmake:python2
-  confidence: 0.9597
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared package-family homepage
-    weight: 0.0
-  - signal: similar description
-    weight: 0.0845
-  - signal: shared distributed version
-    weight: 0.12
 - left: vcpkg:zix
   right: xmake:zix
   confidence: 0.9597
@@ -130448,6 +131504,19 @@ matches:
   - signal: shared distributed version
     weight: 0.12
 - left: conan:apr
+  right: spack:apr
+  confidence: 0.9582
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
+- left: conan:apr
   right: vcpkg:apr
   confidence: 0.9582
   decision: merge
@@ -130467,19 +131536,6 @@ matches:
   evidence:
   - signal: same exact name
     weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
-- left: conan:apr-util
-  right: spack:apr-util
-  confidence: 0.9582
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared package-family homepage
-    weight: 0.0
   - signal: shared license
     weight: 0.05
   - signal: shared distributed version
@@ -130517,6 +131573,17 @@ matches:
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
+- left: conan:botan
+  right: spack:botan
+  confidence: 0.9582
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
   - signal: shared license
     weight: 0.05
   - signal: shared distributed version
@@ -130560,6 +131627,17 @@ matches:
     weight: 0.12
 - left: conan:cryptopp
   right: spack:cryptopp
+  confidence: 0.9582
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
+- left: conan:dispenso
+  right: vcpkg:dispenso
   confidence: 0.9582
   decision: merge
   evidence:
@@ -130725,17 +131803,6 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
-- left: conan:luau
-  right: xmake:luau
-  confidence: 0.9582
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.1193
 - left: conan:matio
   right: vcpkg:matio
   confidence: 0.9582
@@ -130986,19 +132053,6 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
-- left: spack:apr-util
-  right: vcpkg:apr-util
-  confidence: 0.9582
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared package-family homepage
-    weight: 0.0
-  - signal: shared license
-    weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:boost
   right: vcpkg:boost
   confidence: 0.9582
@@ -131067,8 +132121,8 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.12
-- left: spack:krb5
-  right: vcpkg:krb5
+- left: spack:graphene
+  right: vcpkg:graphene
   confidence: 0.9582
   decision: merge
   evidence:
@@ -131135,6 +132189,17 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
+- left: spack:lmdb
+  right: vcpkg:lmdb
+  confidence: 0.9582
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:metis
   right: vcpkg:metis
   confidence: 0.9582
@@ -131157,17 +132222,6 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
-- left: spack:nss
-  right: vcpkg:nss
-  confidence: 0.9582
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
 - left: spack:octave
   right: vcpkg:octave
   confidence: 0.9582
@@ -131181,6 +132235,17 @@ matches:
     weight: 0.12
 - left: spack:pixman
   right: xmake:pixman
+  confidence: 0.9582
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: shared distributed version
+    weight: 0.12
+- left: spack:rapidfuzz-cpp
+  right: vcpkg:rapidfuzz-cpp
   confidence: 0.9582
   decision: merge
   evidence:
@@ -131341,17 +132406,6 @@ matches:
     weight: 0.05
   - signal: shared distributed version
     weight: 0.12
-- left: vcpkg:geographiclib
-  right: xmake:geographiclib
-  confidence: 0.9582
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: shared distributed version
-    weight: 0.12
 - left: vcpkg:gloo
   right: xmake:gloo
   confidence: 0.9582
@@ -131442,17 +132496,6 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.12
-- left: vcpkg:tinyobjloader
-  right: xmake:tinyobjloader
-  confidence: 0.9582
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.12
 - left: vcpkg:wayland
   right: xmake:wayland
   confidence: 0.9582
@@ -131525,17 +132568,6 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1171
-- left: spack:tinyobjloader
-  right: vcpkg:tinyobjloader
-  confidence: 0.9581
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.1188
 - left: vcpkg:utf8proc
   right: xmake:utf8proc
   confidence: 0.958
@@ -131628,17 +132660,6 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.1083
-- left: spack:libnotify
-  right: vcpkg:libnotify
-  confidence: 0.9574
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.1042
 - left: spack:xeus
   right: vcpkg:xeus
   confidence: 0.9574
@@ -131696,6 +132717,17 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.0952
+- left: vcpkg:openxlsx
+  right: xmake:openxlsx
+  confidence: 0.957
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.0951
 - left: conan:mpdecimal
   right: vcpkg:mpdecimal
   confidence: 0.9569
@@ -131799,6 +132831,17 @@ matches:
     weight: 0.05
   - signal: similar description
     weight: 0.087
+- left: conan:openxlsx
+  right: vcpkg:openxlsx
+  confidence: 0.9565
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.0838
 - left: conan:libfido2
   right: xmake:libfido2
   confidence: 0.9564
@@ -132264,6 +133307,15 @@ matches:
     weight: 0.95
   - signal: shared distributed version
     weight: 0.12
+- left: bazel:libsm
+  right: spack:libsm
+  confidence: 0.956
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
 - left: bazel:libssh2
   right: spack:libssh2
   confidence: 0.956
@@ -132503,15 +133555,6 @@ matches:
   - signal: shared distributed version
     weight: 0.12
 - left: bazel:libxslt
-  right: meson:libxslt
-  confidence: 0.956
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared distributed version
-    weight: 0.12
-- left: bazel:libxslt
   right: vcpkg:libxslt
   confidence: 0.956
   decision: merge
@@ -132531,6 +133574,15 @@ matches:
     weight: 0.12
 - left: bazel:lmdb
   right: meson:lmdb
+  confidence: 0.956
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
+- left: bazel:lmdb
+  right: spack:lmdb
   confidence: 0.956
   decision: merge
   evidence:
@@ -132903,15 +133955,6 @@ matches:
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
-  - signal: shared distributed version
-    weight: 0.12
-- left: bazel:zlib
-  right: meson:zlib
-  confidence: 0.956
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
   - signal: shared distributed version
     weight: 0.12
 - left: conan:asio
@@ -133332,15 +134375,6 @@ matches:
     weight: 0.95
   - signal: shared distributed version
     weight: 0.12
-- left: conan:taglib
-  right: meson:taglib
-  confidence: 0.956
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared distributed version
-    weight: 0.12
 - left: conan:theora
   right: meson:theora
   confidence: 0.956
@@ -133388,6 +134422,15 @@ matches:
     weight: 0.12
 - left: conan:zint
   right: vcpkg:zint
+  confidence: 0.956
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
+- left: conan:zlib
+  right: meson:zlib
   confidence: 0.956
   decision: merge
   evidence:
@@ -134718,15 +135761,6 @@ matches:
     weight: 0.95
   - signal: shared distributed version
     weight: 0.12
-- left: meson:openssl
-  right: spack:openssl
-  confidence: 0.956
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared distributed version
-    weight: 0.12
 - left: meson:opus
   right: vcpkg:opus
   confidence: 0.956
@@ -135136,6 +136170,15 @@ matches:
     weight: 0.12
 - left: spack:libxslt
   right: vcpkg:libxslt
+  confidence: 0.956
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared distributed version
+    weight: 0.12
+- left: spack:lmdb
+  right: xmake:lmdb
   confidence: 0.956
   decision: merge
   evidence:
@@ -135721,8 +136764,8 @@ matches:
     weight: 0.0
   - signal: similar description
     weight: 0.0788
-- left: conan:apr
-  right: spack:apr
+- left: conan:apr-util
+  right: spack:apr-util
   confidence: 0.9525
   decision: merge
   evidence:
@@ -135743,17 +136786,8 @@ matches:
     weight: 0.0
   - signal: shared license
     weight: 0.05
-- left: conan:botan
-  right: spack:botan
-  confidence: 0.9525
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-- left: conan:crow
-  right: spack:crow
+- left: conan:dispenso
+  right: xmake:dispenso
   confidence: 0.9525
   decision: merge
   evidence:
@@ -135933,25 +136967,7 @@ matches:
   - signal: shared license
     weight: 0.05
 - left: conan:lmdb
-  right: spack:lmdb
-  confidence: 0.9525
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-- left: conan:lmdb
   right: vcpkg:lmdb
-  confidence: 0.9525
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-- left: conan:log4cxx
-  right: spack:log4cxx
   confidence: 0.9525
   decision: merge
   evidence:
@@ -136151,6 +137167,17 @@ matches:
     weight: 0.0
   - signal: shared license
     weight: 0.05
+- left: spack:apr-util
+  right: vcpkg:apr-util
+  confidence: 0.9525
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared package-family homepage
+    weight: 0.0
+  - signal: shared license
+    weight: 0.05
 - left: spack:argp-standalone
   right: xmake:argp-standalone
   confidence: 0.9525
@@ -136189,15 +137216,6 @@ matches:
     weight: 0.05
 - left: spack:gloo
   right: xmake:gloo
-  confidence: 0.9525
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-- left: spack:half
-  right: xmake:half
   confidence: 0.9525
   decision: merge
   evidence:
@@ -136301,6 +137319,15 @@ matches:
     weight: 0.05
 - left: spack:minizip
   right: xmake:minizip
+  confidence: 0.9525
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: shared license
+    weight: 0.05
+- left: spack:nss
+  right: vcpkg:nss
   confidence: 0.9525
   decision: merge
   evidence:
@@ -136558,6 +137585,13 @@ matches:
   evidence:
   - signal: same exact name
     weight: 0.95
+- left: bazel:bind9
+  right: spack:bind9
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
 - left: bazel:binutils
   right: conan:binutils
   confidence: 0.95
@@ -136711,6 +137745,13 @@ matches:
     weight: 0.95
 - left: bazel:dbus
   right: hunter:dbus
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+- left: bazel:dbus
+  right: spack:dbus
   confidence: 0.95
   decision: merge
   evidence:
@@ -137189,6 +138230,20 @@ matches:
   evidence:
   - signal: same exact name
     weight: 0.95
+- left: bazel:libsm
+  right: vcpkg:libsm
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+- left: bazel:libsm
+  right: xmake:libsm
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
 - left: bazel:libssh2
   right: hunter:Libssh2
   confidence: 0.95
@@ -137525,6 +138580,13 @@ matches:
   evidence:
   - signal: same exact name
     weight: 0.95
+- left: bazel:openldap
+  right: vcpkg:openldap
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
 - left: bazel:openmp
   right: xmake:openmp
   confidence: 0.95
@@ -137757,6 +138819,13 @@ matches:
   evidence:
   - signal: same exact name
     weight: 0.95
+- left: bazel:shaderc
+  right: hunter:shaderc
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
 - left: bazel:soplex
   right: xmake:soplex
   confidence: 0.95
@@ -137895,13 +138964,6 @@ matches:
     weight: 0.95
 - left: bazel:tinygltf
   right: hunter:tinygltf
-  confidence: 0.95
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-- left: bazel:tinyobjloader
-  right: vcpkg:tinyobjloader
   confidence: 0.95
   decision: merge
   evidence:
@@ -138132,13 +139194,6 @@ matches:
     weight: 0.95
 - left: conan:crashpad
   right: hunter:crashpad
-  confidence: 0.95
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-- left: conan:crow
-  right: meson:crow
   confidence: 0.95
   decision: merge
   evidence:
@@ -138995,6 +140050,13 @@ matches:
   evidence:
   - signal: same exact name
     weight: 0.95
+- left: conan:taglib
+  right: meson:taglib
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
 - left: conan:tcl
   right: hunter:tcl
   confidence: 0.95
@@ -139137,13 +140199,6 @@ matches:
     weight: 0.95
 - left: conan:zlib
   right: hunter:ZLIB
-  confidence: 0.95
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-- left: conan:zlib
-  right: meson:zlib
   confidence: 0.95
   decision: merge
   evidence:
@@ -139633,6 +140688,13 @@ matches:
     weight: 0.95
 - left: hunter:FP16
   right: vcpkg:fp16
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+- left: hunter:FP16
+  right: xmake:fp16
   confidence: 0.95
   decision: merge
   evidence:
@@ -140186,6 +141248,13 @@ matches:
     weight: 0.95
 - left: hunter:Vulkan-Headers
   right: meson:vulkan-headers
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+- left: hunter:Vulkan-Headers
+  right: spack:vulkan-headers
   confidence: 0.95
   decision: merge
   evidence:
@@ -140858,6 +141927,13 @@ matches:
     weight: 0.95
 - left: hunter:gemmlowp
   right: vcpkg:gemmlowp
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+- left: hunter:gemmlowp
+  right: xmake:gemmlowp
   confidence: 0.95
   decision: merge
   evidence:
@@ -142725,6 +143801,13 @@ matches:
   evidence:
   - signal: same exact name
     weight: 0.95
+- left: spack:extra-cmake-modules
+  right: xmake:extra-cmake-modules
+  confidence: 0.95
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
 - left: spack:fftw
   right: xmake:fftw
   confidence: 0.95
@@ -143238,6 +144321,17 @@ matches:
     weight: 0.05
   - signal: conflicting descriptions
     weight: -0.07
+- left: conan:libssh
+  right: spack:libssh
+  confidence: 0.8974
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting descriptions
+    weight: -0.07
 - left: spack:mujoco
   right: vcpkg:mujoco
   confidence: 0.8974
@@ -143286,19 +144380,6 @@ matches:
     weight: 0.12
 - left: spack:ace
   right: vcpkg:ace
-  confidence: 0.8911
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: shared license
-    weight: 0.05
-  - signal: conflicting descriptions
-    weight: -0.07
-  - signal: shared distributed version
-    weight: 0.12
-- left: spack:dcmtk
-  right: xmake:dcmtk
   confidence: 0.8911
   decision: merge
   evidence:
@@ -143693,6 +144774,17 @@ matches:
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
+  - signal: shared license
+    weight: 0.05
+  - signal: conflicting descriptions
+    weight: -0.07
+- left: spack:dcmtk
+  right: xmake:dcmtk
+  confidence: 0.8858
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
   - signal: shared license
     weight: 0.05
   - signal: conflicting descriptions
@@ -144623,6 +145715,19 @@ matches:
     weight: -0.12
   - signal: shared distributed version
     weight: 0.12
+- left: conan:geographiclib
+  right: vcpkg:geographiclib
+  confidence: 0.8529
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
 - left: conan:gmp
   right: vcpkg:gmp
   confidence: 0.8529
@@ -144661,6 +145766,19 @@ matches:
   - signal: conflicting licenses
     weight: -0.12
   - signal: similar description
+    weight: 0.12
+- left: conan:libsoup
+  right: vcpkg:libsoup
+  confidence: 0.8529
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: shared distributed version
     weight: 0.12
 - left: conan:libtasn1
   right: xmake:libtasn1
@@ -144714,19 +145832,6 @@ matches:
     weight: -0.12
   - signal: shared distributed version
     weight: 0.12
-- left: conan:mawk
-  right: spack:mawk
-  confidence: 0.8529
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: conflicting licenses
-    weight: -0.12
-  - signal: similar description
-    weight: 0.12
 - left: conan:mujs
   right: vcpkg:mujs
   confidence: 0.8529
@@ -144768,19 +145873,6 @@ matches:
     weight: 0.12
 - left: conan:readline
   right: xmake:readline
-  confidence: 0.8529
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: same homepage
-    weight: 0.3
-  - signal: conflicting licenses
-    weight: -0.12
-  - signal: shared distributed version
-    weight: 0.12
-- left: conan:taglib
-  right: vcpkg:taglib
   confidence: 0.8529
   decision: merge
   evidence:
@@ -144911,6 +146003,19 @@ matches:
     weight: 0.12
 - left: spack:ffmpeg
   right: xmake:ffmpeg
+  confidence: 0.8529
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
+- left: spack:gegl
+  right: vcpkg:gegl
   confidence: 0.8529
   decision: merge
   evidence:
@@ -145132,6 +146237,19 @@ matches:
     weight: 0.12
 - left: vcpkg:armadillo
   right: xmake:armadillo
+  confidence: 0.8529
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
+- left: vcpkg:krb5
+  right: xmake:krb5
   confidence: 0.8529
   decision: merge
   evidence:
@@ -145397,6 +146515,17 @@ matches:
   - signal: conflicting licenses
     weight: -0.12
 - left: conan:taglib
+  right: vcpkg:taglib
+  confidence: 0.8492
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
+- left: conan:taglib
   right: xmake:taglib
   confidence: 0.8492
   decision: merge
@@ -145440,8 +146569,8 @@ matches:
     weight: 0.3
   - signal: conflicting licenses
     weight: -0.12
-- left: spack:gegl
-  right: vcpkg:gegl
+- left: spack:mpg123
+  right: xmake:mpg123
   confidence: 0.8492
   decision: merge
   evidence:
@@ -145840,19 +146969,6 @@ matches:
     weight: 0.0891
   - signal: shared distributed version
     weight: 0.12
-- left: spack:dbus
-  right: xmake:dbus
-  confidence: 0.8445
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: conflicting licenses
-    weight: -0.12
-  - signal: similar description
-    weight: 0.0826
-  - signal: shared distributed version
-    weight: 0.12
 - left: vcpkg:pangomm
   right: xmake:pangomm
   confidence: 0.8445
@@ -145964,17 +147080,6 @@ matches:
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
-  - signal: conflicting licenses
-    weight: -0.12
-  - signal: shared distributed version
-    weight: 0.12
-- left: conan:crow
-  right: vcpkg:crow
-  confidence: 0.8413
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
   - signal: conflicting licenses
     weight: -0.12
   - signal: shared distributed version
@@ -146145,6 +147250,17 @@ matches:
   - signal: conflicting licenses
     weight: -0.12
   - signal: similar description
+    weight: 0.12
+- left: conan:mpg123
+  right: spack:mpg123
+  confidence: 0.8413
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: shared distributed version
     weight: 0.12
 - left: conan:ncurses
   right: vcpkg:ncurses
@@ -146378,6 +147494,17 @@ matches:
     weight: -0.12
   - signal: shared distributed version
     weight: 0.12
+- left: spack:krb5
+  right: vcpkg:krb5
+  confidence: 0.8413
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
 - left: spack:libaio
   right: vcpkg:libaio
   confidence: 0.8413
@@ -146466,6 +147593,17 @@ matches:
     weight: 0.95
   - signal: shared package-family homepage
     weight: 0.0
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
+- left: spack:mpg123
+  right: vcpkg:mpg123
+  confidence: 0.8413
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
   - signal: conflicting licenses
     weight: -0.12
   - signal: shared distributed version
@@ -146636,6 +147774,17 @@ matches:
     weight: 0.12
 - left: vcpkg:faad2
   right: xmake:faad2
+  confidence: 0.8413
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: shared distributed version
+    weight: 0.12
+- left: vcpkg:geographiclib
+  right: xmake:geographiclib
   confidence: 0.8413
   decision: merge
   evidence:
@@ -146854,6 +148003,17 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.1056
+- left: spack:libnotify
+  right: vcpkg:libnotify
+  confidence: 0.8406
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: similar description
+    weight: 0.1042
 - left: conan:bliss
   right: spack:bliss
   confidence: 0.8404
@@ -147003,6 +148163,17 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.0828
+- left: spack:dbus
+  right: xmake:dbus
+  confidence: 0.8396
+  decision: merge
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: similar description
+    weight: 0.0826
 - left: spack:x264
   right: xmake:x264
   confidence: 0.8396
@@ -147076,15 +148247,6 @@ matches:
     weight: -0.12
 - left: conan:cqrlib
   right: spack:cqrlib
-  confidence: 0.836
-  decision: merge
-  evidence:
-  - signal: same exact name
-    weight: 0.95
-  - signal: conflicting licenses
-    weight: -0.12
-- left: conan:crow
-  right: xmake:crow
   confidence: 0.836
   decision: merge
   evidence:
@@ -148038,6 +149200,19 @@ matches:
     weight: -0.07
   - signal: shared distributed version
     weight: 0.12
+- left: conan:extra-cmake-modules
+  right: spack:extra-cmake-modules
+  confidence: 0.7817
+  decision: none
+  evidence:
+  - signal: same exact name
+    weight: 0.95
+  - signal: same homepage
+    weight: 0.3
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: conflicting descriptions
+    weight: -0.07
 - left: conan:mosquitto
   right: spack:mosquitto
   confidence: 0.7817
@@ -148753,6 +149928,19 @@ matches:
     weight: 0.75
   - signal: shared license
     weight: 0.05
+- left: cppget:libtinyobjloader
+  right: vcpkg:tinyobjloader
+  confidence: 0.7613
+  decision: none
+  evidence:
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: same homepage
+    weight: 0.3
+  - signal: shared license
+    weight: 0.05
+  - signal: similar description
+    weight: 0.1026
 - left: conan:make
   right: xmake:make
   confidence: 0.756
@@ -149654,17 +150842,6 @@ matches:
     weight: -0.12
   - signal: similar description
     weight: 0.1039
-- left: cppget:libtinyobjloader
-  right: vcpkg:tinyobjloader
-  confidence: 0.659
-  decision: none
-  evidence:
-  - signal: library-prefix alias
-    weight: 0.6
-  - signal: shared license
-    weight: 0.05
-  - signal: similar description
-    weight: 0.1026
 - left: spack:librtlsdr
   right: vcpkg:rtlsdr
   confidence: 0.6575
@@ -150168,15 +151345,6 @@ matches:
   - signal: shared distributed version
     weight: 0.12
 - left: meson:slirp
-  right: spack:libslirp
-  confidence: 0.648
-  decision: none
-  evidence:
-  - signal: library-prefix alias
-    weight: 0.6
-  - signal: shared distributed version
-    weight: 0.12
-- left: meson:slirp
   right: vcpkg:libslirp
   confidence: 0.648
   decision: none
@@ -150571,6 +151739,13 @@ matches:
   evidence:
   - signal: library-prefix alias
     weight: 0.6
+- left: bazel:libdrm
+  right: hunter:drm
+  confidence: 0.6
+  decision: none
+  evidence:
+  - signal: library-prefix alias
+    weight: 0.6
 - left: bazel:libexpat
   right: hunter:Expat
   confidence: 0.6
@@ -150594,6 +151769,13 @@ matches:
     weight: 0.6
 - left: bazel:libpng
   right: hunter:PNG
+  confidence: 0.6
+  decision: none
+  evidence:
+  - signal: library-prefix alias
+    weight: 0.6
+- left: bazel:libsm
+  right: hunter:sm
   confidence: 0.6
   decision: none
   evidence:
@@ -152176,6 +153358,13 @@ matches:
   evidence:
   - signal: library-prefix alias
     weight: 0.6
+- left: meson:slirp
+  right: spack:libslirp
+  confidence: 0.6
+  decision: none
+  evidence:
+  - signal: library-prefix alias
+    weight: 0.6
 - left: spack:libwhich
   right: xmake:which
   confidence: 0.6
@@ -152864,6 +154053,15 @@ matches:
     weight: 0.6
   - signal: conflicting licenses
     weight: -0.12
+- left: spack:liborc
+  right: vcpkg:orc
+  confidence: 0.528
+  decision: none
+  evidence:
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: conflicting licenses
+    weight: -0.12
 - left: spack:libproxy
   right: vcpkg:proxy
   confidence: 0.528
@@ -153050,6 +154248,17 @@ matches:
     weight: -0.12
   - signal: conflicting descriptions
     weight: -0.07
+- left: conan:orc
+  right: spack:liborc
+  confidence: 0.486
+  decision: none
+  evidence:
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: conflicting descriptions
+    weight: -0.07
 - left: conan:serial
   right: vcpkg:libserial
   confidence: 0.486
@@ -153107,6 +154316,17 @@ matches:
     weight: -0.07
 - left: spack:libhandy
   right: xmake:handy
+  confidence: 0.486
+  decision: none
+  evidence:
+  - signal: library-prefix alias
+    weight: 0.6
+  - signal: conflicting licenses
+    weight: -0.12
+  - signal: conflicting descriptions
+    weight: -0.07
+- left: spack:liborc
+  right: xmake:orc
   confidence: 0.486
   decision: none
   evidence:

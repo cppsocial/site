@@ -1,5 +1,256 @@
 # Maintained by meta-updater youtube. Manual edits are preserved.
 # Set hidden: true and retain only video_id to suppress an item.
+- video_id: xpbFWcGOCK4
+  title: 'What C++ Never Named: Interfaces, Traits, and Mixins :: Amit Perelman'
+  url: https://www.youtube.com/watch?v=xpbFWcGOCK4
+  published: 2026-12-27 14:00:38+00:00
+  updated: 2026-12-27 14:00:38+00:00
+  description: 'Presented at Core C++ 2026 conference, Tel Aviv.
+
+    Most modern languages give names to the common ways of sharing behavior across types — interfaces, traits, mixins. Developers coming to C++ often assume these concepts are missing. They aren''t — C++ has all three, it simply expresses them as patterns instead of language keywords.
+
+
+    This talk explores interfaces, traits, and mixins from the perspective of the problems they solve rather than the syntax used to implement them. We''ll examine when each abstraction is appropriate, and — critically — where the lines between them blur: a concept constraining what a mixin provides, or an interface-like contract gaining default behavior it was never meant to have. We''ll then look at how modern C++ maps all of this onto familiar language features: abstract base classes, concepts, CRTP, and policy-based design.
+
+
+    Using practical examples — plugin architectures, reusable capabilities like comparison and serialization, and cross-cutting functionality like logging — we''ll build each pattern from first principles and discuss the trade-offs involved in choosing one approach over another.
+
+
+    By the end of the talk, you''ll have a practical mental model for recognizing and designing interfaces, traits, and mixins in idiomatic modern C++. You''ll understand why these concepts are often confused — and know when each is the right tool for the job.
+
+
+    =====
+
+    Amit Perelman
+
+
+    C++ developer since late 90s. Mostly low-level programming. Currently focus on AI Inference and exploring other programming languages such as Rust and Python. Other focus area is storage systems at multi-threaded, low latency environments on Linux.'
+  thumbnail_url: https://i1.ytimg.com/vi/xpbFWcGOCK4/hqdefault.jpg
+- video_id: WF0JDPBIJsc
+  title: 'Trying to stay sane modularizing a large C++ project :: Avi Kivity'
+  url: https://www.youtube.com/watch?v=WF0JDPBIJsc
+  published: 2026-12-24 14:00:29+00:00
+  updated: 2026-12-24 14:00:30+00:00
+  description: 'Presented at Core C++ 2026 conference, Tel Aviv.
+
+    One of C++20''s headline features was modules, dragging C++ kicking and screaming into the modern world of #include-free source code.
+
+
+    Six years later, in 2026, I decided to check if the tooling was sufficiently mature, and tried to convert a large and complex software project, ScyllaDB, into C++20 modules without going completely insane.
+
+
+    This talk will examine whether I have succeeded.
+
+
+    =====
+
+    Avi Kivity
+
+
+    Author of Kernel-based Virtual Machine, Seastar, ScyllaDB'
+  thumbnail_url: https://i4.ytimg.com/vi/WF0JDPBIJsc/hqdefault.jpg
+- video_id: CF0fku64BSw
+  title: 'Effective Lock Free Architecture in C++26 :: Roi Barkan'
+  url: https://www.youtube.com/watch?v=CF0fku64BSw
+  published: 2026-12-23 14:00:07+00:00
+  updated: 2026-12-27 16:19:41+00:00
+  description: 'Presented at Core C++ 2026 conference, Tel Aviv.
+
+    Achieving optimal performance on multi-core systems frequently relies on careful management of critical sections, and on using lock-free mechanisms wherever possible. On 2026 the C++ standard library gained 2 mechanisms for safe reclamation, that enable robust and high performant lock-free systems:
+
+    RCU
+
+    Hazard pointers
+
+
+    In this talk we will learn about the need for safe reclamation, understand why the are important, and dive into the two new mechanisms, along with other alternatives - and understand the best scenarios to use each of them. If you care about performance of complex multi threaded systems and want to understand why reclamation is important, please join me.
+
+
+    =====
+
+    Roi Barkan
+
+
+    Professional software developer and architect since 2000, Roi''s main focus throughout his career was on high performance and distributed systems, implementing complex and innovative algorithms. Roi is the SVP technologies of Istra Research, where he helps creating low latency financial systems. Prior to working for Istra Research, Roi spent 12 years in software development, architecture and management in the IT Security field. Roi received his B.A in Computer Science with high honors from the Technion in Israel, and his executive MBA from Tel Aviv University.'
+  thumbnail_url: https://i4.ytimg.com/vi/CF0fku64BSw/hqdefault.jpg
+- video_id: oiAn4A67LR4
+  title: 'When a Broken Clock Is Right 23 Times a Day :: Mike Lindner'
+  url: https://www.youtube.com/watch?v=oiAn4A67LR4
+  published: 2026-12-22 14:00:18+00:00
+  updated: 2026-12-25 20:53:00+00:00
+  description: 'Presented at Core C++ 2026 conference, Tel Aviv.
+
+    Timing bugs are easy to write, hard to test, and often nearly impossible to reproduce on demand. They can affect any software, but C++ is frequently used in systems where time is measured at very high resolution, hardware and platform details matter, and—in real-time systems—even a small delay can become a failure.
+
+
+    From subtle arithmetic and conversion errors to undefined behavior and clocks that wrap, stall, drift, or disagree, seemingly reasonable timing code can behave in surprising ways. This talk explores these hidden traps and the practical techniques that help keep clocks, timers, and deadlines under control.
+
+
+    =====
+
+    Mike Lindner
+
+
+    A Software Engineering Manager and Architect with over three decades of C++ experience, I enjoy leading engineering groups that build complex systems where architecture, performance, and long-term maintainability really matter. I’m particularly drawn to the intersection of technical leadership and hands-on engineering — turning difficult problems into software that is built to last. I share some of what I’ve learned along the way on my blog, “Architect in Slippers” (https://sw-arch.blog).'
+  thumbnail_url: https://i4.ytimg.com/vi/oiAn4A67LR4/hqdefault.jpg
+- video_id: FA6a-gerHbE
+  title: 'Running C++ on Bare Metal: Building an aarch64 Cross-Toolchain :: Ron Shabi'
+  url: https://www.youtube.com/watch?v=FA6a-gerHbE
+  published: 2026-12-21 14:00:20+00:00
+  updated: 2026-12-24 21:32:48+00:00
+  description: 'Presented at Core C++ 2026 conference, Tel Aviv.
+
+
+    We often see C++ running atop an operating system and a heavy standard library. But how can we run it on a processor with nothing underneath it?
+
+
+    This talk walks through the entire pipeline to get modern C++ running on a bare-metal 64-bit ARM (aarch64) target inside QEMU.
+
+
+    We start by bootstrapping a clean aarch64-none-elf GCC and Binutils cross-toolchain (from source) with libgcc, but no C library. We''ll see which configure options matter, why the -none-elf target is the simpler one to build, and what libgcc quietly provides that your code won''t link without. We make the distinction between the compiler''s runtime (libgcc) and a C library (i.e. glibc or newlib).
+
+
+    We''ll wrap up by showing the payoff, which is a small printk ring buffer, a stack-allocated string, and containers that live without a heap, all written in C++.
+
+
+    Relevance
+
+
+    Reaching for an OS is a reflex, but plenty of real systems don''t necessarily need one. When a device does a single, well-defined job, a full Linux or even an RTOS like FreeRTOS can be more than the task requires. That question was discussed in Core C++ 2024 "Optimizing Embedded Software Infrastructure" by Alex Kushnir and Akram Zoabi (YouTube). Our talk provides a practical continuation for the path of bare-metal.
+
+
+    Intended Audience
+
+
+    Anyone who might ship C++ onto bare hardware: embedded and firmware developers, people building safety-critical systems, or just C++ programmers who want to see the machine one layer down.
+
+
+    No prior kernel experience is assumed. The ability to read solid C++ is enough.
+
+
+    =====
+
+    Ron Shabi
+
+
+    I''m a B.Sc. student in computer science who loves low-level computing and modern C++. I focus on operating systems and network stacks. My open source works include Vortex, a from-scratch OS for Armv8-A processors.'
+  thumbnail_url: https://i3.ytimg.com/vi/FA6a-gerHbE/hqdefault.jpg
+- video_id: l6cvFVXr5r4
+  title: 'The Compiler Knows Best :: Alex Dathskovsky'
+  url: https://www.youtube.com/watch?v=l6cvFVXr5r4
+  published: 2026-12-20 14:00:11+00:00
+  updated: 2026-12-20 14:00:11+00:00
+  description: 'Presented at Core C++ 2026 conference, Tel Aviv.
+
+    C++26 static reflection gives us something C++ developers have wanted for years: the ability to ask the compiler what it already knows.
+
+
+    In this talk, we’ll explore the power of static reflection through practical examples. We’ll take familiar C++ problems filled with boilerplate and compare how they look before and after reflection.
+
+
+    We’ll cover what is already available in C++26, how reflection can simplify code, reduce duplication, and open the door to new patterns such as enum utilities, serialization, configuration parsing, and combining reflection with #embed for compile-time data-driven code.
+
+
+    This talk is not just about writing less code. It is about writing clearer, safer, and more powerful C++.
+
+
+    =====
+
+    Alex Dathskovsky
+
+
+    Alex Dathskovsky has over 20 years of software development experience, working on systems, low-level generic tools and high-level applications. Alex has worked as an integration/software developer at Elbit, senior software developer at Rafael, technical leader at Axxana, Software manager at Abbott Israel and now a group manager a technical manager at Speedata.io an Exciting startup the will change Big Data and analytics as we know it .On His current Job Alex is developing a new CPU/APU system working with C++20, Massive metaprogramming and development of LLVM to create the next Big thing for Big Data. Alex is a C++ expert with a strong experience in template meta-programming. Alex also teaches a course about the new features of modern C++, trying to motivate companies to move to the latest standards and now working at ScyllaDB where we use the latests C++ to create the best and fastest DB in the world'
+  thumbnail_url: https://i1.ytimg.com/vi/l6cvFVXr5r4/hqdefault.jpg
+- video_id: Z9wSLj-p5Wg
+  title: 'From Silicon to C++26: How Hardware Shaped the Evolution of the Memory Model :: Miri Ben-Nissan'
+  url: https://www.youtube.com/watch?v=Z9wSLj-p5Wg
+  published: 2026-12-17 14:00:17+00:00
+  updated: 2026-12-25 06:39:44+00:00
+  description: 'Presented at Core C++ 2026 conference, Tel Aviv.
+
+    For over a decade, the C++ memory model has served as the foundational contract between the language, the compiler, and modern processors. Introduced in C++11 to bring order to multithreaded execution, this abstract mathematical model has had to constantly adapt to the brutal realities of hardware physics.
+
+
+    This talk explores the engineering evolution of the C++ memory model through the lens of hardware constraints. We will dissect how CPU optimization mechanisms: such as store buffers, invalidation queues, and cache coherency protocols like MESI, drove the original design of memory barriers, and why abstract ideals like memory_order_consume ultimately collapsed when confronted with compiler optimization realities.
+
+
+    We will trace this ongoing tug-of-war across three major evolutionary milestones:
+
+
+    The Abstract Illusion (C++11/14): Balancing physical memory barriers against the data-dependency tracking architecture that failed in practice.
+
+
+    Embracing Microarchitecture (C++20/23): Moving from pure abstraction to exposing physical silicon constraints, solving false sharing with cache-line topology awareness, and replacing CPU-burning spin-locks with hardware-backed primitives like atomic::wait.
+
+
+    The Heterogeneous Frontier (C++26): Extending the memory model beyond CPU cores into heterogeneous execution (CPU + GPU). We will examine how std::execution (Senders/Receivers) expands formal "happens-before" relationships across hardware boundaries and weakly-ordered architectures.
+
+
+    =====
+
+    Miri Ben-Nissan
+
+
+    Ph.D. in computer science from Bar-Ilan University. 15+ years as software engineer, mostly in C++. I give trainings in C++ to companies.'
+  thumbnail_url: https://i3.ytimg.com/vi/Z9wSLj-p5Wg/hqdefault.jpg
+- video_id: zOyFA-TFb2A
+  title: 'Thinking Low Level, Writing High Level :: Ignas Bagdonas'
+  url: https://www.youtube.com/watch?v=zOyFA-TFb2A
+  published: 2026-12-16 14:00:14+00:00
+  updated: 2026-12-18 21:59:38+00:00
+  description: 'Presented at Core C++ 2026 conference, Tel Aviv.
+
+    Software systems engineering is a hierarchy. There are layers of abstractions, ideally non-leaky layers. There is a gap between how a software system appears from the perspective of a high level language, and from the perspective of what the underlying platform would expect for a target of performance. An overview of contemporary hardware platforms and how software engineering and design practices and methodologies could help in building performing systems, with a particular focus on low level optimizations while maintaining higher level focus and abstractions.
+
+
+    There is a trend of moving software engineering focus upward to constructs that have a tendency of hiding the specific of the underlying platform – and there certainly are very good reasons for such a paradigm change. Performance matters. Premature optimization is evil. Is there anything in between those two extremes? How feasible is it to rely on the abstraction of the platform as hidden by the compiler and the corresponding libraries, expecting that it will do the right thing? How much of hints and specifics would one need to expose for the compiler to be able to do the right thing? What is the right balance between expressing application logic via higher level construct yet still being able to gain the performance benefits as if relying on the low level specifics?
+
+
+    Then there are language abstractions. Abstractions are good. They tend to hide the details that otherwise might be hard to get right, they provide for a feeling of certain constructs being simpler, and they appear to just work. Moreover, they appear to just work with no additional cost, at least on paper. Is it really the case? Let’s take a look and see. This is a look inside workings of several areas of machinery that is commodity in practical software engineering – error handling, working with data collections, and simplification of control flow. An analysis of how higher level abstractions map to lower level language constructs and at what cost, and an equivalent functionality match to “simpler” options from the perspective of performance and engineering cost, and the impact to data structures and overall application design – those would be the main areas of coverage of this part of the talk.
+
+
+    Overall the talk has separate intertwined sections, each one focusing on logically separate set of topics, giving priority to techniques and specifics relevant to single thread performance. There is little specifics of any particular higher level language as all contemporary ones support an equivalent set of functionality, instead the content is structured to look into the output of a compiler and why particular output may impact the resulting performance, and what could be done for changing it. Given the conference on C++, most of the content and examples are specific to C++, although the content is equally applicable to C, Rust, Zig, Go, and the main message is on the technologies and mechanics, and not on just the language.
+
+
+    It might be that the layers of abstraction need to be quite leaky.
+
+
+    =====
+
+    Ignas Bagdonas
+
+
+    Network engineer with substantial clue in software and hardware engineering. Dealing with low latency and high throughput network systems. Able to maintain discussion on topics of BGP, Verilog, and C++, had seen X.25, Cisco CGS, and X.25 on Cisco CGS in real life.'
+  thumbnail_url: https://i3.ytimg.com/vi/zOyFA-TFb2A/hqdefault.jpg
+- video_id: 9qb02baQ28c
+  title: 'Building a real time OS in C++, from scratch :: Shachar Shemesh'
+  url: https://www.youtube.com/watch?v=9qb02baQ28c
+  published: 2026-12-15 14:00:12+00:00
+  updated: 2026-12-19 01:01:52+00:00
+  description: 'Presented at Core C++ 2026 conference, Tel Aviv.
+
+    It''s 2026, and the debate over whether C++ is a capable tool for building an operating system with should, by right, have been long settled. C++ provides a great balance between the type of low level and off-the rails work that an OS often requires with the resource tracking and automating of the menial parts that makes programming more enjoyable.
+
+
+    In this talk we''ll discuss topics relevant for building an embedded OS, such as boot sequence, memory initialization and management and preemptive scheduling. We''ll also discuss how C++ can be utilized to make these tasks easier, and in some cases also harder.
+
+
+    We''ll also talk about the things in C++ you prefer to give up. While it is possible to have the entire scope of the language, it''s not always worth the effort to re-introduce certain language components.
+
+
+    And most of all, we''ll talk about how to do so without falling (too hard). We''ll see defensive techniques that lets you know when you''re stepping into an area that isn''t available to you, and also how to decide whether to make it available (by re-implementing it) or just do without.
+
+
+    =====
+
+    Shachar Shemesh
+
+
+    Shachar has started programming 42 years ago, and still enjoys it. Shachar started programming in C++ before exceptions were invented, and saw the language develop in many ways since, some of them quite good.
+
+
+    Shachar is a long time Open Source activist, and has even dabbled in writing his own programming language. He is also an aspiring YouTuber, trying to rebuild retro computers on cheap FPGAs.'
+  thumbnail_url: https://i2.ytimg.com/vi/9qb02baQ28c/hqdefault.jpg
 - video_id: 6ec6smfwwGo
   title: 'Structured Binding Assignments (P3817) :: Ran Regev'
   url: https://www.youtube.com/watch?v=6ec6smfwwGo
